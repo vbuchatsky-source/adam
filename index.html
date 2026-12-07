@@ -428,6 +428,17 @@ pre.code{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:ui-monos
 .enstep .badge-start{background:#fff3bf;color:#7a5b00}
 .enstep .badge-later{background:#e8f0ff;color:#1e4bb8}
 .enstep.locked{background:#f4f6fb}
+
+/* v25 English set dates + 7.12.26 vocab */
+.endate{display:inline-block;background:#eef3ff;color:#1e4bb8;font-weight:800;border-radius:999px;padding:1px 8px;font-size:13px}
+.e12card{background:#fff8e8;outline:3px solid #ffd56a;margin-bottom:6px}
+.e12acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.e12chunks{display:grid;gap:8px;margin-top:8px}
+.e12exam .prog{flex-wrap:wrap}.e12exam .prog span{width:10px;height:10px;min-width:10px}
+.e12fc{background:#fff;border-radius:22px;padding:18px;box-shadow:0 5px 0 #dfe5f3;text-align:center}
+.e12fc .enword{font-size:36px;font-weight:900;margin:10px 0}
+.e12fc .he{font-size:26px;margin:8px 0 4px}
+.e12why{margin-top:6px;font-size:15px;line-height:1.45;border-radius:10px;padding:5px 8px}
 /* ===== angles side-track ===== */
 .sidetrack{margin:22px 0 8px;padding:14px 12px 16px;border-radius:30px;background:repeating-linear-gradient(45deg,#f3eeff,#f3eeff 14px,#ece5ff 14px,#ece5ff 28px);border:3px dashed #a78bfa}
 .sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 4px 10px}
@@ -744,6 +755,27 @@ pre.code{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:ui-monos
   <div class="opts enopts sciopts" id="axOpts"></div>
   <div class="talk" id="axTalk"><div class="mascot"></div><div class="bubble"></div></div>
   <div class="navrow"><span></span><button class="btn green pulse" id="axNext" style="display:none">לשאלה הבאה ←</button></div>
+ </div>
+</section>
+
+
+<section id="e12learn" class="screen">
+ <div class="home" id="e12LearnBody"></div>
+</section>
+<section id="e12quiz" class="screen">
+ <div class="home enq">
+  <div class="card"><div id="e12qHead"></div><div class="prompt" id="e12qPrompt"></div></div>
+  <div class="opts enopts" id="e12qOpts"></div>
+  <div class="talk" id="e12qTalk"><div class="mascot"></div><div class="bubble"></div></div>
+  <div class="navrow"><span></span><button class="btn green pulse" id="e12qNext" style="display:none">לשאלה הבאה ←</button></div>
+ </div>
+</section>
+<section id="e12exam" class="screen e12exam">
+ <div class="home enq">
+  <div class="card"><div id="e12xHead"></div><div class="prompt" id="e12xPrompt"></div></div>
+  <div class="opts enopts" id="e12xOpts"></div>
+  <div class="talk" id="e12xTalk"><div class="mascot"></div><div class="bubble"></div></div>
+  <div class="navrow"><span></span><button class="btn green pulse" id="e12xNext" style="display:none">לשאלה הבאה ←</button></div>
  </div>
 </section>
 
@@ -2539,7 +2571,8 @@ function renderProgress(){const u=PV.u;const all=SAVE.att.slice().sort((a,b)=>a.
   if(u==='sci'||u==='heb'||u==='sci2'||u==='rev'||u==='cmp'||u==='ar'){html=(u==='sci'?SCI:u==='sci2'?SCI2:u==='rev'?REV:u==='cmp'?CMP:u==='ar'?AR:HEB).progHtml(all,tabs);
     if(u==='ar'){const x=SAVE.arx||{};const blk=`<h3 class="ph3">📝 מבחן 12 המילים</h3><div class="pstats"><span class="pill">🏅 השיא: <b>${x.best==null?'עוד לא נבחנתי':x.best+'/100'}</b></span>${x.last!=null?`<span class="pill">אחרון: <b>${x.last}/100</b></span>`:''}<span class="pill">ניסיונות: <b>${x.n||0}</b></span></div>`;html=html.replace('<h3 class="ph3">⭐ שלבי כוכב',blk+'<h3 class="ph3">⭐ שלבי כוכב');}}
   else if(u==='en'){const A=all.filter(a=>a.u==='en');const P=A.filter(a=>a.m==='en'),X=A.filter(a=>a.m==='enexam');const T=totalsOf(A);const L=(SAVE.mlog.en||[]).slice().reverse();PV.list=L;const shown=L.slice(0,PV.shown);
-    html=`<h1>📈 אנגלית – הטעויות וההתקדמות שלי</h1>${tabs}<div class="pstats"><span class="pill">🎓 נלמדו: <b>${enDone().length}/${EN_WORDS.length}</b></span><span class="pill">📚 נשארו: <b>${enLeft().length}</b></span><span class="pill">🎯 נכון: <b>${T.pct==null?'—':T.pct+'%'}</b></span><span class="pill">⏱️ זמן: <b>${mmss(T.d)}</b></span>${enState().ex.best!=null?`<span class="pill">📝 שיא מבחן: <b>${enState().ex.best}/100</b></span>`:''}</div>
+    html=`<h1>📈 אנגלית – הטעויות וההתקדמות שלי</h1>${tabs}<div class="pstats"><span class="pill">🎓 נלמדו: <b>${enDone().length}/${EN_WORDS.length}</b></span><span class="pill">📚 נשארו: <b>${enLeft().length}</b></span><span class="pill">🎯 נכון: <b>${T.pct==null?'—':T.pct+'%'}</b></span><span class="pill">⏱️ זמן: <b>${mmss(T.d)}</b></span>${enState().ex.best!=null?`<span class="pill">📝 שיא מבחן: <b>${enState().ex.best}/100</b></span>`:''}${typeof e12State==='function'&&e12State().ex&&e12State().ex.best!=null?`<span class="pill">📝 מילים 7.12.26: <b>${e12State().ex.best}/100</b></span>`:''}</div>
+     ${typeof E12_TITLE==='string'?`<h3 class="ph3">📘 ${E12_TITLE}</h3><div class="pstats"><span class="pill">📅 נוסף ב־${E12_ADDED}</span><span class="pill">🎓 נלמדו: <b>${e12DoneN()}/31</b></span><span class="pill">🏅 שיא מבחן: <b>${(e12State().ex.best==null?'עוד לא':e12State().ex.best+'/100')}</b></span><span class="pill">ניסיונות: <b>${e12State().ex.n||0}</b></span></div>`:''}
      <h3 class="ph3">✏️ תרגול</h3>${chartsBlock(P)}${X.length?`<h3 class="ph3">🎓 מבחן סוף שנה</h3>${chartsBlock(X)}`:''}<h3 class="ph3">📝 הטעויות שלי (${L.length}) – החדשות למעלה</h3>${L.length?shown.map((r,i)=>mistakeItem(r,i)).join(''):'<div class="chempty">עוד אין טעויות באנגלית 🎉</div>'}${L.length>shown.length?`<button class="btn ghost" id="pMore">הצג עוד (${L.length-shown.length})</button>`:''}<div class="stgacts"><button class="btn green" id="pEn">🔤 לאנגלית</button></div>`;}
   else if(u==='exam'){const A=all.filter(a=>a.m==='exam');const T=totalsOf(A);const L=[];LOG_KEYS.forEach(k=>(SAVE.mlog[k]||[]).forEach(r=>{if(r.ex)L.push(r);}));L.sort((a,b)=>b.t-a.t);PV.list=L;const shown=L.slice(0,PV.shown);
     html=`<h1>📈 התקדמות במבחנים</h1>${tabs}<div class="pstats"><span class="pill">📝 מבחנים: <b>${A.length}</b></span><span class="pill">🎯 ממוצע: <b>${T.pct==null?'—':T.pct+'/100'}</b></span><span class="pill">⏱️ זמן: <b>${mmss(T.d)}</b></span></div>${chartsBlock(A)}
@@ -2943,16 +2976,16 @@ window.__app.makeVariant=makeVariant;window.__app.qSig=qSig;
 /* ============ v10: English vocabulary (Unit 1, Adam's workbook) ============ */
 /* [id, english, hebrew, part-of-speech, synonym-group(optional)] grouped in book order */
 const EN_LESSONS=[
- {t:'מילים חדשות א׳',src:'Student\'s Book p.10 B2 (1–11)',w:[['coat','coat','מעיל','n'],['cover','cover (n)','מכסה, כיסוי','n'],['dangerous','dangerous','מסוכן','adj'],['degree','degree','מעלה (טמפרטורה)','n'],['destroy','destroy','להרוס','v'],['fall','fall (n, v)','ליפול; נפילה','v'],['free','free (adj)','חופשי; בחינם','adj'],['geton','get on','לעלות (על אוטובוס, רכבת)','v'],['gofishing','go fishing','לצאת לדוג','v'],['ground','ground (n)','אדמה, קרקע','n'],['heat','heat (n)','חום','n']]},
- {t:'מילים חדשות ב׳',src:'Student\'s Book p.10 B2 (12–22)',w:[['kindof','kind of','סוג של; די, במידה מסוימת','x'],['luckily','luckily','למרבה המזל','x'],['makeplans','make plans','לתכנן תוכניות','v'],['outside','outside','בחוץ','x'],['park','park (n)','פארק, גן ציבורי','n'],['pleasant','pleasant','נעים','adj'],['puton','put on','ללבוש, לשים על עצמך','v','wear'],['rain','rain (n, v)','גשם; לרדת גשם','n'],['scarf','scarf','צעיף','n'],['sea','sea','ים','n'],['shine','shine','לזרוח','v']]},
- {t:'מילים חדשות ג׳',src:'Student\'s Book p.10 B2 (23–32)',w:[['snow','snow (n)','שלג','n'],['stay','stay','להישאר','v'],['surprised','surprised','מופתע','adj'],['temperature','temperature','טמפרטורה','n'],['turnon','turn on','להדליק (מכשיר)','v'],['wakeup','wake up','להתעורר','v'],['warm','warm (adj)','חמים, חם','adj'],['wave','wave (n)','גל','n'],['weather','weather','מזג אוויר','n'],['wind','wind (n)','רוח','n']]},
- {t:'קריאה – זוכרים? 1',src:'Reading p.10 B1 (1)',w:[['people','people','אנשים','n'],['anyone','anyone','מישהו, כל אחד','x'],['strong','strong','חזק','adj'],['closev','close (v)','לסגור','v'],['wonderful','wonderful','נפלא, נהדר','adj'],['umbrella','umbrella','מטרייה','n'],['wear','wear','ללבוש, להיות לבוש ב-','v','wear'],['push','push','לדחוף','v'],['soccer','soccer','כדורגל','n']]},
- {t:'קריאה – זוכרים? 2',src:'Reading p.10 B1 (2)',w:[['happen','happen','לקרות','v'],['angry','angry','כועס','adj'],['suddenly','suddenly','פתאום','x'],['tired','tired','עייף','adj'],['pull','pull','למשוך','v'],['beach','beach','חוף ים','n'],['pay','pay','לשלם','v'],['wrong','wrong','לא נכון, שגוי','adj','false']]},
- {t:'מילות הוראה',src:'Instructions at a Glance A+B',w:[['lookup','look up','לחפש (במילון)','v'],['glossary','glossary','מילון (בסוף הספר)','n'],['choose','choose','לבחור','v'],['match','match','להתאים','v'],['discuss','discuss','לשוחח, לדון','v'],['below','below','למטה, מתחת','x'],['correct','correct','נכון','adj'],['complete','complete','להשלים','v'],['opposites','opposites','הפכים','n'],['false','false','לא נכון (לא אמת)','adj','false'],['compare','compare','להשוות','v'],['translate','translate','לתרגם','v'],['check','check (v)','לבדוק','v'],['atleast','at least','לפחות','x'],['contrast','contrast','לנגד, למצוא הבדלים','v']]},
- {t:'האזנה – זוכרים?',src:'Listening: Predicting the Weather',w:[['sure','sure','בטוח','adj'],['high','high','גבוה','adj'],['dark','dark','כהה, חשוך','adj'],['interesting','interesting','מעניין','adj'],['trip','trip (n)','טיול','n'],['feel','feel','להרגיש, לחוש','v'],['way','way','דרך','n'],['tip','tip','עצה, טיפ','n'],['important','important','חשוב','adj']]},
- {t:'מילים חדשות ד׳',src:'Student\'s Book p.16 B2 (1–9)',w:[['certainly','certainly','בהחלט, בוודאות','x'],['closeadj','close (adj)','קרוב','adj'],['cloud','cloud','ענן','n'],['curly','curly','מתולתל','adj'],['east','east','מזרח','n'],['farmer','farmer','חקלאי','n'],['field','field','שדה','n'],['finger','finger','אצבע','n'],['hope','hope','לקוות; תקווה','v']]},
- {t:'מילים חדשות ה׳',src:'Student\'s Book p.16 B2 (10–18)',w:[['liedown','lie down','לשכב','v'],['low','low','נמוך','adj'],['mean','mean (v)','להתכוון; פירושו','v'],['predict','predict','לחזות, לנבא','v'],['sailor','sailor','מלח, ימאי','n'],['west','west','מערב','n'],['wet','wet','רטוב','adj'],['worried','worried','מודאג','adj']]},
- {t:'מילים חדשות – עמוד 54',src:"Student's Book p.54",key:'p54',w:[['activity','activity','פעילות','n'],['adventure','adventure','הרפתקה','n'],['art','art','אמנות','n'],['athlete','athlete','ספורטאי / ספורטאית','n'],['change','change (n)','שינוי','n'],['company','company','חברה','n','firm'],['competition','competition','תחרות','n'],['creative','creative','יצירתי / יצירתית','adj'],['dateofbirth','date of birth','תאריך לידה','n'],['excellent','excellent','מצוין / מצוינת','adj'],['free','free (adj)','חופשי / בחינם','adj'],['gethurt','get hurt','להיפצע','v'],['inchargeof','in charge of','אחראי על','x'],['lookfor','look for','לחפש','v'],['payattention','pay attention','לשים לב','v'],['show','show (v)','להראות','v'],['sign','sign (n)','שלט / סימן','n'],['sitstill','sit still','לשבת בלי לזוז','v'],['startup','start-up','חברת הזנק','n','firm'],['tidy','tidy','מסודר / מסודרת','adj'],['tourguide','tour guide','מדריך תיירים / מדריכת תיירים','n'],['travel','travel (n, v)','נסיעה / לטייל','v']]}];
+ {t:'מילים חדשות א׳',src:'Student\'s Book p.10 B2 (1–11)',added:'12.10.26',w:[['coat','coat','מעיל','n'],['cover','cover (n)','מכסה, כיסוי','n'],['dangerous','dangerous','מסוכן','adj'],['degree','degree','מעלה (טמפרטורה)','n'],['destroy','destroy','להרוס','v'],['fall','fall (n, v)','ליפול; נפילה','v'],['free','free (adj)','חופשי; בחינם','adj'],['geton','get on','לעלות (על אוטובוס, רכבת)','v'],['gofishing','go fishing','לצאת לדוג','v'],['ground','ground (n)','אדמה, קרקע','n'],['heat','heat (n)','חום','n']]},
+ {t:'מילים חדשות ב׳',src:'Student\'s Book p.10 B2 (12–22)',added:'12.10.26',w:[['kindof','kind of','סוג של; די, במידה מסוימת','x'],['luckily','luckily','למרבה המזל','x'],['makeplans','make plans','לתכנן תוכניות','v'],['outside','outside','בחוץ','x'],['park','park (n)','פארק, גן ציבורי','n'],['pleasant','pleasant','נעים','adj'],['puton','put on','ללבוש, לשים על עצמך','v','wear'],['rain','rain (n, v)','גשם; לרדת גשם','n'],['scarf','scarf','צעיף','n'],['sea','sea','ים','n'],['shine','shine','לזרוח','v']]},
+ {t:'מילים חדשות ג׳',src:'Student\'s Book p.10 B2 (23–32)',added:'12.10.26',w:[['snow','snow (n)','שלג','n'],['stay','stay','להישאר','v'],['surprised','surprised','מופתע','adj'],['temperature','temperature','טמפרטורה','n'],['turnon','turn on','להדליק (מכשיר)','v'],['wakeup','wake up','להתעורר','v'],['warm','warm (adj)','חמים, חם','adj'],['wave','wave (n)','גל','n'],['weather','weather','מזג אוויר','n'],['wind','wind (n)','רוח','n']]},
+ {t:'קריאה – זוכרים? 1',src:'Reading p.10 B1 (1)',added:'12.10.26',w:[['people','people','אנשים','n'],['anyone','anyone','מישהו, כל אחד','x'],['strong','strong','חזק','adj'],['closev','close (v)','לסגור','v'],['wonderful','wonderful','נפלא, נהדר','adj'],['umbrella','umbrella','מטרייה','n'],['wear','wear','ללבוש, להיות לבוש ב-','v','wear'],['push','push','לדחוף','v'],['soccer','soccer','כדורגל','n']]},
+ {t:'קריאה – זוכרים? 2',src:'Reading p.10 B1 (2)',added:'12.10.26',w:[['happen','happen','לקרות','v'],['angry','angry','כועס','adj'],['suddenly','suddenly','פתאום','x'],['tired','tired','עייף','adj'],['pull','pull','למשוך','v'],['beach','beach','חוף ים','n'],['pay','pay','לשלם','v'],['wrong','wrong','לא נכון, שגוי','adj','false']]},
+ {t:'מילות הוראה',src:'Instructions at a Glance A+B',added:'12.10.26',w:[['lookup','look up','לחפש (במילון)','v'],['glossary','glossary','מילון (בסוף הספר)','n'],['choose','choose','לבחור','v'],['match','match','להתאים','v'],['discuss','discuss','לשוחח, לדון','v'],['below','below','למטה, מתחת','x'],['correct','correct','נכון','adj'],['complete','complete','להשלים','v'],['opposites','opposites','הפכים','n'],['false','false','לא נכון (לא אמת)','adj','false'],['compare','compare','להשוות','v'],['translate','translate','לתרגם','v'],['check','check (v)','לבדוק','v'],['atleast','at least','לפחות','x'],['contrast','contrast','לנגד, למצוא הבדלים','v']]},
+ {t:'האזנה – זוכרים?',src:'Listening: Predicting the Weather',added:'12.10.26',w:[['sure','sure','בטוח','adj'],['high','high','גבוה','adj'],['dark','dark','כהה, חשוך','adj'],['interesting','interesting','מעניין','adj'],['trip','trip (n)','טיול','n'],['feel','feel','להרגיש, לחוש','v'],['way','way','דרך','n'],['tip','tip','עצה, טיפ','n'],['important','important','חשוב','adj']]},
+ {t:'מילים חדשות ד׳',src:'Student\'s Book p.16 B2 (1–9)',added:'12.10.26',w:[['certainly','certainly','בהחלט, בוודאות','x'],['closeadj','close (adj)','קרוב','adj'],['cloud','cloud','ענן','n'],['curly','curly','מתולתל','adj'],['east','east','מזרח','n'],['farmer','farmer','חקלאי','n'],['field','field','שדה','n'],['finger','finger','אצבע','n'],['hope','hope','לקוות; תקווה','v']]},
+ {t:'מילים חדשות ה׳',src:'Student\'s Book p.16 B2 (10–18)',added:'12.10.26',w:[['liedown','lie down','לשכב','v'],['low','low','נמוך','adj'],['mean','mean (v)','להתכוון; פירושו','v'],['predict','predict','לחזות, לנבא','v'],['sailor','sailor','מלח, ימאי','n'],['west','west','מערב','n'],['wet','wet','רטוב','adj'],['worried','worried','מודאג','adj']]},
+ {t:'מילים חדשות – עמוד 54',src:"Student's Book p.54",key:'p54',added:'14.11.26',w:[['activity','activity','פעילות','n'],['adventure','adventure','הרפתקה','n'],['art','art','אמנות','n'],['athlete','athlete','ספורטאי / ספורטאית','n'],['change','change (n)','שינוי','n'],['company','company','חברה','n','firm'],['competition','competition','תחרות','n'],['creative','creative','יצירתי / יצירתית','adj'],['dateofbirth','date of birth','תאריך לידה','n'],['excellent','excellent','מצוין / מצוינת','adj'],['free','free (adj)','חופשי / בחינם','adj'],['gethurt','get hurt','להיפצע','v'],['inchargeof','in charge of','אחראי על','x'],['lookfor','look for','לחפש','v'],['payattention','pay attention','לשים לב','v'],['show','show (v)','להראות','v'],['sign','sign (n)','שלט / סימן','n'],['sitstill','sit still','לשבת בלי לזוז','v'],['startup','start-up','חברת הזנק','n','firm'],['tidy','tidy','מסודר / מסודרת','adj'],['tourguide','tour guide','מדריך תיירים / מדריכת תיירים','n'],['travel','travel (n, v)','נסיעה / לטייל','v']]}];
 const EN_WORDS=[];const ENW={};
 EN_LESSONS.forEach((L,li)=>L.w.forEach(([id,en,he,pos,syn])=>{if(ENW[id])return;const w={id,en,he,pos,syn:syn||null,li};EN_WORDS.push(w);ENW[id]=w;}));
 const EN_CONFUSE={company:['startup'],startup:['company'],lookfor:['lookup'],lookup:['lookfor'],travel:['trip'],trip:['travel']};
@@ -2963,6 +2996,8 @@ const enP54Words=()=>enLessonWords(enP54i());
 const enP54Done=()=>{const ws=enP54Words();return ws.length>0&&ws.every(w=>enMastered(w.id));};
 const enPrevWords=()=>{const i=enP54i();return enUniq(EN_WORDS.filter(w=>i<0||w.li!==i));};
 const EN_SESSION=10,EN_EXAM=25;
+const enAdded=L=>L&&L.added?`נוסף ב־${L.added}`:'';
+const enAddedHtml=L=>enAdded(L)?`<span class="endate">📅 ${enAdded(L)}</span>`:'';
 const enSay=w=>w.en.replace(/\s*\(.*?\)\s*/g,'').trim();
 function enState(){if(!SAVE.en||typeof SAVE.en!=='object'||Array.isArray(SAVE.en))SAVE.en={};const s=SAVE.en;if(!s.w||typeof s.w!=='object')s.w={};if(!s.ex||typeof s.ex!=='object')s.ex={best:null,n:0};return s;}
 function enW(id){const s=enState();let r=s.w[id];if(!r||typeof r!=='object')r=s.w[id]={eh:0,he:0,m:0};['eh','he','m'].forEach(k=>{r[k]=Number.isFinite(+r[k])?+r[k]:0;});return r;}
@@ -2995,28 +3030,29 @@ function renderEnglish(){const left=enLeft().length,done=enDone().length,ex=enSt
   const prev=enPrevWords(),prevD=prev.filter(w=>enMastered(w.id)).length;
   $('#enBody').innerHTML=subjBar('en')+`<div class="hero"><div class="mascot">${ROBO}</div><div class="heroTxt"><h1><span dir="ltr">Hello Adam!</span> 👋</h1><p><b>קודם</b> מתרגלים את המילים החדשות מ<b>עמוד 54</b>. <b>אחר כך</b> נפתחת חזרה מעורבת על המילים שכבר למדת בשיעורים הקודמים. כל מילה נשאלת <b>בשני הכיוונים</b>. אחרי <b>2 תשובות נכונות</b> (אחת בכל כיוון) היא עוברת ל<b>מבחן סוף שנה</b> 🎓.</p>
    <div class="stats"><span class="pill">📚 נשארו ללמוד: <b id="enLeft">${left}</b></span><span class="pill">🎓 נלמדו: <b id="enDoneN">${done}</b>/${EN_WORDS.length}</span>${ex.best!=null?`<span class="pill">📝 שיא במבחן: <b>${ex.best}/100</b></span>`:''}</div></div></div>
+   ${typeof e12HomeCard==='function'?e12HomeCard():''}
    <h2 class="planTitle">📋 התוכנית שלך – קודם, ואחר כך</h2>
    <div class="enplan">
-    <div class="enl nextl enstep ${doneP?'done fin':''}"><span class="num">1</span><span class="ubody"><span class="badge-start">קודם</span><h3>📘 מילים חדשות – עמוד 54</h3><p>${EN_LESSONS[i54].src} · ${p54w.length} מילים חדשות · כל מילה בשני הכיוונים</p><span class="enbar"><i style="width:${Math.round(p54d/Math.max(1,p54w.length)*100)}%"></i></span><small>🎓 ${p54d}/${p54w.length} נלמדו</small>
+    <div class="enl nextl enstep ${doneP?'done fin':''}"><span class="num">1</span><span class="ubody"><span class="badge-start">קודם</span><h3>📘 מילים חדשות – עמוד 54</h3><p>${enAddedHtml(EN_LESSONS[i54])} · ${EN_LESSONS[i54].src} · ${p54w.length} מילים חדשות · כל מילה בשני הכיוונים</p><span class="enbar"><i style="width:${Math.round(p54d/Math.max(1,p54w.length)*100)}%"></i></span><small>🎓 ${p54d}/${p54w.length} נלמדו</small>
      <span class="acts"><button class="btn green ${doneP?'':'pulse'}" id="enGoP54" ${doneP?'disabled':''}>${doneP?'✓ הושלם – אפשר לעבור לחזרה':'▶ תרגול עמוד 54'}</button><button class="btn ghost small" id="enSeeP54">👀 המילים</button></span></span></div>
-    <div class="enl enstep ${doneP?'':'locked'}"><span class="num">2</span><span class="ubody"><span class="badge-later">אחר כך</span><h3>🔁 חזרה על המילים שלמדת קודם</h3><p>${doneP?`תרגול מעורב מ־${prev.length} המילים בשיעורים הקודמים (בלי המילים של עמוד 54).`:'השלב הזה ייפתח רק אחרי שתסיים את כל 22 המילים של עמוד 54.'}</p>
+    <div class="enl enstep ${doneP?'':'locked'}"><span class="num">2</span><span class="ubody"><span class="badge-later">אחר כך</span><h3>🔁 חזרה על המילים שלמדת קודם</h3><p>${doneP?`תרגול מעורב מ־${prev.length} המילים בשיעורים שנוספו ב־12.10.26 (בלי עמוד 54).`:'השלב הזה ייפתח רק אחרי שתסיים את כל 22 המילים של עמוד 54.'}</p>
      ${doneP?`<span class="enbar"><i style="width:${Math.round(prevD/Math.max(1,prev.length)*100)}%"></i></span><small>🎓 ${prevD}/${prev.length} נלמדו בשיעורים הקודמים</small>`:''}
      <span class="acts">${doneP?`<button class="btn green pulse" id="enGoRev">▶ חזרה מעורבת</button>`:`<button class="btn ghost" id="enGoRev" disabled>🔒 קודם סיים את עמוד 54</button>`}</span></span></div>
    </div>
-   <h2 class="planTitle">📖 השיעורים הקודמים לפי סדר הספר</h2><div class="enlessons">${EN_LESSONS.map((L,li)=>{if(L.key==='p54')return '';const ws=enLessonWords(li),d=ws.filter(w=>enMastered(w.id)).length;return `<div class="enl ${d===ws.length?'done fin':''}"><span class="num">${li+1}</span><span class="ubody"><h3>${L.t}</h3><p>${L.src} · ${ws.length} מילים</p><span class="enbar"><i style="width:${Math.round(d/Math.max(1,ws.length)*100)}%"></i></span><small>🎓 ${d}/${ws.length} נלמדו</small>
+   <h2 class="planTitle">📖 השיעורים הקודמים לפי סדר הספר</h2><div class="enlessons">${EN_LESSONS.map((L,li)=>{if(L.key==='p54')return '';const ws=enLessonWords(li),d=ws.filter(w=>enMastered(w.id)).length;return `<div class="enl ${d===ws.length?'done fin':''}"><span class="num">${li+1}</span><span class="ubody"><h3>${L.t}</h3><p>${enAddedHtml(L)} · ${L.src} · ${ws.length} מילים</p><span class="enbar"><i style="width:${Math.round(d/Math.max(1,ws.length)*100)}%"></i></span><small>🎓 ${d}/${ws.length} נלמדו</small>
      <span class="acts"><button class="btn green small enL" data-l="${li}" ${d===ws.length?'disabled':''}>${d===ws.length?'✓ הושלם':'▶ תרגול'}</button><button class="btn ghost small enWords" data-l="${li}">👀 המילים</button></span></span></div>`;}).join('')}</div>
    <div class="extras"><button class="mission big" id="enExam"><span class="ic" style="font-size:54px;display:grid;place-items:center">🎓</span><span><h3>מבחן סוף שנה</h3><p>${done?`${Math.min(EN_EXAM,done)} שאלות אקראיות מתוך ${done} המילים שכבר למדת, בשני הכיוונים, בלי רמזים, ציון מתוך 100.`:'כאן יופיעו המילים שלמדת. תתחיל לתרגל ותוכל להיבחן!'}</p></span></button>
    <button class="mission" id="enProg"><span class="ic" style="font-size:54px;display:grid;place-items:center">📈</span><span><h3>הטעויות וההתקדמות שלי באנגלית</h3><p>איפה טעיתי וגרפים של שיפור.</p></span></button></div>`;
-  const B=$('#enBody');bindSubj(B);
+  const B=$('#enBody');bindSubj(B);if(typeof e12HomeBind==='function')e12HomeBind(B);
   const go54=$('#enGoP54');if(go54&&!go54.disabled)go54.onclick=()=>startEn(i54);
   $('#enSeeP54').onclick=()=>enWordList(i54);
   const goR=$('#enGoRev');if(goR&&!goR.disabled)goR.onclick=startEnReview;
   B.querySelectorAll('.enL').forEach(b=>b.onclick=()=>startEn(+b.dataset.l));B.querySelectorAll('.enWords').forEach(b=>b.onclick=()=>enWordList(+b.dataset.l));
   $('#enExam').onclick=startEnExam;$('#enProg').onclick=()=>openProgress('en');}
-function enWordList(li){const L=EN_LESSONS[li],ws=enLessonWords(li);modal(`<h2>📖 ${L.t}</h2><div class="enwl">${ws.map(w=>`<div class="enwr ${enMastered(w.id)?'m':''}"><b dir="ltr">${w.en}</b>${speakBtn(w)}<span>${w.he}</span>${enMastered(w.id)?'🎓':''}</div>`).join('')}</div><button class="btn green" onclick="closeModal()">סגור</button>`);bindSpk($('#modalBox'));}
+function enWordList(li){const L=EN_LESSONS[li],ws=enLessonWords(li);modal(`<h2>📖 ${L.t}</h2><p class="endate">📅 ${enAdded(L)||L.src}</p><div class="enwl">${ws.map(w=>`<div class="enwr ${enMastered(w.id)?'m':''}"><b dir="ltr">${w.en}</b>${speakBtn(w)}<span>${w.he}</span>${enMastered(w.id)?'🎓':''}</div>`).join('')}</div><button class="btn green" onclick="closeModal()">סגור</button>`);bindSpk($('#modalBox'));}
 let EQ=null;
 function startEn(li){closeModal();const scope=li==null?EN_WORDS:enLessonWords(li);const pool=(li==null?enLeft():scope).filter(w=>!enMastered(w.id));if(!pool.length)return renderEnglish();
-  EQ={exam:false,li,qs:enPick(pool,scope),idx:0,res:[],score:0,qt:[],log:[],newM:0,title:li==null?'🔤 תרגול אנגלית':`🔤 ${EN_LESSONS[li].t}`};show('enquiz');enRender();}
+  EQ={exam:false,li,qs:enPick(pool,scope),idx:0,res:[],score:0,qt:[],log:[],newM:0,title:li==null?'🔤 תרגול אנגלית':`🔤 ${EN_LESSONS[li].t}${EN_LESSONS[li].added?' · '+enAdded(EN_LESSONS[li]):''}`};show('enquiz');enRender();}
 function startEnReview(){closeModal();if(!enP54Done())return renderEnglish();const prev=enPrevWords();if(!prev.length)return renderEnglish();
   const undone=shuffle(prev.filter(w=>!enMastered(w.id))),done=shuffle(prev.filter(w=>enMastered(w.id)));
   const pool=undone.concat(done).slice(0,EN_SESSION);
@@ -3355,6 +3391,175 @@ function arApplyHash(){let pending=false;try{if(localStorage.getItem('adamHash')
 window.addEventListener('hashchange',()=>{if(arExamHash())startArVocExam();});
 window.__app.startArVocExam=startArVocExam;window.__app.arApplyHash=arApplyHash;window.arApplyHash=arApplyHash;window.startArVocExam=startArVocExam;
 
+/* ============ v25: מילים 7.12.26 – 31 words, separate from older English (SAVE.e12) ============ */
+const E12_TITLE='מילים 7.12.26 (31 מילים)';
+const E12_ADDED='7.12.26';
+const E12_WORDS=[
+  {id:'aim',en:'aim',he:'מטרה',pos:'n'},
+  {id:'beginning',en:'beginning',he:'התחלה',pos:'n'},
+  {id:'celebrate',en:'celebrate',he:'לחגוג',pos:'v'},
+  {id:'choose',en:'choose',he:'לבחור',pos:'v'},
+  {id:'countryside',en:'countryside',he:'אזור כפרי',pos:'n'},
+  {id:'download',en:'download',he:'להוריד',pos:'v'},
+  {id:'event',en:'event',he:'אירוע',pos:'n'},
+  {id:'exciting',en:'exciting',he:'מרגש',pos:'adj'},
+  {id:'excuse',en:'excuse',he:'תירוץ',pos:'n'},
+  {id:'expensive',en:'expensive',he:'יקר',pos:'adj'},
+  {id:'festival',en:'festival',he:'פסטיבל',pos:'n'},
+  {id:'follow',en:'follow',he:'לעקוב',pos:'v'},
+  {id:'imagine',en:'imagine',he:'לדמיין',pos:'v'},
+  {id:'inadditionto',en:'in addition to',he:'בנוסף ל...',pos:'x'},
+  {id:'inorderto',en:'in order to',he:'כדי',pos:'x'},
+  {id:'leftout',en:'left out',he:'נשאר בחוץ',pos:'x'},
+  {id:'light',en:'light',he:'אור',pos:'n'},
+  {id:'main',en:'main',he:'עיקרי',pos:'adj'},
+  {id:'perfect',en:'perfect',he:'מושלם',pos:'adj'},
+  {id:'pour',en:'pour',he:'למזוג',pos:'v'},
+  {id:'route',en:'route',he:'מסלול',pos:'n'},
+  {id:'seem',en:'seem',he:'להיראות',pos:'v'},
+  {id:'success',en:'success',he:'הצלחה',pos:'n'},
+  {id:'suggestion',en:'suggestion',he:'הצעה',pos:'n'},
+  {id:'surprise',en:'surprise',he:'להפתיע',pos:'v'},
+  {id:'takepart',en:'take part',he:'להשתתף',pos:'v'},
+  {id:'takeplace',en:'take place',he:'להתקיים',pos:'v'},
+  {id:'team',en:'team',he:'קבוצה',pos:'n'},
+  {id:'tradition',en:'tradition',he:'מסורת',pos:'n'},
+  {id:'visit',en:'visit',he:'לבקר',pos:'v'},
+  {id:'visitor',en:'visitor',he:'מבקר',pos:'n'}
+];
+const E12W=Object.fromEntries(E12_WORDS.map(w=>[w.id,w]));
+const E12_CHUNKS=[
+  {id:'a',t:'תרגול 1 · מילים 1–10',ids:E12_WORDS.slice(0,10).map(w=>w.id)},
+  {id:'b',t:'תרגול 2 · מילים 11–20',ids:E12_WORDS.slice(10,20).map(w=>w.id)},
+  {id:'c',t:'תרגול 3 · מילים 21–31',ids:E12_WORDS.slice(20).map(w=>w.id)}
+];
+const E12_PAIR={
+  visit:['visitor'],visitor:['visit'],
+  takepart:['takeplace'],takeplace:['takepart'],
+  inadditionto:['inorderto'],inorderto:['inadditionto'],
+  event:['festival'],festival:['event']
+};
+const E12_WHY={
+  visit:{yes:'visit זה הפועל <b>לבקר</b> – הפעולה. visitor זה האדם שמבקר.',no:{visitor:'visitor זה <b>מבקר</b> – האדם, לא הפעולה. visit (בלי or) זה לבקר.'}},
+  visitor:{yes:'visitor זה השם <b>מבקר</b> – האדם שמבקר. visit זה הפועל לבקר.',no:{visit:'visit זה <b>לבקר</b> (הפעולה). visitor (עם or) זה האדם – מבקר.'}},
+  takepart:{yes:'take part פירושו <b>להשתתף</b> – לקחת חלק במשהו. take place זה להתקיים (האירוע קורה).',no:{takeplace:'take place זה <b>להתקיים</b> – האירוע קורה. take part זה להשתתף.'}},
+  takeplace:{yes:'take place פירושו <b>להתקיים</b> – האירוע קורה. take part זה להשתתף (לקחת חלק).',no:{takepart:'take part זה <b>להשתתף</b> – אתה לוקח חלק. take place זה להתקיים.'}},
+  inadditionto:{yes:'in addition to פירושו <b>בנוסף ל...</b> – מוסיפים עוד דבר. in order to זה כדי (מטרה).',no:{inorderto:'in order to זה <b>כדי</b> – מציין מטרה. in addition to זה בנוסף ל...'}},
+  inorderto:{yes:'in order to פירושו <b>כדי</b> – מציין מטרה. in addition to זה בנוסף ל... (מוסיפים דבר).',no:{inadditionto:'in addition to זה <b>בנוסף ל...</b>. in order to זה כדי (מטרה).'}},
+  event:{yes:'event זה <b>אירוע</b> כללי. festival זה פסטיבל – אירוע חגיגי במיוחד.',no:{festival:'festival זה <b>פסטיבל</b> (חגיגה). event זה סתם אירוע.'}},
+  festival:{yes:'festival זה <b>פסטיבל</b> – אירוע חגיגי. event זה אירוע כללי.',no:{event:'event זה <b>אירוע</b> כללי, לא בהכרח פסטיבל.'}}
+};
+function e12State(){if(!SAVE.e12||typeof SAVE.e12!=='object'||Array.isArray(SAVE.e12))SAVE.e12={};const s=SAVE.e12;if(!s.w||typeof s.w!=='object')s.w={};if(!s.ch||typeof s.ch!=='object')s.ch={};if(!s.ex||typeof s.ex!=='object')s.ex={best:null,n:0,last:null};s.learn=+s.learn||0;return s;}
+function e12W(id){const s=e12State();let r=s.w[id];if(!r||typeof r!=='object')r=s.w[id]={eh:0,he:0,m:0};['eh','he','m'].forEach(k=>{r[k]=Number.isFinite(+r[k])?+r[k]:0;});return r;}
+const e12Mastered=id=>!!e12W(id).m;
+function e12Credit(id,dir){const r=e12W(id);r[dir]++;if(!r.m&&r.eh+r.he>=2&&r.eh>=1&&r.he>=1){r.m=Date.now();return true;}return false;}
+const e12DoneN=()=>E12_WORDS.filter(w=>e12Mastered(w.id)).length;
+function e12WhyYes(w){return (E12_WHY[w.id]&&E12_WHY[w.id].yes)||`המילה <b dir="ltr">${w.en}</b> פירושה <b>${w.he}</b>.`;}
+function e12WhyNo(w,wrong){const spec=E12_WHY[w.id]&&E12_WHY[w.id].no&&E12_WHY[w.id].no[wrong.id];if(spec)return spec;return `<b dir="ltr">${wrong.en}</b> זה ${wrong.he} – לא הפירוש של <b dir="ltr">${w.en}</b>.`;}
+function e12Question(w,dir,scope){
+  const pool=(scope||E12_WORDS).filter(x=>x.id!==w.id);
+  const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const same=sh(pool.filter(x=>x.pos===w.pos)),other=sh(pool.filter(x=>x.pos!==w.pos));
+  let ds=same.concat(other);if(ds.length<5)ds=ds.concat(sh(E12_WORDS.filter(x=>x.id!==w.id&&!ds.some(d=>d.id===x.id))));
+  ds=ds.slice(0,5);
+  const opts=sh([{w,ok:1}].concat(ds.map(x=>({w:x,ok:0})))).map(o=>({id:o.w.id,t:dir==='eh'?o.w.he:o.w.en,ok:o.ok,why:o.ok?'':e12WhyNo(w,o.w)}));
+  return {w,dir,x:e12WhyYes(w),opts};
+}
+function e12HomeCard(){const s=e12State(),d=e12DoneN(),x=s.ex,ln=s.learn;
+  return `<div class="enl nextl e12card" id="e12Card"><span class="num">✨</span><span class="ubody"><span class="badge-start">📌 חדש</span><h3>📘 ${E12_TITLE}</h3>
+    <p><span class="endate">📅 נוסף ב־${E12_ADDED}</span> · 31 מילים חדשות · קודם כרטיסיות, אחר כך תרגול בשלושה חלקים, ואז מבחן בשני הכיוונים.</p>
+    <span class="enbar"><i style="width:${Math.round(d/31*100)}%"></i></span><small>🎓 ${d}/31 נלמדו בתרגול${x.best!=null?` · 🏅 שיא במבחן: <b>${x.best}/100</b>`:''}${ln?` · 📖 כרטיסיות: ${Math.min(ln,31)}/31`:''}</small>
+    <div class="e12acts"><button class="btn green pulse" id="e12Learn">📖 כרטיסיות (${ln>=31?'✓ קראתי':'31 מילים'})</button><button class="btn ghost small" id="e12Words">👀 המילים</button></div>
+    <div class="e12chunks">${E12_CHUNKS.map(C=>{const ws=C.ids.map(id=>E12W[id]),dn=ws.filter(w=>e12Mastered(w.id)).length,ok=s.ch[C.id]&&s.ch[C.id].ok;return `<div class="enl ${dn===ws.length?'done':''}" style="margin:0"><span class="num" style="min-width:32px;height:32px;font-size:14px">${ok?'⭐':C.id==='a'?'1':C.id==='b'?'2':'3'}</span><span class="ubody"><h3 style="font-size:18px">${C.t}</h3><small>🎓 ${dn}/${ws.length}</small><span class="acts"><button class="btn green small e12Pr" data-c="${C.id}">${dn===ws.length?'▶ שוב':'▶ תרגול'}</button></span></span></div>`;}).join('')}</div>
+    <div class="e12acts" style="margin-top:10px"><button class="btn orange" id="e12Exam">📝 מבחן ${E12_ADDED} – כל 31 המילים, שני כיוונים${x.best!=null?` · שיא ${x.best}/100`:''}</button></div>
+   </span></div>`;}
+function e12HomeBind(){const L=$('#e12Learn');if(L)L.onclick=()=>e12OpenLearn(0);
+  const W=$('#e12Words');if(W)W.onclick=e12WordList;
+  document.querySelectorAll('.e12Pr').forEach(b=>b.onclick=()=>startE12Practice(b.dataset.c));
+  const E=$('#e12Exam');if(E)E.onclick=()=>startE12Exam();}
+function e12WordList(){modal(`<h2>📖 ${E12_TITLE}</h2><p class="endate">📅 נוסף ב־${E12_ADDED}</p><div class="enwl">${E12_WORDS.map(w=>`<div class="enwr ${e12Mastered(w.id)?'m':''}"><b dir="ltr">${w.en}</b>${speakBtn({en:w.en})}<span>${w.he}</span>${e12Mastered(w.id)?'🎓':''}</div>`).join('')}</div><button class="btn green" onclick="closeModal()">סגור</button>`);bindSpk($('#modalBox'));}
+let E12L=0;
+function e12OpenLearn(i){E12L=Math.max(0,Math.min(E12_WORDS.length-1,i));const w=E12_WORDS[E12L];const s=e12State();s.learn=Math.max(+s.learn||0,E12L+1);persistSafe();
+  show('e12learn');
+  $('#e12LearnBody').innerHTML=`<div class="lprog">${E12_WORDS.map((_,k)=>`<span class="${k<=E12L?'on':''}"></span>`).join('')}</div>
+    <div class="e12fc"><div class="lnum">${E12L+1} / ${E12_WORDS.length} · <span class="endate">📅 נוסף ב־${E12_ADDED}</span></div>
+    <div class="enask">מילה חדשה</div><div class="enword" dir="ltr">${w.en} ${speakBtn({en:w.en})}</div><div class="he">${w.he}</div></div>
+    <div class="navrow"><button class="btn ghost" id="e12Lp" ${E12L?'':'style="visibility:hidden"'}>→ הקודם</button>${E12L<E12_WORDS.length-1?'<button class="btn green" id="e12Ln">הבא ←</button>':'<button class="btn green pulse" id="e12Ld">✅ סיימתי – לתרגול</button>'}</div>
+    <button class="btn ghost" id="e12Lb" style="margin-top:10px">🔤 חזרה לאנגלית</button>`;
+  bindSpk($('#e12LearnBody'));
+  const g=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f;};g('e12Lp',()=>e12OpenLearn(E12L-1));g('e12Ln',()=>e12OpenLearn(E12L+1));g('e12Ld',()=>{show('english');});g('e12Lb',()=>show('english'));}
+let EQ12=null;
+function startE12Practice(cid){closeModal();const C=E12_CHUNKS.find(x=>x.id===cid);if(!C)return;
+  const ws=C.ids.map(id=>E12W[id]);
+  const qs=shuffle(ws).map(w=>{const r=e12W(w.id);const dir=r.eh&&!r.he?'he':r.he&&!r.eh?'eh':(Math.random()<.5?'eh':'he');return e12Question(w,dir,ws);});
+  EQ12={exam:false,cid,qs,idx:0,res:[],score:0,qt:[],log:[],newM:0,miss:[],title:`🔤 ${C.t} · נוסף ב־${E12_ADDED}`};
+  show('e12quiz');e12Draw();window.scrollTo(0,0);}
+function startE12Exam(keepModal){if(!keepModal)closeModal();
+  const qs=[];E12_WORDS.forEach(w=>{qs.push(e12Question(w,'eh',E12_WORDS));qs.push(e12Question(w,'he',E12_WORDS));});
+  EQ12={exam:true,cid:null,qs:shuffle(qs),idx:0,res:[],score:0,qt:[],log:[],newM:0,miss:[],title:`📝 מבחן ${E12_TITLE}`};
+  show('e12exam');e12Draw();window.scrollTo(0,0);}
+function e12Els(){const ex=EQ12&&EQ12.exam;return{head:ex?'#e12xHead':'#e12qHead',prompt:ex?'#e12xPrompt':'#e12qPrompt',opts:ex?'#e12xOpts':'#e12qOpts',talk:ex?'#e12xTalk':'#e12qTalk',next:ex?'#e12xNext':'#e12qNext'};}
+function e12Head(){const n=EQ12.qs.length,ex=EQ12.exam;return `<div class="qhead"><div class="scorebig">${ex?'📝':'⭐'} <span class="co">${EQ12.score}/${n}</span></div><div class="prog">${EQ12.qs.map((_,k)=>{const r=EQ12.res[k];return `<span class="${r==='st'?'st':r==='x'?'bad':k===EQ12.idx?'cur':''}">${r==='st'?starSvg():r==='x'?'✗':''}</span>`;}).join('')}</div></div><div class="qnum" style="margin-top:8px">${EQ12.title} · שאלה ${EQ12.idx+1} מתוך ${n}</div>`;}
+function e12Draw(){const el=e12Els(),q=EQ12.qs[EQ12.idx],w=q.w;EQ12.done=false;tmStart();
+  $(el.head).innerHTML=e12Head();
+  $(el.prompt).innerHTML=q.dir==='eh'?`<div class="enask">מה הפירוש של</div><div class="enword" dir="ltr">${w.en} ${speakBtn({en:w.en})}</div>`:`<div class="enask">איך אומרים באנגלית</div><div class="enword">${w.he}</div>`;
+  $(el.opts).innerHTML=q.opts.map((o,k)=>`<button class="opt enopt" data-k="${k}" ${q.dir==='he'?'dir="ltr"':''}>${o.t}</button>`).join('');
+  say(el.talk,EQ12.exam?'בחר את התשובה הנכונה. בהצלחה! 🍀':'בחר את התשובה הנכונה 👆','');
+  $(el.next).style.display='none';bindSpk($(el.prompt));
+  $(el.opts).querySelectorAll('.enopt').forEach(b=>b.onclick=()=>e12Answer(+b.dataset.k));}
+function e12Answer(k){if(!EQ12||EQ12.done)return;EQ12.done=true;const el=e12Els(),q=EQ12.qs[EQ12.idx],o=q.opts[k],secs=tmStop()/1000;EQ12.qt[EQ12.idx]=Math.round(secs*10)/10;
+  const bs=[...$(el.opts).querySelectorAll('.enopt')];bs.forEach(b=>b.disabled=true);const right=q.opts.find(x=>x.ok);
+  if(o.ok){EQ12.score++;EQ12.res[EQ12.idx]='st';if(!EQ12.exam){if(e12Credit(q.w.id,q.dir))EQ12.newM++;}bs[k].classList.add('right');sfx('good');say(el.talk,pick(PRAISE)+(e12Mastered(q.w.id)&&e12W(q.w.id).m>Date.now()-3000&&!EQ12.exam?`<br>🎓 המילה <b dir="ltr">${q.w.en}</b> נלמדה במערך הזה!`:''),'happy');}
+  else{EQ12.res[EQ12.idx]='x';EQ12.miss.push(q.w);
+    const r={t:Date.now(),e:{u:'en',key:'e12:'+q.w.id,tpl:'e12',args:[],lvl:0},en:1,ex:!!EQ12.exam,st:EQ12.title,g:[o.t],c:right.t,s:Math.round(secs),pr:q.dir==='eh'?`מה הפירוש של <b dir="ltr">${q.w.en}</b>?`:`איך אומרים באנגלית: <b>${q.w.he}</b>?`,fx:false};
+    const L=mlogOf('en');L.push(r);if(L.length>LOG_CAP)L.splice(0,L.length-LOG_CAP);EQ12.log.push(r);
+    bs[k].classList.add('wrong');bs[q.opts.indexOf(right)].classList.add('right','showright');sfx('bad');
+    say(el.talk,`לא הפעם 🙂<br>✅ התשובה הנכונה: <b ${q.dir==='he'?'dir="ltr"':''}>${right.t}</b><div class="why yes">👍 <b>למה כן:</b> ${q.x}</div><div class="why no">❌ <b>למה לא ${o.t}:</b> ${o.why}</div>`,'oops');}
+  persistSafe();$(el.head).innerHTML=e12Head();const n=$(el.next);n.style.display='';n.textContent=EQ12.idx===EQ12.qs.length-1?'לתוצאה 🏁':'לשאלה הבאה ←';
+  try{const t=$(el.talk);const rc=t.getBoundingClientRect();if(rc.top<0||rc.bottom>innerHeight)t.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}}
+function e12BindNext(sel,fn){const n=$(sel);if(n)n.onclick=fn;}
+e12BindNext('#e12qNext',()=>{if(!EQ12||!EQ12.done)return;if(EQ12.idx<EQ12.qs.length-1){EQ12.idx++;e12Draw();window.scrollTo(0,0);}else e12Finish();});
+e12BindNext('#e12xNext',()=>{if(!EQ12||!EQ12.done)return;if(EQ12.idx<EQ12.qs.length-1){EQ12.idx++;e12Draw();window.scrollTo(0,0);}else e12Finish();});
+function e12Finish(){const n=EQ12.qs.length,c=EQ12.score,score=Math.round(c/n*100);
+  const a={t:Date.now(),u:'en',m:EQ12.exam?'e12x':'e12',i:EQ12.cid,c,n,d:Math.round(EQ12.qt.reduce((x,y)=>x+(y||0),0)),cs:Math.round(EQ12.qs.reduce((s,_,i)=>s+(EQ12.res[i]==='st'?EQ12.qt[i]||0:0),0)*10)/10};
+  SAVE.att.push(a);if(SAVE.att.length>ATT_CAP)SAVE.att.splice(0,SAVE.att.length-ATT_CAP);
+  let prev=null;if(EQ12.exam){const ex=e12State().ex;prev=ex.best;ex.n=(+ex.n||0)+1;ex.last=score;if(prev==null||score>prev)ex.best=score;}
+  else if(EQ12.cid){const s=e12State();const r=s.ch[EQ12.cid]=s.ch[EQ12.cid]||{best:null,n:0,ok:0};r.n=(+r.n||0)+1;r.best=r.best==null?c:Math.max(r.best,c);if(c===n&&!r.ok)r.ok=Date.now();}
+  persistSafe();
+  const seen=new Set(),miss=[];EQ12.miss.forEach(w=>{if(!seen.has(w.id)){seen.add(w.id);miss.push(w);}});
+  const msg=EQ12.exam?(score===100?'100! מושלם! 🏆':score>=85?'מצוין! 🌟':score>=70?'יפה מאוד! 💪':'ממשיכים ללמוד – כל תשובה מקרבת! 🌱'):(c===n?'מושלם! 🌟':c>=n*.7?'יפה מאוד! 💪':'ממשיכים ללמוד 🌱');
+  show('summary');
+  $('#sumCard').innerHTML=`<div class="qnum" style="font-size:18px">${EQ12.title}</div><div class="sumscore" id="sumScore">${EQ12.exam?score:c}<small>/${EQ12.exam?100:n}</small></div>
+   <div class="rdots">${EQ12.res.map(x=>`<i class="${x==='st'?'st':'bad'}"></i>`).join('')}</div>
+   <div class="summsg">${msg}</div>
+   <div class="sumsub">נכון: <b>${c} מתוך ${n}</b>${EQ12.exam?(prev!=null?` · השיא הקודם: <b>${prev}/100</b>${score>prev?' – 🎉 שיא חדש!':''}`:''):`<br>🎓 מילים חדשות שנלמדו במערך: <b>${EQ12.newM}</b> · 📚 ${e12DoneN()}/31`}</div>${timeLine(Object.assign({},a,{m:EQ12.exam?'exam':'stage'}))}
+   ${miss.length?`<div class="exreview"><h3 class="ph3">🔍 מילים שכדאי לחזור עליהן – ${miss.length}</h3>${miss.map(w=>`<div class="ptopic"><span class="pn" dir="ltr">${w.en}</span><span class="pt"><b>${w.he}</b></span></div>`).join('')}</div>`:EQ12.exam?'<div class="chempty">🎉 אין טעויות בכלל!</div>':''}
+   ${EQ12.log.length?`<div class="exreview"><h3 class="ph3">בדיקת התשובות</h3>${EQ12.log.map((x,i)=>mistakeItem(x,'e12'+i)).join('')}</div>`:''}
+   <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn orange" id="e12Again">${EQ12.exam?'🔄 עוד פעם את המבחן':'▶ עוד תרגול'}</button><button class="btn" id="e12Home">🔤 לאנגלית</button><button class="btn ghost" id="e12Prog">📈 ההתקדמות שלי</button></div>`;
+  const ex=EQ12.exam,cid=EQ12.cid;$('#e12Again').onclick=()=>ex?startE12Exam():startE12Practice(cid);$('#e12Home').onclick=()=>show('english');$('#e12Prog').onclick=()=>openProgress('en');
+  if((EQ12.exam&&score>=85)||(!EQ12.exam&&c===n)){sfx('win');confetti(3000,180);}else sfx('good');}
+function deepHashName(){const h=(location.hash||'').replace(/^#/,'').split('?')[0];
+  if(h==='ar-exam'||h==='arexam')return 'ar-exam';
+  if(h==='en-1207-exam'||h==='en1207-exam'||h==='en1207exam')return 'en-1207-exam';
+  if(h==='en-1207'||h==='en1207')return 'en-1207';
+  const id=(document.querySelector('.screen.on')||{}).id;
+  if(id==='arexam')return 'ar-exam';if(id==='e12exam')return 'en-1207-exam';if(id==='e12learn'||id==='e12quiz')return 'en-1207';
+  return '';}
+function e12ExamHash(){return deepHashName()==='en-1207-exam';}
+function e12SetHash(){const n=deepHashName();return n==='en-1207'||n==='en-1207-exam';}
+function applyDeepHash(){let pending='';try{pending=localStorage.getItem('adamHash')||'';if(pending)localStorage.removeItem('adamHash');}catch(e){}
+  const raw=pending||deepHashName();
+  const norm=raw==='arexam'?'ar-exam':(raw==='en1207'||raw==='en-1207')?'en-1207':(raw==='en1207-exam'||raw==='en1207exam'||raw==='en-1207-exam')?'en-1207-exam':raw;
+  if(norm!=='ar-exam'&&norm!=='en-1207'&&norm!=='en-1207-exam')return false;
+  try{localStorage.setItem('adamLoginAsked','1');}catch(e){}
+  if(norm==='ar-exam'){if(window.startArVocExam)startArVocExam(true);return true;}
+  if(norm==='en-1207-exam'){startE12Exam(true);return true;}
+  show('english');setTimeout(()=>{try{const c=$('#e12Card');if(c)c.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}},200);return true;}
+function arApplyHash(){return applyDeepHash();}
+window.addEventListener('hashchange',()=>{const n=deepHashName();if(n==='ar-exam'&&window.startArVocExam)startArVocExam();else if(n==='en-1207-exam')startE12Exam();else if(n==='en-1207')show('english');});
+window.__app.E12={E12_WORDS,E12_CHUNKS,E12_TITLE,E12_ADDED,e12State,e12W,e12Question,startE12Exam,startE12Practice,e12OpenLearn,e12DoneN,get EQ12(){return EQ12;}};
+window.startE12Exam=startE12Exam;window.applyDeepHash=applyDeepHash;window.arApplyHash=arApplyHash;window.deepHashName=deepHashName;
+
 /* ============ v8: exams (25 questions, medium+ difficulty, no hints, review at the end) ============ */
 const EXAM_N=25,EXAM_FROM=40;   /* ranks 41-100 of each topic's ranked bank = top 60% (medium & hard) */
 const EXAM_TOPICS=[1,2,3,4,5,6,7,8,'ang'];
@@ -3463,6 +3668,11 @@ function mergeSaves(A,B){A=A||{};B=B||{};const newer=(+B._ts||0)>(+A._ts||0)?B:A
   if(M.arch==null&&O.arch!=null)M.arch=O.arch;
   {const seen=new Set((M.sumx||[]).map(a=>a.t));M.sumx=(M.sumx||[]).concat((O.sumx||[]).filter(a=>!seen.has(a.t))).sort((a,b)=>a.t-b.t).slice(-200);}
   M.cmpl=Math.max(+M.cmpl||0,+O.cmpl||0);M.arl=Math.max(+M.arl||0,+O.arl||0);M.arx=mergeEx(M.arx,O.arx);
+  if(O.e12){M.e12=M.e12||{};M.e12.w=M.e12.w||{};M.e12.ch=M.e12.ch||{};
+    Object.keys(O.e12.w||{}).forEach(k=>{const o=O.e12.w[k]||{},m=M.e12.w[k]=M.e12.w[k]||{eh:0,he:0,m:0};m.eh=mx(m.eh,o.eh);m.he=mx(m.he,o.he);m.m=(+m.m&&+o.m)?Math.min(+m.m,+o.m):(+m.m||+o.m||0);});
+    Object.keys(O.e12.ch||{}).forEach(k=>{const o=O.e12.ch[k]||{},m=M.e12.ch[k]=M.e12.ch[k]||{best:null,n:0,ok:0};m.best=m.best==null?o.best:o.best==null?m.best:Math.max(m.best||0,o.best||0);m.n=mx(m.n||0,o.n||0);m.ok=(+m.ok&&+o.ok)?Math.min(+m.ok,+o.ok):(+m.ok||+o.ok||0);});
+    M.e12.learn=Math.max(+M.e12.learn||0,+O.e12.learn||0);M.e12.ex=mergeEx(M.e12.ex,O.e12.ex);}
+
   M._ts=Math.max(+A._ts||0,+B._ts||0);return M;}
 function applySave(M){Object.keys(SAVE).forEach(k=>delete SAVE[k]);Object.assign(SAVE,M);try{migrateSave();progClean();examsClean();enClean();hebClean();sciClean();chalClean();}catch(e){}
   LASTS=null;persist();const cur=(document.querySelector('.screen.on')||{}).id;if(['home','english','hebrew','science','science2','review','computers','arabic','unit','exams','progress'].includes(cur)){if(cur==='unit'&&HUB!=null)renderStages();else if(cur==='exams')renderExams();else if(cur==='progress')renderProgress();else show(cur);}}
@@ -3490,7 +3700,7 @@ const GLOGO='<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true">
 const APP_URL='https://vbuchatsky-source.github.io/adam/';
 const escH=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function googleUrl(){const back=/^https?:$/.test(location.protocol)?location.origin+location.pathname:APP_URL;return SB_URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(back);}
-function googleLogin(){try{localStorage.setItem(ASKED_KEY,'1');localStorage.setItem('adamGooglePending','1');if((typeof arExamHash==='function'&&arExamHash())||(document.querySelector('.screen.on')||{}).id==='arexam')localStorage.setItem('adamHash','ar-exam');}catch(e){}persist();location.assign(googleUrl());}
+function googleLogin(){try{localStorage.setItem(ASKED_KEY,'1');localStorage.setItem('adamGooglePending','1');{const d=typeof deepHashName==='function'&&deepHashName();if(d)localStorage.setItem('adamHash',d);}}catch(e){}persist();location.assign(googleUrl());}
 async function sbUser(at){const r=await fetch(SB_URL+'/auth/v1/user',{headers:{apikey:SB_KEY,Authorization:'Bearer '+at}});if(!r.ok)throw new Error('user '+r.status);return r.json();}
 function profOf(u){const m=(u&&u.user_metadata)||{};return {name:m.full_name||m.name||'',pic:m.avatar_url||m.picture||'',prov:(u&&u.app_metadata&&u.app_metadata.provider)||''};}
 /* return from Google: tokens arrive in the URL hash (implicit flow) */
@@ -3499,7 +3709,7 @@ async function handleOAuthReturn(){const h=location.hash||'';if(!/access_token=|
   if(P.get('error_description')){modal(`<h2>ההתחברות עם Google לא הצליחה 😕</h2><p style="font-size:17px">${escH(P.get('error_description'))}</p><button class="btn green" onclick="closeModal()">אוקיי</button>`);return true;}
   const at=P.get('access_token');try{const u=await sbUser(at);setAuth(Object.assign({at,rt:P.get('refresh_token'),exp:Date.now()+((+P.get('expires_in')||3600)-60)*1000,uid:u.id,email:u.email},profOf(u)));
     try{await rest('POST','profiles?on_conflict=user_id',{user_id:AUTH.uid,display_name:AUTH.name||showName()},{headers:{Prefer:'resolution=merge-duplicates,return=minimal'}});}catch(x){}
-    await cloudSyncFull();try{if(localStorage.getItem('adamHash')==='ar-exam'){localStorage.removeItem('adamHash');try{history.replaceState(null,'',location.pathname+location.search+'#ar-exam');}catch(z){}if(window.startArVocExam)startArVocExam(true);}}catch(z){}modal(`<div class="mascot mood-happy" style="margin:0 auto;width:90px;height:96px">${ROBO}</div><h2>התחברת, ${escH(showName())}! 🎉</h2><p style="font-size:18px">מעכשיו ההתקדמות שלך נשמרת בענן, ואפשר להמשיך מכל מכשיר.</p><button class="btn green" onclick="closeModal()">יאללה! 👍</button>`);}
+    await cloudSyncFull();try{const pending=localStorage.getItem('adamHash');if(pending){try{history.replaceState(null,'',location.pathname+location.search+'#'+pending);}catch(z){}if(window.applyDeepHash)applyDeepHash();else if(pending==='ar-exam'&&window.startArVocExam){localStorage.removeItem('adamHash');startArVocExam(true);}}}catch(z){}modal(`<div class="mascot mood-happy" style="margin:0 auto;width:90px;height:96px">${ROBO}</div><h2>התחברת, ${escH(showName())}! 🎉</h2><p style="font-size:18px">מעכשיו ההתקדמות שלך נשמרת בענן, ואפשר להמשיך מכל מכשיר.</p><button class="btn green" onclick="closeModal()">יאללה! 👍</button>`);}
   catch(e){modal(`<h2>ההתחברות עם Google לא הצליחה 😕</h2><p style="font-size:17px">נסה שוב בעוד רגע.</p><button class="btn green" onclick="closeModal()">אוקיי</button>`);}return true;}
 function loginScreen(mode){mode=mode||'in';try{localStorage.setItem(ASKED_KEY,'1');}catch(e){}
   modal(`<div class="mascot" style="margin:0 auto;width:80px;height:86px">${ROBO}</div><h2>${mode==='in'?'🔑 התחברות':'✨ הרשמה'}</h2>
