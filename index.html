@@ -480,6 +480,12 @@ details.whatis{margin-top:6px}details.whatis summary{cursor:pointer;color:#5b5bd
 .hwi{position:relative}.hwn{position:absolute;top:8px;inset-inline-start:-0px;display:none}
 .hwi:has(.hwn){display:grid;grid-template-columns:26px 1fr;column-gap:6px;direction:rtl}.hwi:has(.hwn) .hwn{display:flex;position:static;grid-row:1/3;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#26304f;color:#fff;font-weight:700;font-size:.8rem;margin-top:2px}
 .hwexh{font-size:1rem;margin-top:14px}
+/* v28 hebrew vocab */
+.hvw{font-size:2rem;font-weight:800}.hvm{font-size:1.35rem}
+.hvsent{font-size:1.35rem;line-height:1.7;padding:8px 4px}.hvsent.small{font-size:1.05rem;color:#4a5274;margin-top:8px}
+.hvblank{display:inline-block;min-width:90px;border-bottom:3px solid #5b5bd6;color:#5b5bd6}
+.hvfc{text-align:center}.hvmean{margin:10px 0}.hvfc .btn.orange{margin-top:10px}
+.hvwl .enwr{grid-template-columns:28px auto 1fr auto}.hvn2{color:#7a809c;font-size:.85rem}
 /* ===== angles side-track ===== */
 .sidetrack{margin:22px 0 8px;padding:14px 12px 16px;border-radius:30px;background:repeating-linear-gradient(45deg,#f3eeff,#f3eeff 14px,#ece5ff 14px,#ece5ff 28px);border:3px dashed #a78bfa}
 .sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 4px 10px}
@@ -821,6 +827,26 @@ details.whatis{margin-top:6px}details.whatis summary{cursor:pointer;color:#5b5bd
   <div class="opts enopts" id="e12xOpts"></div>
   <div class="talk" id="e12xTalk"><div class="mascot"></div><div class="bubble"></div></div>
   <div class="navrow"><span></span><button class="btn green pulse" id="e12xNext" style="display:none">לשאלה הבאה ←</button></div>
+ </div>
+</section>
+
+<section id="hvlearn" class="screen">
+ <div class="home" id="hvLearnBody"></div>
+</section>
+<section id="hvquiz" class="screen">
+ <div class="home enq">
+  <div class="card"><div id="hvqHead"></div><div class="prompt" id="hvqPrompt"></div></div>
+  <div class="opts enopts" id="hvqOpts"></div>
+  <div class="talk" id="hvqTalk"><div class="mascot"></div><div class="bubble"></div></div>
+  <div class="navrow"><span></span><button class="btn green pulse" id="hvqNext" style="display:none">לשאלה הבאה ←</button></div>
+ </div>
+</section>
+<section id="hvexam" class="screen e12exam">
+ <div class="home enq">
+  <div class="card"><div id="hvxHead"></div><div class="prompt" id="hvxPrompt"></div></div>
+  <div class="opts enopts" id="hvxOpts"></div>
+  <div class="talk" id="hvxTalk"><div class="mascot"></div><div class="bubble"></div></div>
+  <div class="navrow"><span></span><button class="btn green pulse" id="hvxNext" style="display:none">לשאלה הבאה ←</button></div>
  </div>
 </section>
 
@@ -3657,7 +3683,7 @@ function hubHomework(){const box=$('#hubHw');if(!box)return;const kid=kidNow(),K
    ${ex.length?`<h3 class="hubh hwexh">📝 מבחנים במערכת השעות</h3><ul class="hwl">${ex.map(hwRow).join('')}</ul>`:''}`;
 }
 /* --- subjects + their content, newest first. Every item has a date (added) and a type. Future sets: add an item here. --- */
-const SUBJ_LIST=[{k:'en',n:'אנגלית',e:'🔤'},{k:'ar',n:'ערבית',e:'🌙'},{k:'cmp',n:'מחשבים',e:'💻'},{k:'sci',n:'מדעים',e:'🔬'},{k:'math',n:'חשבון',e:'🧮'},{k:'heb',n:'הבעה',e:'✍️'}];
+const SUBJ_LIST=[{k:'en',n:'אנגלית',e:'🔤'},{k:'ar',n:'ערבית',e:'🌙'},{k:'cmp',n:'מחשבים',e:'💻'},{k:'sci',n:'מדעים',e:'🔬'},{k:'math',n:'חשבון',e:'🧮'},{k:'heb',n:'הבעה',e:'✍️'},{k:'hv',n:'אוצר מילים בעברית',e:'📖'}];
 const dKey=s=>{const [d,m,y]=s.split('.');return (+y)*1e4+(+m)*100+(+d);};
 function stagesDone(S){try{return S.STAGES.filter(x=>S.rec(x.id).ok).length;}catch(e){return 0;}}
 function hubNextStage(S){try{return S.STAGES.find(x=>!S.rec(x.id).ok&&!(S.C.locked&&S.C.locked(x)));}catch(e){return null;}}
@@ -3693,6 +3719,10 @@ function SUBJ_ITEMS(k){
   if(k==='heb'){return [
      {added:'22.10.26',type:'תרגול',title:'סיכום טקסט',sub:'מדביקים טקסט וכותבים סיכום',act:['▶ לפתוח',()=>openSumm()]},
      {added:'14.10.26',type:'הכנה למבחן',title:'הבעה – שלבים לפי דפי ההכנה',sub:'רעיון מרכזי, מילות קישור, מאזכרים ועוד',prog:`⭐ ${stagesDone(HEB)}/${HEB.STAGES.length} שלבים`,act:['📂 לפתוח',()=>show('hebrew')]}];}
+  if(k==='hv'){const s=hvState(),rev=hvReviewIds().length;return [
+     {added:HV_ADDED,type:'הכנה למבחן',title:'מילים קשות ופירושן – 27 מילים',sub:'כרטיסיות ➜ 3 תרגולים בשני הכיוונים ➜ השלמת משפט ➜ מבחן',prog:`🎓 ${hvDoneN()}/${HV_N} נלמדו${s.ex.best!=null?` · 🏅 מבחן: ${s.ex.best}/100`:''}${rev?` · 🔁 לחזרה: ${rev}`:''}`,
+      act:(+s.learn||0)<HV_N?['📖 קודם כרטיסיות',()=>hvOpenLearn(Math.min(+s.learn||0,HV_N-1))]:['▶ תרגול 1',()=>startHvChunk('a')],
+      more:[['✏️ השלמת משפט',()=>startHvSentences()],['📝 מבחן',()=>startHvExam()]].concat(rev?[['🔁 חזרה על טעויות',()=>startHvReview()]]:[],[['👀 המילים',()=>hvWordList()]])},]}
   return [];}
 function itemsOf(k){let a=[];try{a=SUBJ_ITEMS(k);}catch(e){console.warn(e);}return a.sort((x,y)=>dKey(y.added)-dKey(x.added));}
 let HUB_ACTS=[];
@@ -3720,16 +3750,227 @@ const SUBJ_FULL={en:'english',ar:'arabic',cmp:'computers',sci:'science2',math:'h
 function openSubjPage(k){SUBJ_CUR=k;show('subjpage');}
 function renderSubjPage(){const k=SUBJ_CUR||'en',s=SUBJ_LIST.find(x=>x.k===k),kid=kidNow();const B=$('#subjBody');if(!B)return;HUB_ACTS=[];
   const its=kid==='adam'?itemsOf(k):[];
-  const hw=(kid==='adam'||kid==='tom')?hubItems(kid):{up:[],nod:[]};const sw={en:/אנגלית|english/i,ar:/ערבית/,cmp:/מחשב|מדמ/,sci:/מדע/,math:/חשבון|מתמטיקה/,heb:/הבעה|עברית|ספרות|שפה/}[k];
+  const hw=(kid==='adam'||kid==='tom')?hubItems(kid):{up:[],nod:[]};const sw={en:/אנגלית|english/i,ar:/ערבית/,cmp:/מחשב|מדמ/,sci:/מדע/,math:/חשבון|מתמטיקה/,heb:/הבעה|עברית|ספרות|שפה/,hv:/אוצר מילים/}[k];
   const mine=maOrder(kid).concat(maExams(kid)).filter(t=>sw.test(t.subject||'')||sw.test(t.description||''));
   B.innerHTML=`<div class="sphead"><button class="btn ghost small" id="spBack">→ למסך הראשי</button><h1>${s.e} ${s.n}${kid==='tom'?' – טום':''}</h1></div>
    ${mine.length?`<div class="sphw"><b>📚 להגשה במקצוע:</b><ul class="hwl">${mine.map(hwRow).join('')}</ul></div>`:''}
-   ${its.length?`<div class="tl">${its.map((it,i)=>itemCard(it,i===0,null)).join('')}</div><button class="btn ghost small spfull" id="spFull">📂 כל התוכן של ${s.n} (המסך המלא)</button>`:`<div class="tomnote">${kid==='tom'?'עוד אין כאן תרגול לטום – בקרוב 🙂':'עוד אין כאן תוכן.'}</div>`}`;
+   ${its.length?`<div class="tl">${its.map((it,i)=>itemCard(it,i===0,null)).join('')}</div>${SUBJ_FULL[k]?`<button class="btn ghost small spfull" id="spFull">📂 כל התוכן של ${s.n} (המסך המלא)</button>`:''}`:`<div class="tomnote">${kid==='tom'?'עוד אין כאן תרגול לטום – בקרוב 🙂':'עוד אין כאן תוכן.'}</div>`}`;
   $('#spBack').onclick=()=>show('hub');const f=$('#spFull');if(f)f.onclick=()=>{if(k==='sci')SAVE.subj='sci';show(SUBJ_FULL[k]);};bindActs(B);}
 /* collapse long hero paragraphs on the full subject screens behind "מה זה?" */
 function hubCollapseHero(id){try{const sc=document.getElementById(id);if(!sc)return;sc.querySelectorAll('.hero .heroTxt > p').forEach(p=>{if(p.closest('details'))return;const d=document.createElement('details');d.className='whatis';d.innerHTML='<summary>מה זה? ℹ️</summary>';p.parentNode.insertBefore(d,p);d.appendChild(p);});}catch(e){}}
 window.__app.KH={maOrder,maExams,renderHub,openSubjPage,itemsOf,hubItems,maLoad,kidNow,setKid,get MA(){return MA;}};
 window.openSubjPage=openSubjPage;
+
+/* ============ v28: אוצר מילים בעברית – "מילים קשות ופירושן" 8.12.26 (27 מילים). Separate save key SAVE.hv ============ */
+const HV_TITLE='מילים קשות ופירושן 8.12.26 (27 מילים)';
+const HV_ADDED='8.12.26';
+const HV_WORDS=[
+ {id:'nohagim',w:'נוהגים',m:'רגילים לעשות, מתנהגים בדרך מסוימת'},
+ {id:'bshel',w:'בשל כך',m:'בגלל זה, כתוצאה מכך'},
+ {id:'drusha',w:'הדרושה',m:'הנחוצה, שצריך אותה'},
+ {id:'retzuya',w:'הרצויה',m:'המתאימה או המבוקשת'},
+ {id:'novim',w:'נובעים',m:'נגרמים כתוצאה ממשהו'},
+ {id:'hergelei',w:'הרגלי שינה',m:'הדרך שבה אדם רגיל לישון'},
+ {id:'giruim',w:'גירויים חיצוניים',m:'דברים מהסביבה המעוררים את החושים ומפריעים'},
+ {id:'alulim',w:'עלולים',m:'יכולים, עשויים – בדרך כלל משהו לא טוב'},
+ {id:'asuya',w:'עשויה',m:'יכולה, ייתכן שתקרה'},
+ {id:'leitims',w:'לעיתים',m:'לפעמים'},
+ {id:'mithapchot',w:'מתהפכות',m:'משתנות לסדר הפוך'},
+ {id:'hashlachot',w:'השלכות',m:'תוצאות של פעולה או מצב'},
+ {id:'tzorech',w:'צורך בסיסי',m:'דבר חיוני שאדם זקוק לו'},
+ {id:'mafrish',w:'מפריש',m:'משחרר חומר מתוך הגוף'},
+ {id:'tifkudim',w:'תפקודים',m:'פעולות או יכולות של הגוף'},
+ {id:'mitmashech',w:'מתמשך',m:'שנמשך לאורך זמן'},
+ {id:'hushtabshu',w:'השתבשו',m:'יצאו מהסדר הרגיל, נפגעו'},
+ {id:'lehakpid',w:'להקפיד',m:'לשים לב ולפעול בצורה מדויקת'},
+ {id:'lehimana',w:'להימנע',m:'לא לעשות דבר מסוים'},
+ {id:'neima',w:'נעימה',m:'נוחה, טובה ומהנה לשהייה'},
+ {id:'meorerim',w:'מעוררים',m:'גורמים לפעילות או לתגובה'},
+ {id:'samuch',w:'סמוך',m:'קרוב בזמן או במקום'},
+ {id:'lemoed',w:'למועד',m:'לזמן שנקבע'},
+ {id:'lehistagel',w:'להסתגל',m:'להתרגל למצב חדש'},
+ {id:'hakatza',w:'הקיצה',m:'התעוררות משינה'},
+ {id:'hadragati',w:'הדרגתי',m:'שנעשה לאט, שלב אחר שלב'},
+ {id:'hitayfut',w:'התעייפות',m:'מצב שבו הגוף מרגיש עייף'}
+];
+const HV_N=HV_WORDS.length;
+const HVW=Object.fromEntries(HV_WORDS.map(w=>[w.id,w]));
+const HV_EX={
+ nohagim:'אנחנו ___ ללכת לישון בשעה קבועה בכל ערב.',
+ bshel:'שכחתי לכוון את השעון המעורר, ו___ איחרתי לבית הספר.',
+ drusha:'כדי להתרכז בשיעור צריך את כמות השינה ___ לגוף.',
+ retzuya:'הגענו לתוצאה ___: ציון גבוה במבחן.',
+ novim:'רוב הבעיות בשינה ___ מהרגלים לא נכונים.',
+ hergelei:'___ טובים עוזרים להירדם מהר.',
+ giruim:'רעש מהרחוב ואור חזק הם ___ שמפריעים להירדם.',
+ alulim:'ילדים שלא ישנים מספיק ___ להירדם בכיתה.',
+ asuya:'שנת צהריים קצרה ___ לעזור להרגיש רעננים.',
+ leitims:'___ אני מתעורר באמצע הלילה.',
+ mithapchot:'בעבודה בלילה שעות השינה והערות ___.',
+ hashlachot:'לחוסר שינה יש ___ על הריכוז ועל מצב הרוח.',
+ tzorech:'שינה היא ___ של הגוף, כמו אוכל ושתייה.',
+ mafrish:'בחושך הגוף ___ את הורמון השינה מלטונין.',
+ tifkudim:'בזמן השינה הגוף מבצע ___ חשובים, כמו חיזוק הזיכרון.',
+ mitmashech:'חוסר שינה ___ פוגע בבריאות.',
+ hushtabshu:'אחרי כמה לילות בלי שינה ___ שעות השינה שלו.',
+ lehakpid:'כדאי ___ על שעת שינה קבועה.',
+ lehimana:'לפני השינה כדאי ___ ממסכים.',
+ neima:'חדר שינה ___ הוא שקט, חשוך וקריר.',
+ meorerim:'אורות חזקים ורעשים ___ את המוח ומקשים להירדם.',
+ samuch:'לא כדאי לאכול ארוחה כבדה ___ לשעת השינה.',
+ lemoed:'הגענו ___ שנקבע, בדיוק בזמן.',
+ lehistagel:'אחרי טיסה רחוקה לוקח כמה ימים ___ לשעות החדשות.',
+ hakatza:'אחרי ___ בבוקר שתינו מים.',
+ hadragati:'המעבר מהחושך לאור צריך להיות ___, כדי לא להתעורר בבהלה.',
+ hitayfut:'אחרי יום ארוך של פעילות מרגישים ___.'
+};
+const HV_PAIR={alulim:['asuya'],asuya:['alulim'],drusha:['retzuya'],retzuya:['drusha'],samuch:['lemoed'],lemoed:['samuch'],meorerim:['giruim'],giruim:['meorerim'],bshel:['novim'],novim:['bshel'],lehakpid:['lehimana'],lehimana:['lehakpid']};
+const HV_DIFF={
+ alulim:'<b>עלולים</b> = יכולים, אבל בדרך כלל משהו <b>לא טוב</b> (עלולים להירדם בכיתה). <b>עשויה</b> = יכולה, בצורה <b>ניטרלית או טובה</b> (שנת צהריים עשויה לעזור).',
+ asuya:'<b>עשויה</b> = יכולה, בצורה <b>ניטרלית או טובה</b>. <b>עלולים</b> = יכולים, אבל בדרך כלל משהו <b>לא טוב</b>.',
+ drusha:'<b>הדרושה</b> = הנחוצה, <b>שחייבים</b> אותה. <b>הרצויה</b> = המתאימה או המבוקשת, מה <b>שרוצים</b> – לא בהכרח מה שחייבים.',
+ retzuya:'<b>הרצויה</b> = המתאימה או המבוקשת, מה <b>שרוצים</b>. <b>הדרושה</b> = הנחוצה, <b>שחייבים</b> אותה.',
+ samuch:'<b>סמוך</b> = <b>קרוב</b> בזמן או במקום (סמוך לשעת השינה). <b>למועד</b> = <b>לזמן שנקבע</b> מראש.',
+ lemoed:'<b>למועד</b> = <b>לזמן שנקבע</b> מראש. <b>סמוך</b> = <b>קרוב</b> בזמן או במקום.',
+ meorerim:'<b>מעוררים</b> = <b>גורמים</b> לפעילות או לתגובה (פועל). <b>גירויים חיצוניים</b> = <b>הדברים עצמם</b> מהסביבה, כמו רעש ואור, שמעוררים את החושים (שם עצם).',
+ giruim:'<b>גירויים חיצוניים</b> = <b>הדברים עצמם</b> מהסביבה שמעוררים את החושים (שם עצם). <b>מעוררים</b> = <b>גורמים</b> לפעילות (פועל).',
+ bshel:'<b>בשל כך</b> = בגלל זה – מחבר בין סיבה לתוצאה. <b>נובעים</b> = נגרמים כתוצאה ממשהו – פעולה של הדברים עצמם.',
+ novim:'<b>נובעים</b> = נגרמים כתוצאה ממשהו. <b>בשל כך</b> = בגלל זה.',
+ lehakpid:'<b>להקפיד</b> = לשים לב ולעשות בדיוק. <b>להימנע</b> = דווקא <b>לא</b> לעשות.',
+ lehimana:'<b>להימנע</b> = <b>לא</b> לעשות דבר מסוים. <b>להקפיד</b> = לשים לב ולעשות בדיוק.'
+};
+const HV_CHUNKS=[{id:'a',t:'תרגול 1 · מילים 1–9',ids:HV_WORDS.slice(0,9).map(w=>w.id)},{id:'b',t:'תרגול 2 · מילים 10–18',ids:HV_WORDS.slice(9,18).map(w=>w.id)},{id:'c',t:'תרגול 3 · מילים 19–27',ids:HV_WORDS.slice(18).map(w=>w.id)}];
+/* ---------- state (new key SAVE.hv) ---------- */
+function hvState(){if(!SAVE.hv||typeof SAVE.hv!=='object'||Array.isArray(SAVE.hv))SAVE.hv={};const s=SAVE.hv;
+  if(!s.w||typeof s.w!=='object')s.w={};if(!s.ch||typeof s.ch!=='object')s.ch={};if(!s.ex||typeof s.ex!=='object')s.ex={best:null,n:0,last:null};
+  if(!s.rev||typeof s.rev!=='object'||Array.isArray(s.rev))s.rev={};s.learn=+s.learn||0;return s;}
+function hvW(id){const s=hvState();let r=s.w[id];if(!r||typeof r!=='object')r=s.w[id]={wm:0,mw:0,sn:0,m:0,miss:0};['wm','mw','sn','m','miss'].forEach(k=>{r[k]=Number.isFinite(+r[k])?+r[k]:0;});return r;}
+const hvMastered=id=>!!hvW(id).m;
+const hvDoneN=()=>HV_WORDS.filter(w=>hvMastered(w.id)).length;
+const hvReviewIds=()=>{const s=hvState();return HV_WORDS.filter(w=>Object.prototype.hasOwnProperty.call(s.rev,w.id)).map(w=>w.id);};
+/* credit: learned = correct word→meaning AND (meaning→word or sentence) */
+function hvCredit(id,dir){const r=hvW(id);r[dir]=(+r[dir]||0)+1;if(!r.m&&r.wm>=1&&(r.mw>=1||r.sn>=1)){r.m=Date.now();return true;}return false;}
+/* ---------- questions ---------- */
+function hvWhyYes(w,dir){const d=HV_DIFF[w.id]&&(HV_PAIR[w.id]||[]).length?`<br>↔️ <b>להבדיל:</b> ${HV_DIFF[w.id]}`:'';
+  if(dir==='wm')return `המילה <b>${w.w}</b> פירושה <b>${w.m}</b>.${d}`;
+  return `<b>${w.w}</b> פירושה <b>${w.m}</b>.${dir==='sn'?`<br>במשפט: ${hvFill(w)}`:''}${d}`;}
+function hvFill(w){return escH2(HV_EX[w.id]||'').replace('___',`<u><b>${escH2(w.w)}</b></u>`);}
+function hvWhyNo(w,wrong,dir){const pair=(HV_PAIR[w.id]||[]).includes(wrong.id);
+  let t=`<b>${wrong.w}</b> פירושה <b>${wrong.m}</b> – זה לא הפירוש של <b>${w.w}</b>.`;
+  if(pair&&HV_DIFF[w.id])t=`↔️ ${HV_DIFF[w.id]}`;
+  if(dir==='sn')t+=`<br>במשפט הזה מתאים רק <b>${w.w}</b>: ${hvFill(w)}`;
+  return t;}
+function hvDistractors(w,scope,n){const pool=(scope&&scope.length>=4?scope:HV_WORDS).filter(x=>x.id!==w.id);
+  const pair=(HV_PAIR[w.id]||[]).map(id=>HVW[id]).filter(x=>x&&pool.includes(x));
+  const rest=shuffle(pool.filter(x=>!pair.includes(x)));
+  let ds=pair.concat(rest);if(ds.length<n)ds=ds.concat(shuffle(HV_WORDS.filter(x=>x.id!==w.id&&!ds.includes(x))));
+  return ds.slice(0,n);}
+/* dir: wm = word→meaning, mw = meaning→word, sn = sentence */
+function hvQuestion(w,dir,scope){const ds=hvDistractors(w,scope,3);
+  const lab=x=>dir==='wm'?x.m:x.w;
+  const opts=shuffle([{w,ok:1}].concat(ds.map(x=>({w:x,ok:0})))).map(o=>({id:o.w.id,t:lab(o.w),ok:o.ok,why:o.ok?'':hvWhyNo(w,o.w,dir)}));
+  return {w,dir,x:hvWhyYes(w,dir),opts};}
+/* ---------- sessions ---------- */
+let HVQ=null;
+function hvQueueFor(ids,dirs){const ws=ids.map(id=>HVW[id]);const scope=ws.length>=4?ws:HV_WORDS;const qs=[];
+  dirs.forEach(d=>shuffle(ws).forEach(w=>qs.push(hvQuestion(w,d,scope))));return qs;}
+function hvBegin(o){closeModal();HVQ=Object.assign({idx:0,score:0,first:{},res:[],qt:[],log:[],newM:0,miss:{},retryAdded:0,exam:false},o);
+  HVQ.qs.forEach(q=>{q.counted=true;});show(HVQ.exam?'hvexam':'hvquiz');hvDraw();window.scrollTo(0,0);}
+function startHvChunk(cid){const C=HV_CHUNKS.find(x=>x.id===cid);if(!C)return;hvBegin({mode:'chunk',cid,qs:hvQueueFor(C.ids,['wm','mw']),title:`🔤 ${C.t} · ${HV_ADDED}`});}
+function startHvSentences(){hvBegin({mode:'sent',qs:hvQueueFor(HV_WORDS.map(w=>w.id),['sn']),title:`✏️ השלמת מילה במשפט · ${HV_ADDED}`});}
+function startHvReview(){const ids=hvReviewIds();if(!ids.length){modal(`<h2>🔁 חזרה על מילים שטעיתי בהן</h2><p>אין כרגע מילים לחזרה 🎉</p><button class="btn green" onclick="closeModal()">סגור</button>`);return;}
+  hvBegin({mode:'review',qs:hvQueueFor(ids,['wm','sn']),title:`🔁 חזרה על מילים שטעיתי בהן (${ids.length})`});}
+function startHvExam(keepModal){if(!keepModal)closeModal();const ids=HV_WORDS.map(w=>w.id);
+  const D=['wm','mw','sn'];const qs=shuffle(shuffle(ids).map((id,i)=>hvQuestion(HVW[id],D[i%3])));
+  hvBegin({mode:'exam',exam:true,qs,title:`📝 מבחן ${HV_TITLE}`});}
+/* ---------- draw / answer ---------- */
+function hvEls(){const ex=HVQ&&HVQ.exam;return{head:ex?'#hvxHead':'#hvqHead',prompt:ex?'#hvxPrompt':'#hvqPrompt',opts:ex?'#hvxOpts':'#hvqOpts',talk:ex?'#hvxTalk':'#hvqTalk',next:ex?'#hvxNext':'#hvqNext'};}
+function hvCountedN(){return HVQ.qs.filter(q=>q.counted).length;}
+function hvHead(){const n=hvCountedN(),ex=HVQ.exam;const base=HVQ.qs.slice(0,n);
+  return `<div class="qhead"><div class="scorebig">${ex?'📝':'⭐'} <span class="co">${HVQ.score}/${n}</span></div><div class="prog">${base.map((q,k)=>{const r=HVQ.res[k];return `<span class="${r==='st'?'st':r==='x'?'bad':k===HVQ.idx?'cur':''}">${r==='st'?(typeof starSvg==='function'?starSvg():'★'):r==='x'?'✗':''}</span>`;}).join('')}</div></div><div class="qnum" style="margin-top:8px">${HVQ.title} · שאלה ${Math.min(HVQ.idx+1,HVQ.qs.length)} מתוך ${HVQ.qs.length}${HVQ.idx>=n?' · 🔁 חזרה על מילים שטעיתי בהן':''}</div>`;}
+function hvPromptHtml(q){const w=q.w;
+  if(q.dir==='wm')return `<div class="enask">מה הפירוש של</div><div class="enword hvw">${escH2(w.w)}</div>`;
+  if(q.dir==='mw')return `<div class="enask">איזו מילה פירושה</div><div class="enword hvw hvm">${escH2(w.m)}</div>`;
+  return `<div class="enask">השלם את המילה החסרה</div><div class="hvsent">${escH2(HV_EX[w.id]||'').replace('___','<span class="hvblank">______</span>')}</div>`;}
+function hvDraw(){const el=hvEls(),q=HVQ.qs[HVQ.idx];HVQ.done=false;tmStart();
+  $(el.head).innerHTML=hvHead();$(el.prompt).innerHTML=hvPromptHtml(q);
+  $(el.opts).innerHTML=q.opts.map((o,k)=>`<button class="opt enopt hvopt" data-k="${k}">${escH2(o.t)}</button>`).join('');
+  say(el.talk,HVQ.exam?'בחר את התשובה הנכונה. בהצלחה! 🍀':'בחר את התשובה הנכונה 👆','');
+  $(el.next).style.display='none';
+  $(el.opts).querySelectorAll('.hvopt').forEach(b=>b.onclick=()=>hvAnswer(+b.dataset.k));}
+function hvAnswer(k){if(!HVQ||HVQ.done)return;HVQ.done=true;const el=hvEls(),q=HVQ.qs[HVQ.idx],o=q.opts[k],w=q.w,secs=tmStop()/1000;HVQ.qt[HVQ.idx]=Math.round(secs*10)/10;
+  const bs=[...$(el.opts).querySelectorAll('.hvopt')];bs.forEach(b=>b.disabled=true);const right=q.opts.find(x=>x.ok);const s=hvState();
+  if(q.counted)HVQ.res[HVQ.idx]=o.ok?'st':'x';
+  if(o.ok){if(q.counted)HVQ.score++;bs[k].classList.add('right');sfx('good');
+    let extra='';
+    if(hvCredit(w.id,q.dir)){HVQ.newM++;extra+=`<br>🎓 המילה <b>${w.w}</b> נלמדה!`;}
+    if(Object.prototype.hasOwnProperty.call(s.rev,w.id)){s.rev[w.id]=(+s.rev[w.id]||0)+1;if(s.rev[w.id]>=2){delete s.rev[w.id];extra+=`<br>✅ <b>${w.w}</b> – ענית נכון פעמיים, יצאה מרשימת החזרה.`;}else extra+=`<br>🔁 <b>${w.w}</b> – נכון פעם אחת. צריך עוד פעם אחת כדי לצאת מהחזרה.`;}
+    say(el.talk,pick(PRAISE)+extra,'happy');}
+  else{HVQ.miss[w.id]=w;const r=hvW(w.id);r.miss++;
+    s.rev[w.id]=0;
+      /* re-queue this word later in the session (a different direction), at most twice per word */
+      const times=HVQ.qs.filter(x=>x.w.id===w.id&&!x.counted).length;
+      if(times<2){const nd=q.dir==='sn'?'wm':q.dir==='wm'?'sn':'wm';const nq=hvQuestion(w,nd);nq.counted=false;const pos=Math.min(HVQ.qs.length,HVQ.idx+3);HVQ.qs.splice(pos,0,nq);HVQ.retryAdded++;}
+    const pr=q.dir==='wm'?`מה הפירוש של <b>${escH2(w.w)}</b>?`:q.dir==='mw'?`איזו מילה פירושה <b>${escH2(w.m)}</b>?`:`השלם: ${escH2(HV_EX[w.id]||'')}`;
+    const lg={t:Date.now(),e:{u:'hv',key:'hv:'+w.id,tpl:'hv',args:[],lvl:0},hv:1,ex:!!HVQ.exam,st:HVQ.title,g:[o.t],c:right.t,s:Math.round(secs),pr,fx:false};
+    try{const L=mlogOf('hv');L.push(lg);if(L.length>LOG_CAP)L.splice(0,L.length-LOG_CAP);}catch(e){}HVQ.log.push(lg);
+    bs[k].classList.add('wrong');bs[q.opts.indexOf(right)].classList.add('right','showright');sfx('bad');
+    say(el.talk,`לא הפעם 🙂<br>✅ התשובה הנכונה: <b>${escH2(right.t)}</b><div class="why yes">👍 <b>למה כן:</b> ${q.x}</div><div class="why no">❌ <b>למה לא ${escH2(o.t)}:</b> ${o.why}</div>${!HVQ.exam?'<div class="why">🔁 המילה תחזור בהמשך, עד שתענה עליה נכון פעמיים.</div>':''}`,'oops');}
+  persistSafe();$(el.head).innerHTML=hvHead();const n=$(el.next);n.style.display='';n.textContent=HVQ.idx===HVQ.qs.length-1?'לתוצאה 🏁':'לשאלה הבאה ←';
+  try{const t=$(el.talk);const rc=t.getBoundingClientRect();if(rc.top<0||rc.bottom>innerHeight)t.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}
+}
+['#hvqNext','#hvxNext'].forEach(sel=>{const n=$(sel);if(n)n.onclick=()=>{if(!HVQ||!HVQ.done)return;if(HVQ.idx<HVQ.qs.length-1){HVQ.idx++;hvDraw();window.scrollTo(0,0);}else hvFinish();};});
+function hvFinish(){const n=hvCountedN(),c=HVQ.score,score=Math.round(c/n*100);
+  const a={t:Date.now(),u:'hv',m:HVQ.exam?'hvx':'hv-'+HVQ.mode,i:HVQ.cid||null,c,n,d:Math.round(HVQ.qt.reduce((x,y)=>x+(y||0),0)),cs:0};
+  if(!Array.isArray(SAVE.att))SAVE.att=[];SAVE.att.push(a);if(SAVE.att.length>ATT_CAP)SAVE.att.splice(0,SAVE.att.length-ATT_CAP);
+  let prev=null;const s=hvState();
+  if(HVQ.exam){prev=s.ex.best;s.ex.n=(+s.ex.n||0)+1;s.ex.last=score;if(prev==null||score>prev)s.ex.best=score;}
+  else if(HVQ.cid){const r=s.ch[HVQ.cid]=s.ch[HVQ.cid]||{best:null,n:0};r.n=(+r.n||0)+1;r.best=r.best==null?c:Math.max(r.best,c);}
+  persistSafe();
+  const miss=Object.values(HVQ.miss);const rev=hvReviewIds();
+  const msg=score===100?'100! מושלם! 🏆':score>=85?'מצוין! 🌟':score>=70?'יפה מאוד! 💪':'ממשיכים ללמוד – כל תשובה מקרבת! 🌱';
+  show('summary');
+  $('#sumCard').innerHTML=`<div class="qnum" style="font-size:18px">${HVQ.title}</div><div class="sumscore" id="sumScore">${HVQ.exam?score:c}<small>/${HVQ.exam?100:n}</small></div>
+   <div class="summsg">${msg}</div>
+   <div class="sumsub">נכון: <b>${c} מתוך ${n}</b>${HVQ.exam?(prev!=null?` · השיא הקודם: <b>${prev}/100</b>${score>prev?' – 🎉 שיא חדש!':''}`:''):''}${HVQ.retryAdded?`<br>🔁 חזרנו על ${HVQ.retryAdded} שאלות של מילים שטעית בהן`:''}${!HVQ.exam?`<br>🎓 נלמדו בסך הכול: <b>${hvDoneN()}/${HV_N}</b>`:''}</div>
+   ${miss.length?`<div class="exreview"><h3 class="ph3">🔍 מילים שטעית בהן – ${miss.length}</h3>${miss.map(w=>`<div class="ptopic"><span class="pn">${escH2(w.w)}</span><span class="pt"><b>${escH2(w.m)}</b></span></div>`).join('')}</div>`:'<div class="chempty">🎉 אין טעויות בכלל!</div>'}
+   ${rev.length?`<div class="sumsub">🔁 ברשימת החזרה (צריך לענות נכון פעמיים): <b>${rev.length}</b> מילים</div>`:''}
+   ${HVQ.log.length&&typeof mistakeItem==='function'?`<div class="exreview"><h3 class="ph3">בדיקת התשובות</h3>${HVQ.log.map((x,i)=>mistakeItem(x,'hv'+i)).join('')}</div>`:''}
+   <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn orange" id="hvAgain">${HVQ.exam?'🔄 עוד פעם את המבחן':'▶ עוד פעם'}</button>${rev.length&&!HVQ.exam?'<button class="btn green" id="hvRev">🔁 חזרה על מילים שטעיתי בהן</button>':''}<button class="btn" id="hvHome">📖 לאוצר מילים בעברית</button></div>`;
+  const mode=HVQ.mode,cid=HVQ.cid;$('#hvAgain').onclick=()=>mode==='exam'?startHvExam():mode==='sent'?startHvSentences():mode==='review'?startHvReview():startHvChunk(cid);
+  const rb=$('#hvRev');if(rb)rb.onclick=()=>startHvReview();
+  $('#hvHome').onclick=()=>{try{setKidKeep();}catch(e){}openSubjPage('hv');};
+  if(score>=85){sfx('win');confetti(3000,180);}else sfx('good');}
+function setKidKeep(){}
+/* ---------- flashcards & word list ---------- */
+let HVL=0;
+function hvOpenLearn(i){closeModal();HVL=Math.max(0,Math.min(HV_N-1,i||0));const w=HV_WORDS[HVL];const s=hvState();s.learn=Math.max(+s.learn||0,HVL+1);persistSafe();
+  show('hvlearn');
+  $('#hvLearnBody').innerHTML=`<div class="lprog">${HV_WORDS.map((_,k)=>`<span class="${k<=HVL?'on':''}"></span>`).join('')}</div>
+   <div class="e12fc hvfc" id="hvCard"><div class="lnum">${HVL+1} / ${HV_N} · <span class="endate">📅 ${HV_ADDED}</span></div>
+    <div class="enword hvw">${escH2(w.w)}</div>
+    <div class="hvmean" id="hvMean" hidden><div class="enask">הפירוש</div><div class="he">${escH2(w.m)}</div>${HV_EX[w.id]?`<div class="hvsent small">${hvFill(w)}</div>`:''}${HV_DIFF[w.id]?`<div class="why">↔️ ${HV_DIFF[w.id]}</div>`:''}</div>
+    <button class="btn orange" id="hvFlip">👀 להראות את הפירוש</button></div>
+   <div class="navrow"><button class="btn ghost" id="hvLp" ${HVL?'':'style="visibility:hidden"'}>→ הקודם</button>${HVL<HV_N-1?'<button class="btn green" id="hvLn">הבא ←</button>':'<button class="btn green pulse" id="hvLd">✅ סיימתי – לתרגול 1</button>'}</div>
+   <button class="btn ghost" id="hvLb" style="margin-top:10px">📖 חזרה לאוצר מילים בעברית</button>`;
+  $('#hvFlip').onclick=()=>{const m=$('#hvMean');m.hidden=!m.hidden;$('#hvFlip').textContent=m.hidden?'👀 להראות את הפירוש':'🙈 להסתיר את הפירוש';};
+  const g=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f;};g('hvLp',()=>hvOpenLearn(HVL-1));g('hvLn',()=>hvOpenLearn(HVL+1));g('hvLd',()=>startHvChunk('a'));g('hvLb',()=>openSubjPage('hv'));}
+function hvWordList(){modal(`<h2>📖 ${HV_TITLE}</h2><p class="endate">📅 נוסף ב־${HV_ADDED}</p><div class="enwl hvwl">${HV_WORDS.map((w,i)=>`<div class="enwr ${hvMastered(w.id)?'m':''}"><span class="hvn2">${i+1}</span><b>${escH2(w.w)}</b><span>${escH2(w.m)}</span>${hvMastered(w.id)?'🎓':''}</div>`).join('')}</div><button class="btn green" onclick="closeModal()">סגור</button>`);}
+/* ---------- deep links #he-vocab / #he-vocab-exam ---------- */
+(function(){const prevName=deepHashName,prevApply=applyDeepHash;
+  const norm=h=>{h=String(h||'').replace(/^#/,'').split('?')[0].toLowerCase();if(['he-vocab-exam','hevocab-exam','hevocabexam'].includes(h))return 'he-vocab-exam';if(['he-vocab','hevocab'].includes(h))return 'he-vocab';return '';};
+  function hvHash(){const n=norm(location.hash);if(n)return n;const id=(document.querySelector('.screen.on')||{}).id;if(id==='hvexam')return 'he-vocab-exam';if(id==='hvlearn'||id==='hvquiz')return 'he-vocab';return '';}
+  deepHashName=function(){return hvHash()||prevName();};window.deepHashName=deepHashName;
+  function hvApply(keep){let pending='';try{pending=localStorage.getItem('adamHash')||'';}catch(e){}
+    const n=norm(pending)||norm(location.hash);
+    if(!n)return prevApply();
+    try{localStorage.removeItem('adamHash');localStorage.setItem('adamLoginAsked','1');}catch(e){}
+    if(n==='he-vocab-exam')startHvExam(true);else openSubjPage('hv');return true;}
+  applyDeepHash=hvApply;window.applyDeepHash=hvApply;window.arApplyHash=hvApply;
+  window.addEventListener('hashchange',()=>{const n=norm(location.hash);if(n==='he-vocab-exam')startHvExam();else if(n==='he-vocab')openSubjPage('hv');});
+})();
+window.__app.HV={HV_WORDS,HV_CHUNKS,HV_EX,hvState,hvW,hvQuestion,hvOpenLearn,startHvChunk,startHvSentences,startHvReview,startHvExam,hvReviewIds,hvDoneN,get HVQ(){return HVQ;}};
+
 
 /* ============ v8: exams (25 questions, medium+ difficulty, no hints, review at the end) ============ */
 const EXAM_N=25,EXAM_FROM=40;   /* ranks 41-100 of each topic's ranked bank = top 60% (medium & hard) */
@@ -3844,6 +4085,11 @@ function mergeSaves(A,B){A=A||{};B=B||{};const newer=(+B._ts||0)>(+A._ts||0)?B:A
     Object.keys(O.e12.ch||{}).forEach(k=>{const o=O.e12.ch[k]||{},m=M.e12.ch[k]=M.e12.ch[k]||{best:null,n:0,ok:0};m.best=m.best==null?o.best:o.best==null?m.best:Math.max(m.best||0,o.best||0);m.n=mx(m.n||0,o.n||0);m.ok=(+m.ok&&+o.ok)?Math.min(+m.ok,+o.ok):(+m.ok||+o.ok||0);});
     M.e12.learn=Math.max(+M.e12.learn||0,+O.e12.learn||0);M.e12.ex=mergeEx(M.e12.ex,O.e12.ex);}
 
+  if(O.hv){M.hv=M.hv||{};M.hv.w=M.hv.w||{};M.hv.ch=M.hv.ch||{};
+    Object.keys(O.hv.w||{}).forEach(k=>{const o=O.hv.w[k]||{},m=M.hv.w[k]=M.hv.w[k]||{wm:0,mw:0,sn:0,m:0,miss:0};['wm','mw','sn','miss'].forEach(f=>{m[f]=mx(+m[f]||0,+o[f]||0);});m.m=(+m.m&&+o.m)?Math.min(+m.m,+o.m):(+m.m||+o.m||0);});
+    Object.keys(O.hv.ch||{}).forEach(k=>{const o=O.hv.ch[k]||{},m=M.hv.ch[k]=M.hv.ch[k]||{best:null,n:0};m.best=m.best==null?o.best:o.best==null?m.best:Math.max(m.best||0,o.best||0);m.n=mx(m.n||0,o.n||0);});
+    if(O.hv.rev&&typeof O.hv.rev==='object'){M.hv.rev=M.hv.rev||{};Object.keys(O.hv.rev).forEach(k=>{M.hv.rev[k]=Math.max(+M.hv.rev[k]||0,+O.hv.rev[k]||0);});}
+    M.hv.learn=Math.max(+M.hv.learn||0,+O.hv.learn||0);M.hv.ex=mergeEx(M.hv.ex,O.hv.ex);}
   M._ts=Math.max(+A._ts||0,+B._ts||0);return M;}
 function applySave(M){Object.keys(SAVE).forEach(k=>delete SAVE[k]);Object.assign(SAVE,M);try{migrateSave();progClean();examsClean();enClean();hebClean();sciClean();chalClean();}catch(e){}
   LASTS=null;persist();const cur=(document.querySelector('.screen.on')||{}).id;if(['hub','subjpage','home','english','hebrew','science','science2','review','computers','arabic','unit','exams','progress'].includes(cur)){if(cur==='unit'&&HUB!=null)renderStages();else if(cur==='exams')renderExams();else if(cur==='progress')renderProgress();else show(cur);}}
