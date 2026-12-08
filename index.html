@@ -439,6 +439,43 @@ pre.code{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:ui-monos
 .e12fc .enword{font-size:36px;font-weight:900;margin:10px 0}
 .e12fc .he{font-size:26px;margin:8px 0 4px}
 .e12why{margin-top:6px;font-size:15px;line-height:1.45;border-radius:10px;padding:5px 8px}
+/* ===== v26 hub ===== */
+.hub{max-width:1100px;margin:0 auto;padding:12px 14px 40px}
+.kidpick{display:flex;gap:12px;justify-content:center;margin:6px 0 16px}
+.kidpick .kidb{flex:0 1 220px;display:flex;align-items:center;gap:10px;justify-content:center;padding:12px 16px;border-radius:18px;border:3px solid #d8dcef;background:#fff;font:inherit;font-size:1.25rem;cursor:pointer;color:#26304f}
+.kidpick .kidb span{font-size:1.7rem}.kidpick .kidb small{color:#7a809c;font-size:.85rem}
+.kidpick .kidb.on{border-color:#5b5bd6;background:#eef0ff;box-shadow:0 4px 0 #5b5bd6}
+.hubgrid{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+.hubhw{background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(30,40,90,.08);position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto}
+.hubh{font-size:1.15rem;margin:4px 0 10px;color:#26304f}
+.hwnote{font-size:.8rem;color:#7a809c;margin-bottom:8px}.hwnote a{color:#5b5bd6}
+.hwl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hwi{display:flex;flex-direction:column;gap:3px;padding:9px 11px;border-radius:12px;background:#f6f7fc;border-inline-start:5px solid #9aa3c7}
+.hwi.tx{border-color:#e5484d;background:#fff3f3}.hwi.tw{border-color:#f5a524}.hwi.tp{border-color:#8e4ec6}.hwi.th{border-color:#3b82f6}
+.hwd{font-weight:700;font-size:.9rem;color:#26304f}.hwb{font-size:.92rem;line-height:1.4}.hwt{display:block;color:#4a5274;font-size:.86rem}
+.hwempty{padding:10px;color:#4a5274}.hwmore{margin-top:10px}.hwmore summary{cursor:pointer;font-weight:700;color:#4a5274;font-size:.9rem;margin-bottom:8px}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.78rem;font-weight:700;background:#e8eaf6;color:#3b4270}
+.tag.tx{background:#ffe1e1;color:#b4232a}.tag.tp{background:#f1e4ff;color:#6b2fa8}.tag.tw{background:#fff0d6;color:#9a5b00}.tag.th{background:#dfeaff;color:#1d4fb8}.tag.tr{background:#ddf6e6;color:#16794a}
+.hubsubj{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.hsb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px;border-radius:18px;border:none;background:#fff;box-shadow:0 4px 0 #d8dcef,0 2px 10px rgba(30,40,90,.06);font:inherit;cursor:pointer;color:#26304f}
+.hsb .he{font-size:2.1rem}.hsb b{font-size:1.2rem}.hsb small{color:#7a809c;font-size:.8rem}.hsb:active{transform:translateY(2px)}
+.hsb.soon{opacity:.75}.hsb.soon small{color:#9a5b00;font-weight:700}
+.tl{display:flex;flex-direction:column;gap:12px}
+.tli{position:relative;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 2px 10px rgba(30,40,90,.07);border:2px solid transparent}
+.tli.newest{border-color:#5b5bd6}.tli.fin{opacity:.8}
+.tli h3{margin:6px 0 2px;font-size:1.15rem;color:#26304f}.tli p{margin:0;color:#4a5274;font-size:.92rem}
+.tlh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem}.tld{font-weight:700;color:#26304f}.tls{color:#7a809c}
+.tlp{display:block;margin-top:6px;color:#4a5274}
+.tla{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.newtag{position:absolute;top:-10px;inset-inline-start:14px;background:#5b5bd6;color:#fff;font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:99px}
+.donechip{color:#16794a;font-weight:700}
+.tomnote{background:#fff8e6;border-radius:14px;padding:14px;color:#6b4a00}
+.sphead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.sphead h1{margin:0;font-size:1.5rem}
+.sphw{background:#fff;border-radius:14px;padding:12px;margin-bottom:14px}.sphw>b{display:block;margin-bottom:8px}
+.spfull{margin-top:16px}
+details.whatis{margin-top:6px}details.whatis summary{cursor:pointer;color:#5b5bd6;font-weight:700;font-size:.9rem}
+.subj.homeb{background:#26304f;color:#fff}
+@media (max-width:760px){.hubgrid{grid-template-columns:1fr}.hubhw{position:static;max-height:none}.hubsubj{grid-template-columns:repeat(2,1fr)}.kidpick .kidb{font-size:1.1rem;padding:10px}}
 /* ===== angles side-track ===== */
 .sidetrack{margin:22px 0 8px;padding:14px 12px 16px;border-radius:30px;background:repeating-linear-gradient(45deg,#f3eeff,#f3eeff 14px,#ece5ff 14px,#ece5ff 28px);border:3px dashed #a78bfa}
 .sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 4px 10px}
@@ -550,7 +587,7 @@ pre.code{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:ui-monos
 </head>
 <body>
 <header class="top">
-  <button class="btn ghost small" id="homeBtn" title="חזרה למסלול">🗺️<span class="rtxt"> מסלול</span></button>
+  <button class="btn ghost small" id="homeBtn" title="למסך הראשי">🏠<span class="rtxt"> ראשי</span></button>
   <div class="brand"><span class="rocket">🚀</span> אדם במסע <span><span class="lx">הצי</span><span class="ly">רים</span></span></div>
   <div class="spacer"></div>
   <button class="btn ghost small" id="rulesBtn">📘<span class="rtxt"> תזכורת</span></button>
@@ -559,8 +596,12 @@ pre.code{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:ui-monos
   <button class="btn ghost small" id="userBtn" title="משתמש וסנכרון">👤<span id="syncDot" class="syncdot"></span></button>
 </header>
 
+<!-- HUB (v26 main screen) -->
+<section id="hub" class="screen on"><div class="home hub" id="hubBody"></div></section>
+<section id="subjpage" class="screen"><div class="home hub" id="subjBody"></div></section>
+
 <!-- HOME / PLAN -->
-<section id="home" class="screen on">
+<section id="home" class="screen">
  <div class="home">
   <div id="subjHome"></div>
   <div class="hero">
@@ -2571,7 +2612,7 @@ function renderProgress(){const u=PV.u;const all=SAVE.att.slice().sort((a,b)=>a.
   if(u==='sci'||u==='heb'||u==='sci2'||u==='rev'||u==='cmp'||u==='ar'){html=(u==='sci'?SCI:u==='sci2'?SCI2:u==='rev'?REV:u==='cmp'?CMP:u==='ar'?AR:HEB).progHtml(all,tabs);
     if(u==='ar'){const x=SAVE.arx||{};const blk=`<h3 class="ph3">📝 מבחן 12 המילים</h3><div class="pstats"><span class="pill">🏅 השיא: <b>${x.best==null?'עוד לא נבחנתי':x.best+'/100'}</b></span>${x.last!=null?`<span class="pill">אחרון: <b>${x.last}/100</b></span>`:''}<span class="pill">ניסיונות: <b>${x.n||0}</b></span></div>`;html=html.replace('<h3 class="ph3">⭐ שלבי כוכב',blk+'<h3 class="ph3">⭐ שלבי כוכב');}}
   else if(u==='en'){const A=all.filter(a=>a.u==='en');const P=A.filter(a=>a.m==='en'),X=A.filter(a=>a.m==='enexam');const T=totalsOf(A);const L=(SAVE.mlog.en||[]).slice().reverse();PV.list=L;const shown=L.slice(0,PV.shown);
-    html=`<h1>📈 אנגלית – הטעויות וההתקדמות שלי</h1>${tabs}<div class="pstats"><span class="pill">🎓 נלמדו: <b>${enDone().length}/${EN_WORDS.length}</b></span><span class="pill">📚 נשארו: <b>${enLeft().length}</b></span><span class="pill">🎯 נכון: <b>${T.pct==null?'—':T.pct+'%'}</b></span><span class="pill">⏱️ זמן: <b>${mmss(T.d)}</b></span>${enState().ex.best!=null?`<span class="pill">📝 שיא מבחן: <b>${enState().ex.best}/100</b></span>`:''}${typeof e12State==='function'&&e12State().ex&&e12State().ex.best!=null?`<span class="pill">📝 מילים 7.12.26: <b>${e12State().ex.best}/100</b></span>`:''}</div>
+    html=`<h1>📈 אנגלית – הטעויות וההתקדמות שלי</h1>${tabs}<div class="pstats"><span class="pill">🎓 נלמדו: <b>${enDone().length}/${EN_WORDS.length}</b></span><span class="pill">📚 נשארו: <b>${enLeft().length}</b></span><span class="pill">🎯 נכון: <b>${T.pct==null?'—':T.pct+'%'}</b></span><span class="pill">⏱️ זמן: <b>${mmss(T.d)}</b></span>${enState().ex.best!=null?`<span class="pill">📝 שיא מבחן: <b>${enState().ex.best}/100</b></span>`:''}${typeof e12State==='function'&&e12State().ex&&e12State().ex.best!=null?`<span class="pill">📝 מילים 6.12.26: <b>${e12State().ex.best}/100</b></span>`:''}</div>
      ${typeof E12_TITLE==='string'?`<h3 class="ph3">📘 ${E12_TITLE}</h3><div class="pstats"><span class="pill">📅 נוסף ב־${E12_ADDED}</span><span class="pill">🎓 נלמדו: <b>${e12DoneN()}/31</b></span><span class="pill">🏅 שיא מבחן: <b>${(e12State().ex.best==null?'עוד לא':e12State().ex.best+'/100')}</b></span><span class="pill">ניסיונות: <b>${e12State().ex.n||0}</b></span></div>`:''}
      <h3 class="ph3">✏️ תרגול</h3>${chartsBlock(P)}${X.length?`<h3 class="ph3">🎓 מבחן סוף שנה</h3>${chartsBlock(X)}`:''}<h3 class="ph3">📝 הטעויות שלי (${L.length}) – החדשות למעלה</h3>${L.length?shown.map((r,i)=>mistakeItem(r,i)).join(''):'<div class="chempty">עוד אין טעויות באנגלית 🎉</div>'}${L.length>shown.length?`<button class="btn ghost" id="pMore">הצג עוד (${L.length-shown.length})</button>`:''}<div class="stgacts"><button class="btn green" id="pEn">🔤 לאנגלית</button></div>`;}
   else if(u==='exam'){const A=all.filter(a=>a.m==='exam');const T=totalsOf(A);const L=[];LOG_KEYS.forEach(k=>(SAVE.mlog[k]||[]).forEach(r=>{if(r.ex)L.push(r);}));L.sort((a,b)=>b.t-a.t);PV.list=L;const shown=L.slice(0,PV.shown);
@@ -2617,11 +2658,11 @@ function confetti(dur=3800,count=200){
       else ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore();});
     if(my!==CONF_ID)return;if(t-t0<dur)requestAnimationFrame(f);else{ctx.clearRect(0,0,c.width,c.height);c.style.display='none';}})(t0);
 }
-function show(id){stopConfetti();if(id!=='quiz'){const qz=document.querySelector('#quiz');if(qz)qz.classList.remove('examMode');}document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);if(id==='home')renderHome();if(id==='english')renderEnglish();if(id==='hebrew')renderHebrew();if(id==='science')renderScience();if(id==='science2')renderScience2();if(id==='review')renderReview();if(id==='computers')renderComputers();if(id==='arabic')renderArabic();if(window.archDecorate&&['home','english','hebrew','science','science2','review','computers','arabic'].includes(id))archDecorate(document.getElementById(id));}
+function show(id){stopConfetti();if(id!=='quiz'){const qz=document.querySelector('#quiz');if(qz)qz.classList.remove('examMode');}document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);if(id==='hub')renderHub();if(id==='subjpage')renderSubjPage();if(id==='home')renderHome();if(id==='english')renderEnglish();if(id==='hebrew')renderHebrew();if(id==='science')renderScience();if(id==='science2')renderScience2();if(id==='review')renderReview();if(id==='computers')renderComputers();if(id==='arabic')renderArabic();if(window.archDecorate&&['home','english','hebrew','science','science2','review','computers','arabic'].includes(id))archDecorate(document.getElementById(id));if(['home','english','hebrew','science','science2','review','computers','arabic'].includes(id))hubCollapseHero(id);}
 function modal(html){$('#modalBox').innerHTML=html;$('#modal').classList.add('on');}
 function closeModal(){$('#modal').classList.remove('on');}
 $('#modal').addEventListener('pointerdown',e=>{if(e.target.id==='modal')closeModal();});
-$('#homeBtn').onclick=()=>{closeModal();show(SAVE.subj==='en'?'english':SAVE.subj==='heb'?'hebrew':SAVE.subj==='sci'?'science2':SAVE.subj==='rev'?'review':SAVE.subj==='cmp'?'computers':SAVE.subj==='ar'?'arabic':'home');};
+$('#homeBtn').onclick=()=>{closeModal();show('hub');};
 $('#soundBtn').onclick=()=>{soundOn=!soundOn;$('#soundBtn').textContent=soundOn?'🔊':'🔇';};
 $('#starIcon').innerHTML=starSvg();
 const RULES=`<div class="mascot" style="margin:0 auto;width:80px;height:86px">${ROBO}</div><h2>📘 התזכורת של רובי</h2><ol class="rules">
@@ -3023,8 +3064,8 @@ function enQuestion(w,dir,rnd,scope){rnd=rnd||Math.random;const sh=a=>{a=a.slice
 function enPick(list,scope){/* prefer the direction still missing */const out=[];shuffle(enUniq(list)).slice(0,EN_SESSION).forEach(w=>{const r=enW(w.id);const dir=r.eh&&!r.he?'he':r.he&&!r.eh?'eh':(Math.random()<.5?'eh':'he');out.push(enQuestion(w,dir,null,scope||list));});return out;}
 /* ---- screens ---- */
 function setSubject(s){SAVE.subj=s;persist();show(s==='en'?'english':s==='heb'?'hebrew':s==='sci'?'science2':s==='rev'?'review':s==='cmp'?'computers':s==='ar'?'arabic':'home');}
-function subjBar(cur){return `<div class="subjbar"><button class="subj ${cur==='math'?'on':''}" data-s="math">🧮 חשבון</button><button class="subj ${cur==='en'?'on':''}" data-s="en">🔤 אנגלית</button><button class="subj ${cur==='heb'?'on':''}" data-s="heb">✍️ הבעה</button><button class="subj ${cur==='sci'?'on':''}" data-s="sci">🔬 מדעים</button><button class="subj ${cur==='cmp'?'on':''}" data-s="cmp">💻 מחשבים</button><button class="subj ${cur==='ar'?'on':''}" data-s="ar">🌙 ערבית</button><button class="subj rev ${cur==='rev'?'on':''}" data-s="rev">📝 חזרה למבחן</button></div>`;}
-function bindSubj(root){root.querySelectorAll('.subj').forEach(b=>b.onclick=()=>setSubject(b.dataset.s));}
+function subjBar(cur){return `<div class="subjbar"><button class="subj homeb" onclick="show('hub')" data-s="hub">🏠 ראשי</button><button class="subj ${cur==='math'?'on':''}" data-s="math">🧮 חשבון</button><button class="subj ${cur==='en'?'on':''}" data-s="en">🔤 אנגלית</button><button class="subj ${cur==='heb'?'on':''}" data-s="heb">✍️ הבעה</button><button class="subj ${cur==='sci'?'on':''}" data-s="sci">🔬 מדעים</button><button class="subj ${cur==='cmp'?'on':''}" data-s="cmp">💻 מחשבים</button><button class="subj ${cur==='ar'?'on':''}" data-s="ar">🌙 ערבית</button><button class="subj rev ${cur==='rev'?'on':''}" data-s="rev">📝 חזרה למבחן</button></div>`;}
+function bindSubj(root){root.querySelectorAll('.subj:not(.homeb)').forEach(b=>b.onclick=()=>setSubject(b.dataset.s));}
 function renderEnglish(){const left=enLeft().length,done=enDone().length,ex=enState().ex;
   const i54=enP54i(),p54w=enP54Words(),p54d=p54w.filter(w=>enMastered(w.id)).length,doneP=enP54Done();
   const prev=enPrevWords(),prevD=prev.filter(w=>enMastered(w.id)).length;
@@ -3391,9 +3432,9 @@ function arApplyHash(){let pending=false;try{if(localStorage.getItem('adamHash')
 window.addEventListener('hashchange',()=>{if(arExamHash())startArVocExam();});
 window.__app.startArVocExam=startArVocExam;window.__app.arApplyHash=arApplyHash;window.arApplyHash=arApplyHash;window.startArVocExam=startArVocExam;
 
-/* ============ v25: מילים 7.12.26 – 31 words, separate from older English (SAVE.e12) ============ */
-const E12_TITLE='מילים 7.12.26 (31 מילים)';
-const E12_ADDED='7.12.26';
+/* ============ v25: מילים 6.12.26 – 31 words, separate from older English (SAVE.e12) ============ */
+const E12_TITLE='מילים 6.12.26 (31 מילים)';
+const E12_ADDED='6.12.26';
 const E12_WORDS=[
   {id:'aim',en:'aim',he:'מטרה',pos:'n'},
   {id:'beginning',en:'beginning',he:'התחלה',pos:'n'},
@@ -3560,6 +3601,123 @@ window.addEventListener('hashchange',()=>{const n=deepHashName();if(n==='ar-exam
 window.__app.E12={E12_WORDS,E12_CHUNKS,E12_TITLE,E12_ADDED,e12State,e12W,e12Question,startE12Exam,startE12Practice,e12OpenLearn,e12DoneN,get EQ12(){return EQ12;}};
 window.startE12Exam=startE12Exam;window.applyDeepHash=applyDeepHash;window.arApplyHash=arApplyHash;window.deepHashName=deepHashName;
 
+/* ============ v26: מסך ראשי – בחירת ילד, שיעורי בית מהמערכת, מקצועות, ותוכן מהחדש לישן ============ */
+const KIDS={adam:{name:'אדם',cls:'ז׳4',emoji:'🧑‍🎓'},tom:{name:'טום',cls:'ו׳2',emoji:'🧒'}};
+const KID_KEY='adamKid';
+const kidNow=()=>{try{const k=localStorage.getItem(KID_KEY);return KIDS[k]?k:'adam';}catch(e){return 'adam';}};
+function setKid(k){try{localStorage.setItem(KID_KEY,k);}catch(e){}renderHub();}
+/* --- homework + exams from the family timetable app (read-only, public anon key that is already public in that app) --- */
+const escH2=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MA_URL='https://uhwpebxwodcqwvzewsun.supabase.co/rest/v1/';
+const MA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVod3BlYnh3b2RjcXd2emV3c3VuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwNTAyNjEsImV4cCI6MjEwNzYyNjI2MX0.iKigDccW795GAK8mEAXcqiG5lfrWLNRo0e9VJiAUf1w';
+const MA_HW_LINK='https://vbuchatsky-source.github.io/maarehet/homework/';
+const MA_CACHE='adamMaCache';
+let MA={state:'idle',at:0,hw:[],ex:[]};
+try{const c=JSON.parse(localStorage.getItem(MA_CACHE)||'null');if(c&&Array.isArray(c.hw))MA=Object.assign(MA,c,{state:'cache'});}catch(e){}
+async function maGet(path){const r=await fetch(MA_URL+path,{headers:{apikey:MA_KEY,Authorization:'Bearer '+MA_KEY}});if(!r.ok)throw new Error('maarehet '+r.status);return r.json();}
+const isoDay=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10);};
+function exDate(l){const d=new Date(l.week_start+'T12:00:00');d.setDate(d.getDate()+(+l.day||0));return isoDay(d);}
+function exKid(l){const t=(l.title||'')+' '+(l.person||'');if(/טום/.test(t))return 'tom';if(/אדם/.test(t))return 'adam';return null;}
+async function maLoad(force){if(MA.state==='loading')return;if(!force&&MA.state==='ok'&&Date.now()-MA.at<5*6e4)return;MA.state='loading';
+  try{const [hw,ls]=await Promise.all([
+      maGet('homework_tasks?select=id,kid,subject,description,due_date,done,deleted,source,origin,teacher,posted_at&deleted=is.false&done=is.false&order=due_date.asc.nullslast'),
+      maGet('lessons?select=id,title,week_start,day,person,cancelled&title=like.*%F0%9F%93%9D*&order=week_start.asc')]);
+    const today=isoDay(new Date());
+    const ex=(ls||[]).filter(l=>!l.cancelled).map(l=>({id:'ex-'+l.id,kid:exKid(l),subject:'',description:String(l.title||'').split('\n')[0].replace(/^📝\s*/,''),due_date:exDate(l),exam:true})).filter(e=>e.kid&&e.due_date>=today);
+    MA={state:'ok',at:Date.now(),hw:hw||[],ex};try{localStorage.setItem(MA_CACHE,JSON.stringify({at:MA.at,hw:MA.hw,ex:MA.ex}));}catch(e){}}
+  catch(e){MA.state=MA.hw.length?'cache':'err';MA.err=String(e.message||e);}
+  if((document.querySelector('.screen.on')||{}).id==='hub')hubHomework();}
+function hwType(t){const s=(t.description||'')+' '+(t.subject||'');if(t.exam||/מבחן|בוחן|מבדק/.test(s))return /הכנה|ללמוד|לחזור|חזרה/.test(s)&&!t.exam?'הכנה למבחן':'מבחן';if(/עבודה|פרויקט|מכתב|הופעה|חנוכי/.test(s))return 'עבודה';return 'שיעורי בית';}
+const typeCls={'מבחן':'tx','הכנה למבחן':'tp','עבודה':'tw','שיעורי בית':'th','תרגול':'tr'};
+function dm(iso){if(!iso)return '';const [y,m,d]=iso.split('-');return `${+d}.${+m}.${y.slice(2)}`;}
+function dueTxt(iso){if(!iso)return 'בלי תאריך';const t=new Date(isoDay(new Date())+'T12:00:00'),d=new Date(iso+'T12:00:00');const n=Math.round((d-t)/864e5);
+  return n<0?`עבר ב־${dm(iso)}`:n===0?'היום!':n===1?'מחר':`${dm(iso)} · עוד ${n} ימים`;}
+function hubItems(kid){const today=isoDay(new Date());const all=MA.hw.filter(t=>t.kid===kid).concat(MA.ex.filter(e=>e.kid===kid));
+  const up=all.filter(t=>t.due_date&&t.due_date>=today).sort((a,b)=>a.due_date<b.due_date?-1:a.due_date>b.due_date?1:0);
+  const nod=all.filter(t=>!t.due_date);const late=all.filter(t=>t.due_date&&t.due_date<today).sort((a,b)=>a.due_date<b.due_date?1:-1);
+  return {up,nod,late};}
+function hwRow(t){const ty=hwType(t);return `<li class="hwi ${typeCls[ty]||''}"><span class="hwd">${dueTxt(t.due_date)}</span><span class="hwb"><b>${escH2(t.subject||(t.exam?'מבחן':''))}</b> · <span class="tag ${typeCls[ty]}">${ty}</span><span class="hwt">${escH2(t.description||'')}</span></span></li>`;}
+function hubHomework(){const box=$('#hubHw');if(!box)return;const kid=kidNow(),K=KIDS[kid];const {up,nod,late}=hubItems(kid);
+  const st=MA.state==='loading'&&!MA.at?'<div class="hwnote">⏳ טוען מהמערכת…</div>':MA.state==='err'?'<div class="hwnote">⚠️ לא הצלחתי לטעון עכשיו. נסה שוב בעוד רגע.</div>':MA.at?`<div class="hwnote">עודכן ${new Date(MA.at).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})} · מתוך <a href="${MA_HW_LINK}?kid=${kid}" target="_blank" rel="noopener">מערכת שעות</a></div>`:'';
+  box.innerHTML=`<h2 class="hubh">📚 מה צריך להגיש – ${K.name}</h2>${st}
+   ${up.length?`<ol class="hwl">${up.map(hwRow).join('')}</ol>`:'<div class="hwempty">אין משימות עם תאריך קרוב 🎉</div>'}
+   ${nod.length?`<details class="hwmore"${matchMedia('(min-width:761px)').matches?' open':''}><summary>בלי תאריך הגשה (${nod.length})</summary><ul class="hwl">${nod.map(hwRow).join('')}</ul></details>`:''}
+   ${late.length?`<details class="hwmore"><summary>עבר התאריך – עוד לא סומן כבוצע (${late.length})</summary><ul class="hwl">${late.map(hwRow).join('')}</ul></details>`:''}`;}
+/* --- subjects + their content, newest first. Every item has a date (added) and a type. Future sets: add an item here. --- */
+const SUBJ_LIST=[{k:'en',n:'אנגלית',e:'🔤'},{k:'ar',n:'ערבית',e:'🌙'},{k:'cmp',n:'מחשבים',e:'💻'},{k:'sci',n:'מדעים',e:'🔬'},{k:'math',n:'חשבון',e:'🧮'},{k:'heb',n:'הבעה',e:'✍️'}];
+const dKey=s=>{const [d,m,y]=s.split('.');return (+y)*1e4+(+m)*100+(+d);};
+function stagesDone(S){try{return S.STAGES.filter(x=>S.rec(x.id).ok).length;}catch(e){return 0;}}
+function hubNextStage(S){try{return S.STAGES.find(x=>!S.rec(x.id).ok&&!(S.C.locked&&S.C.locked(x)));}catch(e){return null;}}
+function revRec(id){try{return REV.rec(id);}catch(e){return {};}}
+function SUBJ_ITEMS(k){
+  if(k==='en'){const s=e12State(),d=e12DoneN(),i54=enP54i(),p54=enP54Words(),p54d=p54.filter(w=>enMastered(w.id)).length,prev=enPrevWords(),prevD=prev.filter(w=>enMastered(w.id)).length;
+    const nextC=E12_CHUNKS.find(C=>C.ids.some(id=>!e12Mastered(id)));
+    return [
+     {added:E12_ADDED,type:'הכנה למבחן',title:`מילים חדשות – 31 מילים`,sub:`כרטיסיות ➜ 3 תרגולים קצרים ➜ מבחן בשני הכיוונים`,prog:`🎓 ${d}/31 נלמדו${s.ex.best!=null?` · 🏅 מבחן: ${s.ex.best}/100`:''}`,
+      act:s.learn<31?['📖 קודם כרטיסיות',()=>e12OpenLearn(Math.min(+s.learn||0,30))]:nextC?[`▶ ${nextC.t}`,()=>startE12Practice(nextC.id)]:['📝 למבחן',()=>startE12Exam()],
+      more:[['📝 מבחן',()=>startE12Exam()],['👀 המילים',()=>e12WordList()]]},
+     {added:EN_LESSONS[i54].added,type:'תרגול',title:'מילים – עמוד 54 (22 מילים)',sub:"Student's Book p.54",prog:`🎓 ${p54d}/${p54.length} נלמדו`,
+      act:p54d<p54.length?['▶ תרגול',()=>startEn(i54)]:null,done:p54d>=p54.length,more:[['👀 המילים',()=>enWordList(i54)]]},
+     {added:'12.10.26',type:'תרגול',title:`המילים הראשונות – 9 שיעורים (${prev.length} מילים)`,sub:'יחידה 1 בספר',prog:`🎓 ${prevD}/${prev.length} נלמדו`,
+      act:enP54Done()?['▶ חזרה מעורבת',()=>startEnReview()]:['📖 לשיעורים',()=>show('english')],more:[['🎓 מבחן סוף שנה',()=>startEnExam()]]}];}
+  if(k==='ar'){const x=arxRec(),ns=hubNextStage(AR),dn=stagesDone(AR);return [
+     {added:'6.12.26',type:'הכנה למבחן',due:'2.12.26',title:'מבחן 12 המילים',sub:'כל 12 המילים מהמחברת · 18 שאלות',prog:x.best!=null?`🏅 השיא: ${x.best}/100`:'עוד לא נבחנת',act:['📝 למבחן',()=>startArVocExam()]},
+     {added:'29.11.26',type:'הכנה למבחן',due:'2.12.26',title:'קוראים ערבית – שלב אחרי שלב',sub:'אותיות ➜ תנועות ➜ מספרים ➜ תאריכים ➜ מילים',prog:`⭐ ${dn}/${AR.STAGES.length} שלבים`,
+      act:ns?[`▶ ${ns.t}`,()=>AR.start(ns.id)]:null,done:!ns,more:[['כל השלבים',()=>show('arabic')]]}];}
+  if(k==='cmp'){const r4=revRec('r4'),dn=stagesDone(CMP),ns=hubNextStage(CMP);return [
+     {added:'31.10.26',type:'הכנה למבחן',title:'חזרה לבוחן מחשבים',sub:'15 שאלות: סוגי נתונים, for ו-range, print, input',prog:r4.ok?'⭐ הושג':r4.best!=null?`שיא: ${r4.best}/15`:'עוד לא תרגלת',act:['▶ חזרה',()=>REV.start('r4')]},
+     {added:'31.10.26',type:'הכנה למבחן',title:'פייתון א׳ – סיכום ותרגול',sub:'סיכום קצר ➜ 7 שלבים ➜ יהלום',prog:`⭐ ${dn}/${CMP.STAGES.length} שלבים`,
+      act:(+SAVE.cmpl||0)<CMP_LEARN.length?['📖 קודם הסיכום',()=>openCmpLearn(0)]:ns?[`▶ ${ns.t}`,()=>CMP.start(ns.id)]:null,done:!ns&&(+SAVE.cmpl||0)>=CMP_LEARN.length,more:[['כל השלבים',()=>show('computers')]]}];}
+  if(k==='sci'){const r1=revRec('r1'),d2=stagesDone(SCI2),n2=hubNextStage(SCI2),d1=stagesDone(SCI);return [
+     {added:'24.10.26',type:'הכנה למבחן',title:'חזרה למבחן – תכונות החומרים',sub:'15 שאלות',prog:r1.ok?'⭐ הושג':r1.best!=null?`שיא: ${r1.best}/15`:'עוד לא תרגלת',act:['▶ חזרה',()=>REV.start('r1')]},
+     {added:'23.10.26',type:'תרגול',title:'תכונות החומרים',sub:'מגנטיות, דליקות, מסיסות, קשיות, המרת יחידות',prog:`⭐ ${d2}/${SCI2.STAGES.length} שלבים`,act:n2?[`▶ ${n2.t}`,()=>SCI2.start(n2.id)]:null,done:!n2,more:[['כל השלבים',()=>show('science2')]]},
+     {added:'14.10.26',type:'תרגול',title:'גוף וחומר, מוליכות, מצבי צבירה, מסה',sub:'היחידה הקודמת + 2 מבחני תרגול (17.10.26)',prog:`⭐ ${d1}/${SCI.STAGES.length} שלבים`,act:['📂 לפתוח',()=>show('science')]}];}
+  if(k==='math'){const r2=revRec('r2'),r3=revRec('r3');return [
+     {added:'24.10.26',type:'הכנה למבחן',title:'חזרה למבחן רבעון א׳',sub:'15 שאלות לפי דפי ההכנה',prog:r2.ok?'⭐ הושג':r2.best!=null?`שיא: ${r2.best}/15`:'עוד לא תרגלת',act:['▶ חזרה',()=>REV.start('r2')]},
+     {added:'24.10.26',type:'הכנה למבחן',title:'חזרה מעורבת – מתמטיקה + מדעים',sub:'מסה, מוליכות, צירים, זוויות · 12 שאלות',prog:r3.ok?'⭐ הושג':r3.best!=null?`שיא: ${r3.best}/12`:'עוד לא תרגלת',act:['▶ חזרה',()=>REV.start('r3')]},
+     {added:'12.10.26',type:'הכנה למבחן',title:'מבחני חשבון',sub:'מבחנים לתרגול עם ציון',act:['📝 למבחנים',()=>openExams()]},
+     {added:'11.10.26',type:'תרגול',title:'מערכת צירים וזוויות',sub:'כל הנושאים והשלבים',act:['📂 לפתוח',()=>show('home')]}];}
+  if(k==='heb'){return [
+     {added:'22.10.26',type:'תרגול',title:'סיכום טקסט',sub:'מדביקים טקסט וכותבים סיכום',act:['▶ לפתוח',()=>openSumm()]},
+     {added:'14.10.26',type:'הכנה למבחן',title:'הבעה – שלבים לפי דפי ההכנה',sub:'רעיון מרכזי, מילות קישור, מאזכרים ועוד',prog:`⭐ ${stagesDone(HEB)}/${HEB.STAGES.length} שלבים`,act:['📂 לפתוח',()=>show('hebrew')]}];}
+  return [];}
+function itemsOf(k){let a=[];try{a=SUBJ_ITEMS(k);}catch(e){console.warn(e);}return a.sort((x,y)=>dKey(y.added)-dKey(x.added));}
+let HUB_ACTS=[];
+function hubSubjects(){const kid=kidNow();return `<h2 class="hubh">📂 המקצועות</h2><div class="hubsubj">${SUBJ_LIST.map(s=>{let sub='';
+  if(kid==='adam'){const it=itemsOf(s.k)[0];sub=it?`הכי חדש: ${it.added}`:'';}else sub='בקרוב';
+  return `<button class="hsb ${kid!=='adam'?'soon':''}" data-k="${s.k}"><span class="he">${s.e}</span><b>${s.n}</b><small>${sub}</small></button>`;}).join('')}</div>`;}
+function renderHub(){const kid=kidNow(),K=KIDS[kid];const B=$('#hubBody');if(!B)return;
+  B.innerHTML=`<div class="kidpick" role="tablist">${Object.keys(KIDS).map(k=>`<button class="kidb ${k===kid?'on':''}" data-kid="${k}" role="tab" aria-selected="${k===kid}"><span>${KIDS[k].emoji}</span><b>${KIDS[k].name}</b><small>${KIDS[k].cls}</small></button>`).join('')}</div>
+   <div class="hubgrid"><aside class="hubhw" id="hubHw"></aside><div class="hubmain">${hubSubjects()}
+   ${kid==='tom'?`<div class="tomnote">👋 שלום טום! עוד אין כאן תרגול בשבילך – בקרוב. בינתיים אפשר לראות מה צריך להגיש.</div>`:hubLatest()}</div></div>`;
+  B.querySelectorAll('.kidb').forEach(b=>b.onclick=()=>setKid(b.dataset.kid));
+  B.querySelectorAll('.hsb').forEach(b=>b.onclick=()=>openSubjPage(b.dataset.k));
+  bindActs(B);hubHomework();maLoad();}
+function hubLatest(){const all=[];SUBJ_LIST.forEach(s=>itemsOf(s.k).forEach(it=>{if(!it.done)all.push(Object.assign({s},it));}));all.sort((x,y)=>dKey(y.added)-dKey(x.added));
+  const top=all.slice(0,3);if(!top.length)return '';HUB_ACTS=[];
+  return `<h2 class="hubh">⭐ הכי חדש – מה לתרגל עכשיו</h2><div class="tl">${top.map((it,i)=>itemCard(it,i===0,it.s)).join('')}</div>`;}
+function itemCard(it,first,s){const id=HUB_ACTS.length;HUB_ACTS.push(it);
+  return `<div class="tli ${first?'newest':''} ${it.done?'fin':''}">${first?'<span class="newtag">הכי חדש</span>':''}
+   <div class="tlh"><span class="tld">📅 ${it.added}</span><span class="tag ${typeCls[it.type]||''}">${it.type}${it.due?` · מבחן ${it.due}`:''}</span>${s?`<span class="tls">${s.e} ${s.n}</span>`:''}</div>
+   <h3>${it.title}</h3>${it.sub?`<p>${it.sub}</p>`:''}${it.prog?`<small class="tlp">${it.prog}</small>`:''}
+   <div class="tla">${it.act?`<button class="btn green" data-a="${id}">${it.act[0]}</button>`:'<span class="donechip">✓ הושלם</span>'}${(it.more||[]).map((m,j)=>`<button class="btn ghost small" data-a="${id}" data-m="${j}">${m[0]}</button>`).join('')}</div></div>`;}
+function bindActs(root){root.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const it=HUB_ACTS[+b.dataset.a];if(!it)return;const f=b.dataset.m!=null?it.more[+b.dataset.m][1]:it.act&&it.act[1];if(f)f();});}
+let SUBJ_CUR=null;
+const SUBJ_FULL={en:'english',ar:'arabic',cmp:'computers',sci:'science2',math:'home',heb:'hebrew'};
+function openSubjPage(k){SUBJ_CUR=k;show('subjpage');}
+function renderSubjPage(){const k=SUBJ_CUR||'en',s=SUBJ_LIST.find(x=>x.k===k),kid=kidNow();const B=$('#subjBody');if(!B)return;HUB_ACTS=[];
+  const its=kid==='adam'?itemsOf(k):[];
+  const hw=(kid==='adam'||kid==='tom')?hubItems(kid):{up:[],nod:[]};const sw={en:/אנגלית|english/i,ar:/ערבית/,cmp:/מחשב|מדמ/,sci:/מדע/,math:/חשבון|מתמטיקה/,heb:/הבעה|עברית|ספרות|שפה/}[k];
+  const mine=hw.up.concat(hw.nod).filter(t=>sw.test(t.subject||'')||sw.test(t.description||''));
+  B.innerHTML=`<div class="sphead"><button class="btn ghost small" id="spBack">→ למסך הראשי</button><h1>${s.e} ${s.n}${kid==='tom'?' – טום':''}</h1></div>
+   ${mine.length?`<div class="sphw"><b>📚 להגשה במקצוע:</b><ul class="hwl">${mine.map(hwRow).join('')}</ul></div>`:''}
+   ${its.length?`<div class="tl">${its.map((it,i)=>itemCard(it,i===0,null)).join('')}</div><button class="btn ghost small spfull" id="spFull">📂 כל התוכן של ${s.n} (המסך המלא)</button>`:`<div class="tomnote">${kid==='tom'?'עוד אין כאן תרגול לטום – בקרוב 🙂':'עוד אין כאן תוכן.'}</div>`}`;
+  $('#spBack').onclick=()=>show('hub');const f=$('#spFull');if(f)f.onclick=()=>{if(k==='sci')SAVE.subj='sci';show(SUBJ_FULL[k]);};bindActs(B);}
+/* collapse long hero paragraphs on the full subject screens behind "מה זה?" */
+function hubCollapseHero(id){try{const sc=document.getElementById(id);if(!sc)return;sc.querySelectorAll('.hero .heroTxt > p').forEach(p=>{if(p.closest('details'))return;const d=document.createElement('details');d.className='whatis';d.innerHTML='<summary>מה זה? ℹ️</summary>';p.parentNode.insertBefore(d,p);d.appendChild(p);});}catch(e){}}
+window.__app.KH={renderHub,openSubjPage,itemsOf,hubItems,maLoad,kidNow,setKid,get MA(){return MA;}};
+window.openSubjPage=openSubjPage;
+
 /* ============ v8: exams (25 questions, medium+ difficulty, no hints, review at the end) ============ */
 const EXAM_N=25,EXAM_FROM=40;   /* ranks 41-100 of each topic's ranked bank = top 60% (medium & hard) */
 const EXAM_TOPICS=[1,2,3,4,5,6,7,8,'ang'];
@@ -3609,7 +3767,7 @@ function finishExam(){Q.finished=true;document.querySelector('#quiz').classList.
   $('#exAgain').onclick=()=>startExam(E.id);$('#exList').onclick=openExams;$('#toMap').onclick=()=>show('home');
   if(score>=85){sfx('win');confetti(3500,200);}else sfx('good');}
 
-examsClean();persist();renderHome();if(SAVE.subj==='en')show('english');else if(SAVE.subj==='heb')show('hebrew');else if(SAVE.subj==='sci')show('science2');else if(SAVE.subj==='rev')show('review');else if(SAVE.subj==='cmp')show('computers');else if(SAVE.subj==='ar')show('arabic');try{if(window.arApplyHash)arApplyHash();}catch(e){}
+examsClean();persist();renderHome();show('hub');try{if(window.arApplyHash)arApplyHash();}catch(e){}
 
 /* ============ v16: archive (hide what's already finished) + one-time seed for Adam's account ============ */
 
@@ -3675,7 +3833,7 @@ function mergeSaves(A,B){A=A||{};B=B||{};const newer=(+B._ts||0)>(+A._ts||0)?B:A
 
   M._ts=Math.max(+A._ts||0,+B._ts||0);return M;}
 function applySave(M){Object.keys(SAVE).forEach(k=>delete SAVE[k]);Object.assign(SAVE,M);try{migrateSave();progClean();examsClean();enClean();hebClean();sciClean();chalClean();}catch(e){}
-  LASTS=null;persist();const cur=(document.querySelector('.screen.on')||{}).id;if(['home','english','hebrew','science','science2','review','computers','arabic','unit','exams','progress'].includes(cur)){if(cur==='unit'&&HUB!=null)renderStages();else if(cur==='exams')renderExams();else if(cur==='progress')renderProgress();else show(cur);}}
+  LASTS=null;persist();const cur=(document.querySelector('.screen.on')||{}).id;if(['hub','subjpage','home','english','hebrew','science','science2','review','computers','arabic','unit','exams','progress'].includes(cur)){if(cur==='unit'&&HUB!=null)renderStages();else if(cur==='exams')renderExams();else if(cur==='progress')renderProgress();else show(cur);}}
 /* ---------- sync ---------- */
 function markDirty(){try{localStorage.setItem(DIRTY_KEY,'1');}catch(e){}if(!AUTH)return;clearTimeout(SYNC_T);SYNC_T=setTimeout(()=>cloudPush(),2000);SYNC.state='pending';syncUI();}
 window.__onPersist=markDirty;
