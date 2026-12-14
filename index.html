@@ -567,6 +567,20 @@ details.whatis{margin-top:6px}details.whatis summary{cursor:pointer;color:#5b5bd
 .phfbt{text-align:center}
 .phwhy .phmath,.exreview .phmath{font-size:17px}
 @media (max-width:430px){.phmath{font-size:17px;gap:3px 4px}.phdgbox .phfr2{font-size:19px}}
+/* v34 physics multiple choice */
+.phask{text-align:center;font-weight:800;color:#5b5f97;margin:12px 0 6px;font-size:16px}
+.phopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.phopt{direction:ltr;unicode-bidi:isolate;min-height:64px;border:3px solid #3a86ff;border-radius:16px;background:#fff;font-family:Arial,'Segoe UI',sans-serif;font-size:22px;font-weight:700;color:#1f2a44;cursor:pointer;padding:8px 6px;box-shadow:0 3px 0 #c9d8f7}
+.phopt:active{transform:translateY(2px)}
+.phoptx{display:inline-flex;gap:6px;align-items:center;justify-content:center;direction:ltr;white-space:nowrap}
+.phoptr{color:#3c1361}
+.phopt.ok{border-color:#2a9d3f;background:#e9f9ee}
+.phopt.bad{border-color:#e63946;background:#fdecee}
+.phopt.dim{opacity:.45}
+.phopt:disabled{cursor:default}
+.phchosen{direction:ltr;unicode-bidi:isolate;text-align:center;font-family:Arial,'Segoe UI',sans-serif;font-weight:700;margin:4px 0}
+@media (max-width:430px){.phopt{font-size:19px;min-height:62px}}
+@media (max-width:350px){.phopts{grid-template-columns:1fr}}
 /* ===== angles side-track ===== */
 .sidetrack{margin:22px 0 8px;padding:14px 12px 16px;border-radius:30px;background:repeating-linear-gradient(45deg,#f3eeff,#f3eeff 14px,#ece5ff 14px,#ece5ff 28px);border:3px dashed #a78bfa}
 .sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 4px 10px}
@@ -4649,13 +4663,44 @@ function phFormulas(){modal(`<div class="phfm" id="phFormulas"><button class="bt
    <div class="phwhy36"><b>למה 3.6?</b><div class="phmath" dir="ltr">1${phU('ms')} = 3600${phF('m','h')} = 3.6${phU('km')}</div><div>כי ${phM(`${phF('3600','1000')} = 3.6`)}</div></div>
   <button class="btn" id="phFmClose">סגור</button></div>`);
   $('#phFmClose').onclick=closeModal;$('#phFmCloseTop').onclick=closeModal;}
+/* ---------- v34: multiple choice – each option is a full calculation with its result ---------- */
+const phR2=n=>Math.round(n*100)/100;
+function phResTxt(n){const r=phR2(n);const exact=Math.abs(n-r)<1e-9;return (exact?'= ':'≈ ')+phFmt(r);}
+function phMkOpt(kind,v,dir){const mk=dir==='mk';const V=phFmt(v);let expr,val;
+  switch(kind){
+    case 'mul36':expr=`${V} × 3.6`;val=v*3.6;break;
+    case 'div36':expr=`${V} ÷ 3.6`;val=v/3.6;break;
+    case 'mul25':expr=`${V} × 2.5`;val=v*2.5;break;
+    case 'div25':expr=`${V} ÷ 2.5`;val=v/2.5;break;
+    case 'mul1000':expr=`${V} × 1000`;val=v*1000;break;
+    case 'div1000':expr=`${V} ÷ 1000`;val=v/1000;break;
+    case 'mul60':expr=`${V} × 60`;val=v*60;break;
+    case 'div60':expr=`${V} ÷ 60`;val=v/60;break;
+    case 'mul3600':expr=`${V} × 3600`;val=v*3600;break;
+    case 'div3600':expr=`${V} ÷ 3600`;val=v/3600;break;
+    case 'add36':expr=`${V} + 3.6`;val=v+3.6;break;
+    case 'sub36':expr=`${V} − 3.6`;val=v-3.6;break;}
+  return {kind,expr,val,txt:expr+' '+phResTxt(val),ok:mk?kind==='mul36':kind==='div36'};}
+function phOptions(q,dir){const v=q.ms,mk=dir==='mk';
+  const corr=phMkOpt(mk?'mul36':'div36',v,dir);
+  const pool=(mk?['div36','mul25','mul60','mul1000','add36','mul3600']:['mul36','div25','div60','div1000','sub36','div3600']).map(k=>phMkOpt(k,v,dir));
+  const seen=[phR2(corr.val)],out=[corr];
+  const cand=pool.filter(o=>o.val>0&&phR2(o.val)>0&&!seen.some(x=>Math.abs(x-phR2(o.val))<0.005));
+  // shuffle candidates, prefer keeping the "opposite operation" (always include it)
+  const opp=cand.find(o=>o.kind===(mk?'div36':'mul36'));
+  const rest=cand.filter(o=>o!==opp);for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]];}
+  const pick=(opp?[opp]:[]).concat(rest);
+  for(const o of pick){if(out.length>=4)break;if(seen.some(x=>Math.abs(x-phR2(o.val))<0.005))continue;seen.push(phR2(o.val));out.push(o);}
+  for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+  return out;}
+function phOptHtml(o,i){return `<button class="phopt" data-i="${i}" dir="ltr"><span class="phoptx" dir="ltr">${o.expr} <span class="phoptr">${o.txt.slice(o.expr.length)}</span></span></button>`;}
 /* ---------- practice ---------- */
 let PHR=null;
 const phCur=()=>PH_SETS[(PHR&&PHR.set)||'s0'];
 function phEnsure(){if(document.getElementById('phquiz'))return;const s=document.createElement('section');s.id='phquiz';s.className='screen';
   s.innerHTML=`<div class="home enq phq"><div class="sphead"><button class="btn ghost small" id="phBack">→ למדעים</button><button class="btn phfmbtn" id="phFmBtn">📐 נוסחאות</button></div>
    <div class="card"><div id="phHead"></div><div class="prompt" id="phPrompt"></div>
-    <div class="phans"><span class="phansrow" dir="ltr"><input id="phInp" type="text" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="?" aria-label="התשובה"><span class="phunit" dir="ltr">km/h</span></span><button class="btn green" id="phCheck">בדוק ✔</button></div>
+    <div class="phask">איזה חישוב נכון? בחר תשובה:</div><div class="phopts" id="phOpts"></div>
     <div class="phhintrow"><button class="btn ghost small" id="phHintBtn">💡 רמז</button><div class="phhint" id="phHint" hidden></div></div></div>
    <div class="phfb" id="phFb" hidden></div>
    <div class="navrow"><button class="btn ghost small" id="phLearn" >📘 לומדים את ההמרה</button><button class="btn green pulse" id="phNext" style="display:none">לתרגיל הבא ←</button></div></div>`;
@@ -4664,32 +4709,32 @@ function phEnsure(){if(document.getElementById('phquiz'))return;const s=document
   $('#phLearn').onclick=()=>phIntro(phCur().k,()=>{});
   $('#phHintBtn').onclick=()=>{const h=$('#phHint'),S=phCur();h.hidden=!h.hidden;
     h.innerHTML=S.dir==='mk'?`${phDiagram('mk',true)}${phM(`<b>1${phU('ms')} = 3.6${phU('km')}</b>`)}<b>מכפילים ב־3.6</b>.`:`${phDiagram('km',true)}💡 מקמ״ש למ׳/שנ׳ <b>מחלקים ב־3.6</b>.`;};
-  $('#phCheck').onclick=phCheck;
-  $('#phInp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(PHR&&PHR.answered)phNext();else phCheck();}});
   $('#phNext').onclick=phNext;}
 function phStart(i,set){closeModal();phEnsure();const k=PH_SETS[set]?set:'s0';
   try{localStorage.setItem(KID_KEY,'adam');}catch(e){}
-  const go=()=>{PHR={set:k,i:i||0,first:{},log:[],score:0,answered:false};show('phquiz');phDraw();};
-  if(k==='s0')go();else{show('phquiz');PHR={set:k,i:0,first:{},log:[],score:0,answered:false};phDraw();phIntro(k,()=>{});}}
+  const go=()=>{PHR={set:k,i:i||0,first:{},log:[],score:0,answered:false,opts:{}};show('phquiz');phDraw();};
+  if(k==='s0')go();else{show('phquiz');PHR={set:k,i:0,first:{},log:[],score:0,answered:false,opts:{}};phDraw();phIntro(k,()=>{});}}
 function phHead(){const S=phCur();return `<div class="qhead"><div class="scorebig">⭐ <span class="co">${PHR.score}/${PHR.i+(PHR.answered?1:0)}</span></div><div class="prog">${S.Q.map((q,k)=>{const r=PHR.first[q.id];return `<span class="${r==null?(k===PHR.i?'cur':''):r?'ok':'bad'}">${q.n||k+1}</span>`;}).join('')}</div></div>
   <div class="qnum" style="font-size:16px">⚛️ ${S.title} · <span class="endate">📅 ${PH_ADDED}</span></div>`;}
 function phDraw(){const S=phCur(),q=S.Q[PHR.i],mk=S.dir==='mk';PHR.answered=false;
   $('#phHead').innerHTML=phHead();
   $('#phPrompt').innerHTML=`<div class="phqe"><span class="phqemoji">${q.e}</span> תרגיל ${PHR.i+1} מתוך ${S.Q.length}${q.n?` (מס׳ ${q.n})`:''}</div>
    <div class="phqt">${q.who} ${q.v} במהירות ${phQU(q.ms,mk?'ms':'km',true)}. מה ${phPron(q)} ${mk?'בקמ״ש':'במ׳/שנ׳'}?</div>`;
-  const inp=$('#phInp');inp.value='';inp.disabled=false;inp.classList.remove('ok','bad');$('#phCheck').disabled=false;$('#phCheck').style.display='';
-  document.querySelector('#phquiz .phunit').innerHTML=phU(mk?'km':'ms');inp.setAttribute('aria-label',mk?'התשובה בקמ״ש':'התשובה במ׳/שנ׳');
+  if(!PHR.opts)PHR.opts={};if(!PHR.opts[q.id])PHR.opts[q.id]=phOptions(q,S.dir);
+  $('#phOpts').innerHTML=PHR.opts[q.id].map(phOptHtml).join('');
+  $('#phOpts').querySelectorAll('.phopt').forEach(b=>b.onclick=()=>phChoose(+b.dataset.i));
   $('#phHint').hidden=true;$('#phFb').hidden=true;$('#phFb').innerHTML='';$('#phNext').style.display='none';
   setTimeout(()=>{try{inp.focus({preventScroll:true});}catch(e){}},50);}
-function phCheck(){if(!PHR||PHR.answered)return;const S=phCur(),q=S.Q[PHR.i],mk=S.dir==='mk',inp=$('#phInp'),raw=inp.value;if(!String(raw).trim()){inp.focus();return;}
-  const val=phParse(raw),ok=val!=null&&phNear(val,q.ans);PHR.answered=true;PHR.first[q.id]=ok;
+function phCheck(){}
+function phChoose(k){if(!PHR||PHR.answered)return;const S=phCur(),q=S.Q[PHR.i],mk=S.dir==='mk';
+  const opts=PHR.opts[q.id],ch=opts[k];if(!ch)return;const ok=!!ch.ok,raw=ch.txt,val=ch.val;PHR.answered=true;PHR.first[q.id]=ok;
   const b=phBucket(S.k);b.try[q.id]=(+b.try[q.id]||0)+1;if(ok){b.ok[q.id]=Date.now();PHR.score++;}persistSafe();
-  inp.disabled=true;inp.classList.add(ok?'ok':'bad');$('#phCheck').style.display='none';
-  const U=mk?'km/h':'m/s',from=mk?'m/s':'km/h';
+  $('#phOpts').querySelectorAll('.phopt').forEach((el,n)=>{el.disabled=true;if(opts[n].ok)el.classList.add('ok');else if(n===k)el.classList.add('bad');else el.classList.add('dim');});
+  const U=mk?'km':'ms',from=mk?'ms':'km';
   const fb=$('#phFb');fb.hidden=false;
-  if(ok){fb.className='phfb good';fb.innerHTML=`<div class="phfbt">🎉 נכון!</div>${phM(`${phFmt(q.ms)}${phU(from)} = <b>${phFmt(q.ans)}</b>${phU(U)}`)}${phSolution(q,S.dir)}`;sfx('good');}
-  else{fb.className='phfb bad';fb.innerHTML=`<div class="phfbt">❌ לא נכון. התשובה הנכונה:</div>${phM(`<b>${phFmt(q.ans)}</b>${phU(U)}`)}
-     <div class="phwhy"><b>למה התשובה שלך לא נכונה?</b> ${phWhyWrong(q,raw,val,S.dir)}</div>${phSolution(q,S.dir)}`;
+  if(ok){fb.className='phfb good';fb.innerHTML=`<div class="phfbt">🎉 נכון! בחרת את החישוב הנכון:</div>${phM(ch.expr+' = <b>'+phFmt(q.ans)+'</b>'+phU(U))}${phSolution(q,S.dir)}`;sfx('good');}
+  else{fb.className='phfb bad';fb.innerHTML=`<div class="phfbt">❌ לא נכון. החישוב הנכון:</div>${phM('<b>'+opts.find(o=>o.ok).txt+'</b> '+phU(U))}
+     <div class="phwhy"><b>למה הבחירה שלך לא נכונה?</b><div class="phchosen" dir="ltr">בחרת: ${ch.txt}</div>${phWhyWrong(q,raw,val,S.dir)}</div>${phSolution(q,S.dir)}`;
     PHR.log.push({q,raw,val});sfx('bad');}
   $('#phHead').innerHTML=phHead();
   const nx=$('#phNext');nx.style.display='';nx.textContent=PHR.i<S.Q.length-1?'לתרגיל הבא ←':'לסיכום ←';
@@ -4701,7 +4746,7 @@ function phFinish(){const S=phCur(),N=S.Q.length,c=PHR.score,b=phBucket(S.k),pre
   show('summary');
   $('#sumCard').innerHTML=`<div class="qnum" style="font-size:18px">⚛️ ${S.title}</div><div class="sumscore" id="sumScore">${c}<small>/${N}</small></div>
    <div class="summsg">${msg}</div><div class="sumsub">נכון בניסיון הראשון: <b>${c} מתוך ${N}</b> · ✅ פתרת נכון ${phSolvedN(k)}/${N} תרגילים${prev!=null?`<br>השיא הקודם: <b>${prev}/${N}</b>`:''}</div>
-   ${PHR.log.length?`<div class="exreview"><h3 class="ph3">בדיקת התשובות</h3>${PHR.log.map(l=>`<div class="ptopic phlog"><span class="pn">${l.q.e}</span><span class="pt">${l.q.n?`${l.q.n}. `:''}${l.q.who}: ${phQU(l.q.ms,from)} · נכון: <b>${phQU(l.q.ans,U)}</b> · כתבת: ${phL(escH2(String(l.raw).slice(0,20)))}<br><small>❌ ${phWhyWrong(l.q,l.raw,l.val,S.dir)}</small></span></div>`).join('')}</div>`:'<div class="chempty">🎉 אין טעויות בכלל!</div>'}
+   ${PHR.log.length?`<div class="exreview"><h3 class="ph3">בדיקת התשובות</h3>${PHR.log.map(l=>`<div class="ptopic phlog"><span class="pn">${l.q.e}</span><span class="pt">${l.q.n?`${l.q.n}. `:''}${l.q.who}: ${phQU(l.q.ms,from)} · נכון: <b>${phQU(l.q.ans,U)}</b> · בחרת: <bdi dir="ltr">${escH2(String(l.raw).slice(0,30))}</bdi><br><small>❌ ${phWhyWrong(l.q,l.raw,l.val,S.dir)}</small></span></div>`).join('')}</div>`:'<div class="chempty">🎉 אין טעויות בכלל!</div>'}
    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn orange" id="phAgain">🔄 עוד פעם</button><button class="btn phfmbtn" id="phFmSum">📐 נוסחאות</button><button class="btn" id="phSci">🔬 למדעים</button></div>`;
   $('#phAgain').onclick=()=>phStart(0,k);$('#phFmSum').onclick=phFormulas;$('#phSci').onclick=()=>openSubjPage('sci');
   if(c===N){sfx('win');confetti(3000,180);}else sfx('good');}
