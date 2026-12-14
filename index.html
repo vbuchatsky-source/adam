@@ -866,6 +866,16 @@ details.whatis{margin-top:6px}details.whatis summary{cursor:pointer;color:#5b5bd
  <div class="home enq"><div class="card"><div id="e20Head"></div><div class="prompt" id="e20Prompt"></div></div><div class="opts enopts" id="e20Opts"></div><div class="talk" id="e20Talk"><div class="mascot"></div><div class="bubble"></div></div><div class="navrow"><span></span><button class="btn green pulse" id="e20Next" style="display:none">לשאלה הבאה ←</button></div></div>
 </section>
 
+<section id="tulearn" class="screen">
+ <div class="home" id="tuLearnBody"></div>
+</section>
+<section id="tuquiz" class="screen ">
+ <div class="home enq"><div class="card"><div id="tuqHead"></div><div class="prompt" id="tuqPrompt"></div></div><div class="opts enopts" id="tuqOpts"></div><div class="talk" id="tuqTalk"><div class="mascot"></div><div class="bubble"></div></div><div class="navrow"><span></span><button class="btn green pulse" id="tuqNext" style="display:none">לשאלה הבאה ←</button></div></div>
+</section>
+<section id="tuexam" class="screen e12exam">
+ <div class="home enq"><div class="card"><div id="tuxHead"></div><div class="prompt" id="tuxPrompt"></div></div><div class="opts enopts" id="tuxOpts"></div><div class="talk" id="tuxTalk"><div class="mascot"></div><div class="bubble"></div></div><div class="navrow"><span></span><button class="btn green pulse" id="tuxNext" style="display:none">לשאלה הבאה ←</button></div></div>
+</section>
+
 <!-- SUMMARY -->
 <section id="summary" class="screen">
  <div class="sumcard" id="sumCard"></div>
@@ -3747,15 +3757,18 @@ function SUBJ_ITEMS(k){
       act:(+s.learn||0)<HV_N?['📖 קודם כרטיסיות',()=>hvOpenLearn(Math.min(+s.learn||0,HV_N-1))]:['▶ תרגול 1',()=>startHvChunk('a')],
       more:[['✏️ השלמת משפט',()=>startHvSentences()],['📝 מבחן',()=>startHvExam()]].concat(rev?[['🔁 חזרה על טעויות',()=>startHvReview()]]:[],[['👀 המילים',()=>hvWordList()]])},]}
   return [];}
+function tomItemsOf(k){try{return k==='en'&&typeof tuItems==='function'?tuItems():[];}catch(e){return [];}}
+function tomLatest(){const all=[];SUBJ_LIST.forEach(s=>tomItemsOf(s.k).forEach(it=>all.push(Object.assign({s},it))));if(!all.length)return '';HUB_ACTS=[];
+  return `<h2 class="hubh">⭐ הכי חדש – מה לתרגל עכשיו</h2><div class="tl">${all.map((it,i)=>itemCard(it,i===0,it.s)).join('')}</div>`;}
 function itemsOf(k){let a=[];try{a=SUBJ_ITEMS(k);}catch(e){console.warn(e);}return a.sort((x,y)=>dKey(y.added)-dKey(x.added));}
 let HUB_ACTS=[];
 function hubSubjects(){const kid=kidNow();return `<h2 class="hubh">📂 המקצועות</h2><div class="hubsubj">${SUBJ_LIST.map(s=>{let sub='';
-  if(kid==='adam'){const it=itemsOf(s.k)[0];sub=it?`הכי חדש: ${it.added}`:'';}else sub='בקרוב';
-  return `<button class="hsb ${kid!=='adam'?'soon':''}" data-k="${s.k}"><span class="he">${s.e}</span><b>${s.n}</b><small>${sub}</small></button>`;}).join('')}</div>`;}
+  if(kid==='adam'){const it=itemsOf(s.k)[0];sub=it?`הכי חדש: ${it.added}`:'';}else{const t=tomItemsOf(s.k)[0];sub=t?`הכי חדש: ${t.added}`:'בקרוב';}
+  return `<button class="hsb ${kid!=='adam'&&!tomItemsOf(s.k).length?'soon':''}" data-k="${s.k}"><span class="he">${s.e}</span><b>${s.n}</b><small>${sub}</small></button>`;}).join('')}</div>`;}
 function renderHub(){const kid=kidNow(),K=KIDS[kid];const B=$('#hubBody');if(!B)return;
   B.innerHTML=`<div class="kidpick" role="tablist">${Object.keys(KIDS).map(k=>`<button class="kidb ${k===kid?'on':''}" data-kid="${k}" role="tab" aria-selected="${k===kid}"><span>${KIDS[k].emoji}</span><b>${KIDS[k].name}</b><small>${KIDS[k].cls}</small></button>`).join('')}</div>
    <div class="hubgrid"><aside class="hubhw" id="hubHw"></aside><div class="hubmain">${hubSubjects()}
-   ${kid==='tom'?`<div class="tomnote">👋 שלום טום! עוד אין כאן תרגול בשבילך – בקרוב. בינתיים אפשר לראות מה צריך להגיש.</div>`:hubLatest()}</div></div>`;
+   ${kid==='tom'?(tomLatest()||`<div class="tomnote">👋 שלום טום! עוד אין כאן תרגול בשבילך – בקרוב. בינתיים אפשר לראות מה צריך להגיש.</div>`):hubLatest()}</div></div>`;
   B.querySelectorAll('.kidb').forEach(b=>b.onclick=()=>setKid(b.dataset.kid));
   B.querySelectorAll('.hsb').forEach(b=>b.onclick=()=>openSubjPage(b.dataset.k));
   bindActs(B);hubHomework();maLoad();}
@@ -3772,12 +3785,12 @@ let SUBJ_CUR=null;
 const SUBJ_FULL={en:'english',ar:'arabic',cmp:'computers',sci:'science2',math:'home',heb:'hebrew'};
 function openSubjPage(k){SUBJ_CUR=k;show('subjpage');}
 function renderSubjPage(){const k=SUBJ_CUR||'en',s=SUBJ_LIST.find(x=>x.k===k),kid=kidNow();const B=$('#subjBody');if(!B)return;HUB_ACTS=[];
-  const its=kid==='adam'?itemsOf(k):[];
+  const its=kid==='adam'?itemsOf(k):kid==='tom'?tomItemsOf(k):[];
   const hw=(kid==='adam'||kid==='tom')?hubItems(kid):{up:[],nod:[]};const sw={en:/אנגלית|english/i,ar:/ערבית/,cmp:/מחשב|מדמ/,sci:/מדע/,math:/חשבון|מתמטיקה/,heb:/הבעה|עברית|ספרות|שפה/,hv:/אוצר מילים/}[k];
   const mine=maOrder(kid).concat(maExams(kid)).filter(t=>sw.test(t.subject||'')||sw.test(t.description||''));
   B.innerHTML=`<div class="sphead"><button class="btn ghost small" id="spBack">→ למסך הראשי</button><h1>${s.e} ${s.n}${kid==='tom'?' – טום':''}</h1></div>
    ${mine.length?`<div class="sphw"><b>📚 להגשה במקצוע:</b><ul class="hwl">${mine.map(hwRow).join('')}</ul></div>`:''}
-   ${its.length?`<div class="tl">${its.map((it,i)=>itemCard(it,i===0,null)).join('')}</div>${SUBJ_FULL[k]?`<button class="btn ghost small spfull" id="spFull">📂 כל התוכן של ${s.n} (המסך המלא)</button>`:''}`:`<div class="tomnote">${kid==='tom'?'עוד אין כאן תרגול לטום – בקרוב 🙂':'עוד אין כאן תוכן.'}</div>`}`;
+   ${its.length?`<div class="tl">${its.map((it,i)=>itemCard(it,i===0,null)).join('')}</div>${SUBJ_FULL[k]&&kid!=='tom'?`<button class="btn ghost small spfull" id="spFull">📂 כל התוכן של ${s.n} (המסך המלא)</button>`:''}`:`<div class="tomnote">${kid==='tom'?'עוד אין כאן תרגול לטום – בקרוב 🙂':'עוד אין כאן תוכן.'}</div>`}`;
   $('#spBack').onclick=()=>show('hub');const f=$('#spFull');if(f)f.onclick=()=>{if(k==='sci')SAVE.subj='sci';show(SUBJ_FULL[k]);};bindActs(B);}
 /* collapse long hero paragraphs on the full subject screens behind "מה זה?" */
 function hubCollapseHero(id){try{const sc=document.getElementById(id);if(!sc)return;sc.querySelectorAll('.hero .heroTxt > p').forEach(p=>{if(p.closest('details'))return;const d=document.createElement('details');d.className='whatis';d.innerHTML='<summary>מה זה? ℹ️</summary>';p.parentNode.insertBefore(d,p);d.appendChild(p);});}catch(e){}}
@@ -4232,6 +4245,188 @@ function e20Finish(){const n=EQ20.qs.length,c=EQ20.score,score=Math.round(c/n*10
 window.__app.E14={E14_WORDS,E14_CHUNKS,e14State,e14W,e14Question,e14OpenLearn,startE14Practice,startE14Exam,e14DoneN,get EQ14(){return EQ14;}};
 window.__app.E20={e20Pool,e20State,startE20Exam,get EQ20(){return EQ20;}};
 window.startE20Exam=startE20Exam;window.startE14Exam=startE14Exam;
+
+/* ============ v30: טום – אנגלית Unit 1 "אוצר המילים למבחן" (64 מילים), 14.12.26. Separate local profile key tomCoords_v1 (never in Adam's SAVE / cloud) ============ */
+const TU_KEY='tomCoords_v1';
+let TSAVE=(()=>{try{const o=JSON.parse(localStorage.getItem(TU_KEY)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}})();
+function tuPersist(){try{localStorage.setItem(TU_KEY,JSON.stringify(TSAVE));}catch(e){}}
+const TU_TITLE='אוצר המילים למבחן – Unit 1 (64 מילים)';
+const TU_ADDED='14.12.26';
+const TU_WORDS=[
+ /* Part 1 */ {id:'afraid',en:'afraid',he:'מפחד',pos:'adj',g:1},
+ {id:'anything',en:'anything',he:'משהו, כל דבר',pos:'x',g:1},
+ {id:'dear',en:'Dear...',he:'יקר/ה (פתיחה של מכתב)',pos:'x',g:1},
+ {id:'glad',en:'glad',he:'שמח',pos:'adj',g:1},
+ {id:'hit',en:'hit',he:'להכות, לפגוע',pos:'v',g:1},
+ {id:'island',en:'island',he:'אי',pos:'n',g:1},
+ {id:'leave',en:'leave',he:'לעזוב',pos:'v',g:1},
+ {id:'love',en:'love',he:'לאהוב; אהבה',pos:'v',g:1},
+ {id:'million',en:'million',he:'מיליון',pos:'n',g:1},
+ {id:'order',en:'order',he:'להזמין; סדר',pos:'v',g:1},
+ {id:'pick',en:'pick',he:'לבחור; לקטוף',pos:'v',g:1},
+ {id:'popular',en:'popular',he:'פופולרי, אהוב',pos:'adj',g:1},
+ /* Part 2 */ {id:'about',en:'about',he:'על, אודות; בערך',pos:'x',g:2},
+ {id:'clever',en:'clever',he:'חכם, פיקח',pos:'adj',g:2},
+ {id:'decide',en:'decide',he:'להחליט',pos:'v',g:2},
+ {id:'famous',en:'famous',he:'מפורסם',pos:'adj',g:2},
+ {id:'mountain',en:'mountain',he:'הר',pos:'n',g:2},
+ {id:'nature',en:'nature',he:'טבע',pos:'n',g:2},
+ {id:'reason',en:'reason',he:'סיבה',pos:'n',g:2},
+ {id:'return',en:'return',he:'לחזור; להחזיר',pos:'v',g:2},
+ {id:'saw',en:'saw',he:'ראה (עבר של see)',pos:'v',g:2},
+ {id:'several',en:'several',he:'כמה, מספר',pos:'x',g:2},
+ {id:'still',en:'still',he:'עדיין',pos:'x',g:2},
+ {id:'thecold',en:'the cold',he:'הקור',pos:'n',g:2},
+ {id:'thousand',en:'thousand',he:'אלף',pos:'n',g:2},
+ /* Part 3 */ {id:'arrive',en:'arrive',he:'להגיע',pos:'v',g:3},
+ {id:'catchtrain',en:'catch (a train)',he:'לתפוס (רכבת)',pos:'v',g:3},
+ {id:'comfortable',en:'comfortable',he:'נוח',pos:'adj',g:3},
+ {id:'cost',en:'cost',he:'לעלות (כסף); מחיר',pos:'v',g:3},
+ {id:'directly',en:'directly',he:'ישירות',pos:'x',g:3},
+ {id:'getoff',en:'get off',he:'לרדת (מאוטובוס, רכבת)',pos:'v',g:3},
+ {id:'geton',en:'get on',he:'לעלות (על אוטובוס, רכבת)',pos:'v',g:3},
+ {id:'takepicture',en:'take a picture',he:'לצלם, לצלם תמונה',pos:'v',g:3},
+ {id:'taketrain',en:'take a train',he:'לנסוע ברכבת',pos:'v',g:3},
+ {id:'takeaway',en:'take (something) away',he:'לקחת (משהו) משם, לסלק',pos:'v',g:3},
+ {id:'takecare',en:'Take care!',he:'תשמור על עצמך!',pos:'x',g:3},
+ {id:'takeoff',en:'take (something) off',he:'להוריד (בגד); להמריא',pos:'v',g:3},
+ {id:'visitor',en:'visitor',he:'מבקר, אורח',pos:'n',g:3},
+ {id:'welcome',en:'welcome',he:'ברוך הבא; לקבל בברכה',pos:'x',g:3},
+ /* Part 4 */ {id:'against',en:'against',he:'נגד',pos:'x',g:4},
+ {id:'allthetime',en:'all the time',he:'כל הזמן',pos:'x',g:4},
+ {id:'collect',en:'collect',he:'לאסוף',pos:'v',g:4},
+ {id:'competition',en:'competition',he:'תחרות',pos:'n',g:4},
+ {id:'could',en:'could',he:'יכול היה; יכול (בנימוס)',pos:'v',g:4},
+ {id:'instead',en:'instead',he:'במקום (זה)',pos:'x',g:4},
+ {id:'mean',en:'mean',he:'להתכוון; פירושו',pos:'v',g:4},
+ {id:'message',en:'message',he:'הודעה',pos:'n',g:4},
+ {id:'only',en:'only',he:'רק',pos:'x',g:4},
+ {id:'perfect',en:'perfect',he:'מושלם',pos:'adj',g:4},
+ {id:'pocket',en:'pocket',he:'כיס',pos:'n',g:4},
+ {id:'so',en:'so',he:'אז, לכן; כל כך',pos:'x',g:4},
+ {id:'tasty',en:'tasty',he:'טעים',pos:'adj',g:4},
+ /* Part 5 */ {id:'comehome',en:'come home',he:'לחזור הביתה',pos:'v',g:5},
+ {id:'date',en:'date',he:'תאריך',pos:'n',g:5},
+ {id:'excellent',en:'excellent',he:'מצוין',pos:'adj',g:5},
+ {id:'feelwell',en:'feel well',he:'להרגיש טוב',pos:'v',g:5},
+ {id:'getflu',en:'get the flu',he:'לחלות בשפעת',pos:'v',g:5},
+ {id:'if',en:'if',he:'אם',pos:'x',g:5},
+ {id:'invite',en:'invite',he:'להזמין (מישהו)',pos:'v',g:5},
+ {id:'keep',en:'keep',he:'לשמור',pos:'v',g:5},
+ {id:'makemistake',en:'make a mistake',he:'לטעות, לעשות טעות',pos:'v',g:5},
+ {id:'really',en:'really',he:'באמת',pos:'x',g:5},
+ {id:'should',en:'should',he:'כדאי, צריך',pos:'v',g:5},
+ {id:'tellstory',en:'tell a story',he:'לספר סיפור',pos:'v',g:5}
+];
+const TU_N=TU_WORDS.length;
+const TUW=Object.fromEntries(TU_WORDS.map(w=>[w.id,w]));
+const TU_CHUNKS=[1,2,3,4,5].map(g=>({id:'p'+g,t:`תרגול ${g} · Part ${g}`,ids:TU_WORDS.filter(w=>w.g===g).map(w=>w.id)}));
+const TU_PAIR={geton:['getoff'],getoff:['geton'],takeoff:['takeaway'],takeaway:['takeoff'],takepicture:['taketrain'],taketrain:['takepicture'],arrive:['return'],return:['arrive'],should:['could'],could:['should'],feelwell:['getflu'],getflu:['feelwell'],invite:['welcome'],welcome:['invite'],order:['invite']};
+const TU_WHY={
+ geton:{yes:'get on זה <b>לעלות</b> על אוטובוס או רכבת. get off זה לרדת.',no:{getoff:'get off זה <b>לרדת</b> (off = החוצה, למטה). get on (on = על) זה לעלות.'}},
+ getoff:{yes:'get off זה <b>לרדת</b> מאוטובוס או רכבת. get on זה לעלות.',no:{geton:'get on זה <b>לעלות</b> (on = על). get off (off = החוצה) זה לרדת.'}},
+ takeoff:{yes:'take (something) off זה <b>להוריד</b> בגד, או <b>להמריא</b> (מטוס). take away זה לקחת משם, לסלק.',no:{takeaway:'take away זה <b>לקחת (משהו) משם, לסלק</b>. take off זה להוריד (בגד) או להמריא.'}},
+ takeaway:{yes:'take (something) away זה <b>לקחת (משהו) משם, לסלק</b>. take off זה להוריד בגד או להמריא.',no:{takeoff:'take off זה <b>להוריד</b> בגד, או להמריא. take away זה לקחת משם, לסלק.'}},
+ takepicture:{yes:'take a picture זה <b>לצלם</b>. take a train זה לנסוע ברכבת.',no:{taketrain:'take a train זה <b>לנסוע ברכבת</b>. take a picture זה לצלם.'}},
+ taketrain:{yes:'take a train זה <b>לנסוע ברכבת</b>. take a picture זה לצלם.',no:{takepicture:'take a picture זה <b>לצלם</b>. take a train זה לנסוע ברכבת.'}},
+ arrive:{yes:'arrive זה <b>להגיע</b> למקום. return זה לחזור (למקום שהיית בו) או להחזיר.',no:{return:'return זה <b>לחזור</b> או להחזיר. arrive זה להגיע.'}},
+ return:{yes:'return זה <b>לחזור</b> למקום שהיית בו, או <b>להחזיר</b> משהו. arrive זה להגיע.',no:{arrive:'arrive זה <b>להגיע</b> (פעם ראשונה למקום). return זה לחזור או להחזיר.'}},
+ should:{yes:'should זה <b>כדאי, צריך</b> – המלצה: You should sleep = כדאי שתישן. could זה יכול היה.',no:{could:'could זה <b>יכול היה</b> (עבר של can), או בקשה מנומסת. should זה כדאי, צריך.'}},
+ could:{yes:'could זה <b>יכול היה</b> (עבר של can), או בקשה מנומסת. should זה כדאי, צריך.',no:{should:'should זה <b>כדאי, צריך</b> – המלצה. could זה יכול היה.'}},
+ feelwell:{yes:'feel well זה <b>להרגיש טוב</b>. get the flu זה לחלות בשפעת.',no:{getflu:'get the flu זה <b>לחלות בשפעת</b> – כשמרגישים רע. feel well זה להרגיש טוב.'}},
+ getflu:{yes:'get the flu זה <b>לחלות בשפעת</b>. feel well זה להרגיש טוב.',no:{feelwell:'feel well זה <b>להרגיש טוב</b>. get the flu זה לחלות בשפעת.'}},
+ invite:{yes:'invite זה <b>להזמין מישהו</b> – לבקש ממנו לבוא. welcome זה ברוך הבא, לקבל בברכה.',no:{welcome:'welcome זה <b>ברוך הבא</b> או לקבל מישהו בברכה כשהוא מגיע. invite זה להזמין אותו מראש.',order:'order זה <b>להזמין</b> (אוכל, מוצר) או סדר. invite זה להזמין מישהו לבוא.'}},
+ welcome:{yes:'welcome זה <b>ברוך הבא</b>, או לקבל מישהו בברכה. invite זה להזמין מישהו.',no:{invite:'invite זה <b>להזמין מישהו</b> לבוא. welcome זה ברוך הבא, לקבל בברכה.'}},
+ order:{yes:'order זה <b>להזמין</b> (למשל אוכל במסעדה או מוצר), וגם <b>סדר</b>. invite זה להזמין מישהו.',no:{invite:'invite זה <b>להזמין מישהו</b> (לבוא). order זה להזמין אוכל או מוצר, או סדר.'}}
+};
+/* ---------- Tom's own state ---------- */
+function tuState(){if(!TSAVE.tu1||typeof TSAVE.tu1!=='object'||Array.isArray(TSAVE.tu1))TSAVE.tu1={};const s=TSAVE.tu1;if(!s.w||typeof s.w!=='object')s.w={};if(!s.ch||typeof s.ch!=='object')s.ch={};if(!s.ex||typeof s.ex!=='object')s.ex={best:null,n:0,last:null};s.learn=+s.learn||0;return s;}
+function tuW(id){const s=tuState();let r=s.w[id];if(!r||typeof r!=='object')r=s.w[id]={eh:0,he:0,m:0};['eh','he','m'].forEach(k=>{r[k]=Number.isFinite(+r[k])?+r[k]:0;});return r;}
+const tuMastered=id=>!!tuW(id).m;
+function tuCredit(id,dir){const r=tuW(id);r[dir]++;if(!r.m&&r.eh+r.he>=2&&r.eh>=1&&r.he>=1){r.m=Date.now();return true;}return false;}
+const tuDoneN=()=>TU_WORDS.filter(w=>tuMastered(w.id)).length;
+function tuWhyYes(w){return (TU_WHY[w.id]&&TU_WHY[w.id].yes)||`המילה <b dir="ltr">${escH2(w.en)}</b> פירושה <b>${escH2(w.he)}</b>.`;}
+function tuWhyNo(w,wrong){const spec=TU_WHY[w.id]&&TU_WHY[w.id].no&&TU_WHY[w.id].no[wrong.id];if(spec)return spec;return `<b dir="ltr">${escH2(wrong.en)}</b> זה ${escH2(wrong.he)} – לא הפירוש של <b dir="ltr">${escH2(w.en)}</b>.`;}
+function tuQuestion(w,dir,scope){
+  const pool=(scope&&scope.length>=6?scope:TU_WORDS).filter(x=>x.id!==w.id);
+  const pair=(TU_PAIR[w.id]||[]).map(id=>TUW[id]).filter(x=>x&&pool.includes(x));
+  const rest=shuffle(pool.filter(x=>!pair.includes(x)));
+  const ds=pair.concat(rest.filter(x=>x.pos===w.pos),rest.filter(x=>x.pos!==w.pos)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,5);
+  const opts=shuffle([{w,ok:1}].concat(ds.map(x=>({w:x,ok:0})))).map(o=>({id:o.w.id,t:dir==='eh'?o.w.he:o.w.en,ok:o.ok,why:o.ok?'':tuWhyNo(w,o.w)}));
+  return {w,dir,x:tuWhyYes(w),opts};}
+/* ---------- flashcards & list ---------- */
+let TUL=0;
+function tuOpenLearn(i){closeModal();TUL=Math.max(0,Math.min(TU_N-1,i||0));const w=TU_WORDS[TUL];const s=tuState();s.learn=Math.max(+s.learn||0,TUL+1);tuPersist();
+  show('tulearn');
+  $('#tuLearnBody').innerHTML=`<div class="lprog">${TU_WORDS.map((_,k)=>`<span class="${k<=TUL?'on':''}"></span>`).join('')}</div>
+   <div class="e12fc"><div class="lnum">${TUL+1} / ${TU_N} · Part ${w.g} · <span class="endate">📅 ${TU_ADDED}</span></div>
+   <div class="enask">מילה חדשה</div><div class="enword" dir="ltr">${escH2(w.en)} ${speakBtn({en:w.en.replace(/\(.*?\)/g,'').replace('...','')})}</div><div class="he">${escH2(w.he)}</div>${TU_WHY[w.id]?`<div class="why">↔️ ${TU_WHY[w.id].yes}</div>`:''}</div>
+   <div class="navrow"><button class="btn ghost" id="tuLp" ${TUL?'':'style="visibility:hidden"'}>→ הקודם</button>${TUL<TU_N-1?'<button class="btn green" id="tuLn">הבא ←</button>':'<button class="btn green pulse" id="tuLd">✅ סיימתי – לתרגול 1</button>'}</div>
+   <button class="btn ghost" id="tuLb" style="margin-top:10px">🔤 חזרה לאנגלית של טום</button>`;
+  bindSpk($('#tuLearnBody'));
+  const g=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f;};g('tuLp',()=>tuOpenLearn(TUL-1));g('tuLn',()=>tuOpenLearn(TUL+1));g('tuLd',()=>tuStartPractice('p1'));g('tuLb',tuBack);}
+function tuWordList(){modal(`<h2>📖 ${TU_TITLE}</h2><p class="endate">📅 ${TU_ADDED} · טום</p><div class="enwl">${TU_WORDS.map(w=>`<div class="enwr ${tuMastered(w.id)?'m':''}"><b dir="ltr">${escH2(w.en)}</b>${speakBtn({en:w.en})}<span>${escH2(w.he)}</span>${tuMastered(w.id)?'🎓':''}</div>`).join('')}</div><button class="btn green" onclick="closeModal()">סגור</button>`);bindSpk($('#modalBox'));}
+function tuBack(){closeModal();try{localStorage.setItem(KID_KEY,'tom');}catch(e){}openSubjPage('en');}
+/* ---------- sessions ---------- */
+let TUQ=null;
+function tuStartPractice(cid){closeModal();const C=TU_CHUNKS.find(x=>x.id===cid);if(!C)return;const ws=C.ids.map(id=>TUW[id]);
+  const qs=shuffle(ws).map(w=>{const r=tuW(w.id);const dir=r.eh&&!r.he?'he':r.he&&!r.eh?'eh':(Math.random()<.5?'eh':'he');return tuQuestion(w,dir,ws);});
+  TUQ={exam:false,cid,qs,idx:0,res:[],score:0,newM:0,miss:[],log:[],title:`🔤 ${C.t} · ${TU_ADDED}`};
+  show('tuquiz');tuDraw();window.scrollTo(0,0);}
+function tuStartExam(keepModal){if(!keepModal)closeModal();const qs=[];TU_WORDS.forEach(w=>{qs.push(tuQuestion(w,'eh',TU_WORDS));qs.push(tuQuestion(w,'he',TU_WORDS));});
+  TUQ={exam:true,cid:null,qs:shuffle(qs),idx:0,res:[],score:0,newM:0,miss:[],log:[],title:`📝 מבחן ${TU_TITLE}`};
+  show('tuexam');tuDraw();window.scrollTo(0,0);}
+function tuEls(){const ex=TUQ&&TUQ.exam;return{head:ex?'#tuxHead':'#tuqHead',prompt:ex?'#tuxPrompt':'#tuqPrompt',opts:ex?'#tuxOpts':'#tuqOpts',talk:ex?'#tuxTalk':'#tuqTalk',next:ex?'#tuxNext':'#tuqNext'};}
+function tuHead(){const n=TUQ.qs.length,ex=TUQ.exam;return `<div class="qhead"><div class="scorebig">${ex?'📝':'⭐'} <span class="co">${TUQ.score}/${n}</span></div><div class="prog">${TUQ.qs.map((_,k)=>{const r=TUQ.res[k];return `<span class="${r==='st'?'st':r==='x'?'bad':k===TUQ.idx?'cur':''}">${r==='st'?starSvg():r==='x'?'✗':''}</span>`;}).join('')}</div></div><div class="qnum" style="margin-top:8px">🧒 טום · ${TUQ.title} · שאלה ${TUQ.idx+1} מתוך ${n}</div>`;}
+function tuDraw(){const el=tuEls(),q=TUQ.qs[TUQ.idx],w=q.w;TUQ.done=false;
+  $(el.head).innerHTML=tuHead();
+  $(el.prompt).innerHTML=q.dir==='eh'?`<div class="enask">מה הפירוש של</div><div class="enword" dir="ltr">${escH2(w.en)} ${speakBtn({en:w.en})}</div>`:`<div class="enask">איך אומרים באנגלית</div><div class="enword">${escH2(w.he)}</div>`;
+  $(el.opts).innerHTML=q.opts.map((o,k)=>`<button class="opt enopt" data-k="${k}" ${q.dir==='he'?'dir="ltr"':''}>${escH2(o.t)}</button>`).join('');
+  say(el.talk,TUQ.exam?'בחר את התשובה הנכונה. בהצלחה! 🍀':'בחר את התשובה הנכונה 👆','');
+  $(el.next).style.display='none';bindSpk($(el.prompt));
+  $(el.opts).querySelectorAll('.enopt').forEach(b=>b.onclick=()=>tuAnswer(+b.dataset.k));}
+function tuAnswer(k){if(!TUQ||TUQ.done)return;TUQ.done=true;const el=tuEls(),q=TUQ.qs[TUQ.idx],o=q.opts[k];
+  const bs=[...$(el.opts).querySelectorAll('.enopt')];bs.forEach(b=>b.disabled=true);const right=q.opts.find(x=>x.ok);
+  if(o.ok){TUQ.score++;TUQ.res[TUQ.idx]='st';if(!TUQ.exam&&tuCredit(q.w.id,q.dir))TUQ.newM++;bs[k].classList.add('right');sfx('good');say(el.talk,pick(PRAISE)+(TUQ.newM&&tuMastered(q.w.id)&&tuW(q.w.id).m>Date.now()-3000&&!TUQ.exam?`<br>🎓 המילה <b dir="ltr">${escH2(q.w.en)}</b> נלמדה!`:''),'happy');}
+  else{TUQ.res[TUQ.idx]='x';TUQ.miss.push(q.w);TUQ.log.push({w:q.w,dir:q.dir,g:o.t,c:right.t,x:q.x,why:o.why});
+    bs[k].classList.add('wrong');bs[q.opts.indexOf(right)].classList.add('right','showright');sfx('bad');
+    say(el.talk,`לא הפעם 🙂<br>✅ התשובה הנכונה: <b ${q.dir==='he'?'dir="ltr"':''}>${escH2(right.t)}</b><div class="why yes">👍 <b>למה כן:</b> ${q.x}</div><div class="why no">❌ <b>למה לא ${escH2(o.t)}:</b> ${o.why}</div>`,'oops');}
+  tuPersist();$(el.head).innerHTML=tuHead();const n=$(el.next);n.style.display='';n.textContent=TUQ.idx===TUQ.qs.length-1?'לתוצאה 🏁':'לשאלה הבאה ←';
+  try{const t=$(el.talk);const rc=t.getBoundingClientRect();if(rc.top<0||rc.bottom>innerHeight)t.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}}
+['#tuqNext','#tuxNext'].forEach(sel=>{const n=$(sel);if(n)n.onclick=()=>{if(!TUQ||!TUQ.done)return;if(TUQ.idx<TUQ.qs.length-1){TUQ.idx++;tuDraw();window.scrollTo(0,0);}else tuFinish();};});
+function tuFinish(){const n=TUQ.qs.length,c=TUQ.score,score=Math.round(c/n*100);const s=tuState();let prev=null;
+  if(TUQ.exam){prev=s.ex.best;s.ex.n=(+s.ex.n||0)+1;s.ex.last=score;if(prev==null||score>prev)s.ex.best=score;}
+  else if(TUQ.cid){const r=s.ch[TUQ.cid]=s.ch[TUQ.cid]||{best:null,n:0};r.n=(+r.n||0)+1;r.best=r.best==null?c:Math.max(r.best,c);}
+  tuPersist();
+  const seen=new Set(),miss=[];TUQ.miss.forEach(w=>{if(!seen.has(w.id)){seen.add(w.id);miss.push(w);}});
+  const msg=score===100?'100! מושלם! 🏆':score>=85?'מצוין! 🌟':score>=70?'יפה מאוד! 💪':'ממשיכים ללמוד – כל תשובה מקרבת! 🌱';
+  show('summary');
+  $('#sumCard').innerHTML=`<div class="qnum" style="font-size:18px">🧒 טום · ${TUQ.title}</div><div class="sumscore" id="sumScore">${TUQ.exam?score:c}<small>/${TUQ.exam?100:n}</small></div>
+   <div class="summsg">${msg}</div>
+   <div class="sumsub">נכון: <b>${c} מתוך ${n}</b>${TUQ.exam?(prev!=null?` · השיא הקודם: <b>${prev}/100</b>${score>prev?' – 🎉 שיא חדש!':''}`:''):`<br>🎓 מילים חדשות שנלמדו: <b>${TUQ.newM}</b> · 📚 ${tuDoneN()}/${TU_N}`}</div>
+   ${miss.length?`<div class="exreview"><h3 class="ph3">🔍 מילים שכדאי לחזור עליהן – ${miss.length}</h3>${miss.map(w=>`<div class="ptopic"><span class="pn" dir="ltr">${escH2(w.en)}</span><span class="pt"><b>${escH2(w.he)}</b></span></div>`).join('')}</div>`:TUQ.exam?'<div class="chempty">🎉 אין טעויות בכלל!</div>':''}
+   ${TUQ.log.length?`<div class="exreview"><h3 class="ph3">בדיקת התשובות</h3>${TUQ.log.map(l=>`<div class="ptopic"><span class="pn" dir="ltr">${escH2(l.w.en)}</span><span class="pt">נכון: <b ${l.dir==='he'?'dir="ltr"':''}>${escH2(l.c)}</b> · בחרת: <span ${l.dir==='he'?'dir="ltr"':''}>${escH2(l.g)}</span><br><small>👍 ${l.x}</small><br><small>❌ ${l.why}</small></span></div>`).join('')}</div>`:''}
+   <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn orange" id="tuAgain">${TUQ.exam?'🔄 עוד פעם את המבחן':'▶ עוד תרגול'}</button><button class="btn" id="tuHome">🔤 לאנגלית של טום</button></div>`;
+  const ex=TUQ.exam,cid=TUQ.cid;$('#tuAgain').onclick=()=>ex?tuStartExam():tuStartPractice(cid);$('#tuHome').onclick=tuBack;
+  if((TUQ.exam&&score>=85)||(!TUQ.exam&&c===n)){sfx('win');confetti(3000,180);}else sfx('good');}
+/* ---------- Tom's English items on the subject page ---------- */
+function tuItems(){const s=tuState(),d=tuDoneN();const next=TU_CHUNKS.find(C=>C.ids.some(id=>!tuMastered(id)));
+  return [{added:TU_ADDED,type:'הכנה למבחן',newest:true,title:TU_TITLE,sub:'5 חלקים (Part 1–5) · כרטיסיות ➜ תרגול לכל חלק ➜ מבחן בשני הכיוונים',prog:`🎓 ${d}/${TU_N} נלמדו${s.ex.best!=null?` · 🏅 מבחן: ${s.ex.best}/100`:''}`,
+    act:(+s.learn||0)<TU_N?['📖 קודם כרטיסיות',()=>tuOpenLearn(Math.min(+s.learn||0,TU_N-1))]:next?[`▶ ${next.t}`,()=>tuStartPractice(next.id)]:['📝 למבחן',()=>tuStartExam()],
+    more:TU_CHUNKS.map(C=>[`▶ ${C.id.replace('p','Part ')}`,()=>tuStartPractice(C.id)]).concat([['📝 מבחן Unit 1',()=>tuStartExam()],['👀 המילים',()=>tuWordList()]])}];}
+/* ---------- deep links #tom-en-u1 / #tom-en-u1-exam ---------- */
+(function(){const prevName=deepHashName,prevApply=applyDeepHash;
+  const norm=h=>{h=String(h||'').replace(/^#/,'').split('?')[0].toLowerCase();if(['tom-en-u1-exam','tomenu1exam'].includes(h))return 'tom-en-u1-exam';if(['tom-en-u1','tomenu1'].includes(h))return 'tom-en-u1';return '';};
+  deepHashName=function(){const n=norm(location.hash);if(n)return n;const id=(document.querySelector('.screen.on')||{}).id;if(id==='tuexam')return 'tom-en-u1-exam';if(id==='tulearn'||id==='tuquiz')return 'tom-en-u1';return prevName();};window.deepHashName=deepHashName;
+  function tuApply(){let pending='';try{pending=localStorage.getItem('adamHash')||'';}catch(e){}
+    const n=norm(pending)||norm(location.hash);
+    if(!n)return prevApply();
+    try{localStorage.removeItem('adamHash');localStorage.setItem('adamLoginAsked','1');localStorage.setItem(KID_KEY,'tom');}catch(e){}
+    if(n==='tom-en-u1-exam')tuStartExam(true);else openSubjPage('en');return true;}
+  applyDeepHash=tuApply;window.applyDeepHash=tuApply;window.arApplyHash=tuApply;
+  window.addEventListener('hashchange',()=>{const n=norm(location.hash);if(!n)return;try{localStorage.setItem(KID_KEY,'tom');}catch(e){}if(n==='tom-en-u1-exam')tuStartExam();else openSubjPage('en');});
+})();
+window.__app.TU={TU_WORDS,TU_CHUNKS,tuState,tuW,tuQuestion,tuOpenLearn,tuStartPractice,tuStartExam,tuDoneN,tuItems,get TUQ(){return TUQ;},get TSAVE(){return TSAVE;}};
 
 /* ============ v8: exams (25 questions, medium+ difficulty, no hints, review at the end) ============ */
 const EXAM_N=25,EXAM_FROM=40;   /* ranks 41-100 of each topic's ranked bank = top 60% (medium & hard) */
