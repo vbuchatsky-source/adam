@@ -525,6 +525,48 @@ details.whatis{margin-top:6px}details.whatis summary{cursor:pointer;color:#5b5bd
 .phfmtop{float:left;margin:0}
 .phsteps{list-style:none;padding-inline-start:0;counter-reset:phs}.phsteps li{counter-increment:phs;position:relative;padding-inline-start:26px;margin-bottom:4px}.phsteps li::before{content:counter(phs) '.';position:absolute;inset-inline-start:0;font-weight:800;color:#3a86ff}
 .phlegend{background:#eef4ff;border-radius:10px;padding:6px 10px;font-weight:800;font-size:17px;margin:6px 0}
+/* v33 physics: answer row LTR, conversion diagram, units */
+.phansrow{display:inline-flex;flex-direction:row;align-items:center;gap:8px;direction:ltr;unicode-bidi:isolate}
+.phl{unicode-bidi:isolate}
+.phdg{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;direction:ltr;unicode-bidi:isolate;margin:8px auto;max-width:420px;font-family:Arial,'Segoe UI',sans-serif}
+.phdgbox{border:3px solid #5b5f97;border-radius:16px;background:#fff;padding:10px 12px;font-size:24px;font-weight:800;color:#2b2d42;min-width:74px;text-align:center}
+.phdgmid{flex:1;display:flex;flex-direction:column;gap:6px;min-width:110px}
+.phdgrow{position:relative;height:44px;display:flex;align-items:center;transition:opacity .2s}
+.phdgrow svg{position:absolute;left:0;right:0;width:100%;height:22px}
+.phdgrow.on:first-child svg,.phdgrow:first-child svg{top:20px}
+.phdgrow:last-child svg{top:0}
+.phdgrow:first-child svg line,.phdgrow:first-child svg polygon{stroke:#2a9d3f;fill:#2a9d3f;stroke-width:5;stroke-linecap:round}
+.phdgrow:last-child svg line,.phdgrow:last-child svg polygon{stroke:#1d6fd1;fill:#1d6fd1;stroke-width:5;stroke-linecap:round}
+.phdglab{position:absolute;left:50%;transform:translateX(-50%);font-weight:800;font-size:20px;white-space:nowrap}
+.phdglab.mul{top:0;color:#1b7a30}.phdglab.div{bottom:0;color:#1d6fd1}
+.phdgrow.dim{opacity:.28}
+.phdg.small{max-width:320px;margin:4px auto 6px}.phdg.small .phdgbox{font-size:19px;padding:6px 8px;min-width:58px}
+.phunitsconv{background:#f4fbf5;border:2px solid #bfe3c6;border-radius:14px;padding:8px 10px;margin-top:12px}
+.phunitsconv h3{margin:4px 0}
+.phuc{direction:ltr;unicode-bidi:isolate;font-family:Arial,'Segoe UI',sans-serif;font-size:22px;font-weight:700;text-align:center;color:#1b4d2a;line-height:1.6}
+.phintro{text-align:center}
+.phintrowhy,.phintrotip{font-size:17px;line-height:1.6;margin:8px 0}
+.phintrotip{background:#fff8d6;border-radius:10px;padding:8px}
+.phintroset{font-weight:800;color:#5b5f97}
+.phnb{white-space:nowrap}
+/* v33 stacked fractions */
+.phfr2{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;direction:ltr;line-height:1.05;margin:0 2px;font-size:.82em}
+.phfn2{border-bottom:2px solid currentColor;padding:0 4px 1px;min-width:100%;text-align:center}
+.phfd2{padding:1px 4px 0;text-align:center}
+.phqty{display:inline-flex;align-items:center;direction:ltr;unicode-bidi:isolate;white-space:nowrap;vertical-align:middle}
+.phmath{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 6px;direction:ltr;unicode-bidi:isolate;background:#fff;border:1px solid #d6def5;border-radius:10px;padding:6px 6px;margin:4px 0 6px;font-family:Arial,'Segoe UI',sans-serif;font-size:19px;font-weight:700;color:#1f2a44;max-width:100%;box-sizing:border-box}
+.phmath .phml{display:inline-flex;align-items:center;white-space:nowrap}
+.phsl{text-align:right;margin-top:6px;font-size:16px}
+.phx{text-decoration:line-through;text-decoration-thickness:2.5px}
+.phx.xs{color:#d62828;text-decoration-color:#d62828}.phx.xm{color:#1d6fd1;text-decoration-color:#1d6fd1}
+.phx.xk{color:#d62828;text-decoration-color:#d62828}.phx.xh{color:#1d6fd1;text-decoration-color:#1d6fd1}
+.phcv,.phucline{display:inline-flex;align-items:center;gap:4px;direction:ltr}
+.phunit{display:inline-flex;align-items:center}
+.phdgbox{display:flex;align-items:center;justify-content:center}
+.phdgbox .phfr2{font-size:22px}
+.phfbt{text-align:center}
+.phwhy .phmath,.exreview .phmath{font-size:17px}
+@media (max-width:430px){.phmath{font-size:17px;gap:3px 4px}.phdgbox .phfr2{font-size:19px}}
 /* ===== angles side-track ===== */
 .sidetrack{margin:22px 0 8px;padding:14px 12px 16px;border-radius:30px;background:repeating-linear-gradient(45deg,#f3eeff,#f3eeff 14px,#ece5ff 14px,#ece5ff 28px);border:3px dashed #a78bfa}
 .sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 4px 10px}
@@ -4465,48 +4507,128 @@ function tuItems(){const s=tuState(),d=tuDoneN();const next=TU_CHUNKS.find(C=>C.
 })();
 window.__app.TU={TU_WORDS,TU_CHUNKS,tuState,tuW,tuQuestion,tuOpenLearn,tuStartPractice,tuStartExam,tuDoneN,tuItems,get TUQ(){return TUQ;},get TSAVE(){return TSAVE;}};
 
-/* ============ v32: פיזיקה – המרת מהירות ממ׳/שנ׳ לקמ״ש (5 תרגילים, 14.12.26) + נוסחאות תנועה לכיתה ז׳. New save key SAVE.ph ============ */
+/* ============ v32/v33: פיזיקה – המרת מהירות. Set 0: 5 תרגילים ממ׳/שנ׳ לקמ״ש (SAVE.ph.ok/try/ex).
+   חלק 1: ממ׳/שנ׳ לקמ״ש (10 תרגילים) – SAVE.ph.p1. חלק 2: מקמ״ש למ׳/שנ׳ (10 תרגילים) – SAVE.ph.p2. + נוסחאות + תרשים המרה. ============ */
 const PH_ADDED='14.12.26';
 const PH_TITLE='פיזיקה – המרת מהירות ממ׳/שנ׳ לקמ״ש';
 const PH_Q=[
  {id:'q1',who:'הולך רגל',v:'נע',ms:2,ans:7.2,e:'🚶'},
  {id:'q2',who:'רוכב אופניים',v:'נע',ms:5,ans:18,e:'🚴'},
  {id:'q3',who:'כלב',v:'רץ',ms:10,ans:36,e:'🐕'},
- {id:'q4',who:'מכונית',v:'נוסעת',ms:20,ans:72,e:'🚗'},
- {id:'q5',who:'רכבת',v:'נוסעת',ms:30,ans:108,e:'🚆'}];
+ {id:'q4',who:'מכונית',v:'נוסעת',ms:20,ans:72,e:'🚗',f:1},
+ {id:'q5',who:'רכבת',v:'נוסעת',ms:30,ans:108,e:'🚆',f:1}];
+const PH_P1=[
+ {id:'a1',n:1,who:'הולך רגל',v:'נע',ms:1,ans:3.6,e:'🚶'},
+ {id:'a2',n:2,who:'ילד',v:'רץ',ms:3,ans:10.8,e:'🧒'},
+ {id:'a3',n:3,who:'רוכב אופניים',v:'נע',ms:5,ans:18,e:'🚴'},
+ {id:'a4',n:4,who:'כלב',v:'רץ',ms:7,ans:25.2,e:'🐕'},
+ {id:'a5',n:5,who:'סירה',v:'שטה',ms:10,ans:36,e:'⛵',f:1},
+ {id:'a6',n:6,who:'דולפין',v:'שוחה',ms:15,ans:54,e:'🐬'},
+ {id:'a7',n:7,who:'אוטובוס',v:'נוסע',ms:20,ans:72,e:'🚌'},
+ {id:'a8',n:8,who:'מכונית',v:'נוסעת',ms:25,ans:90,e:'🚗',f:1},
+ {id:'a9',n:9,who:'רכבת',v:'נוסעת',ms:30,ans:108,e:'🚆',f:1},
+ {id:'a10',n:10,who:'מטוס',v:'טס',ms:200,ans:720,e:'✈️'}];
+const PH_P2=[
+ {id:'b11',n:11,who:'הולך רגל',v:'נע',ms:3.6,ans:1,e:'🚶'},
+ {id:'b12',n:12,who:'ספורטאי',v:'רץ',ms:10.8,ans:3,e:'🏃'},
+ {id:'b13',n:13,who:'רוכב אופניים',v:'נע',ms:18,ans:5,e:'🚴'},
+ {id:'b14',n:14,who:'קורקינט חשמלי',v:'נוסע',ms:25.2,ans:7,e:'🛴'},
+ {id:'b15',n:15,who:'סירה',v:'שטה',ms:36,ans:10,e:'⛵',f:1},
+ {id:'b16',n:16,who:'רוכב אופנוע',v:'נוסע',ms:54,ans:15,e:'🏍️'},
+ {id:'b17',n:17,who:'אוטובוס',v:'נוסע',ms:72,ans:20,e:'🚌'},
+ {id:'b18',n:18,who:'מכונית',v:'נוסעת',ms:90,ans:25,e:'🚗',f:1},
+ {id:'b19',n:19,who:'רכבת',v:'נוסעת',ms:144,ans:40,e:'🚆',f:1},
+ {id:'b20',n:20,who:'מטוס',v:'טס',ms:900,ans:250,e:'✈️'}];
+const PH_SETS={
+ s0:{k:'s0',Q:PH_Q,dir:'mk',title:PH_TITLE,short:'5 תרגילים'},
+ p1:{k:'p1',Q:PH_P1,dir:'mk',title:'חלק 1: ממ׳/שנ׳ לקמ״ש (10 תרגילים)',short:'חלק 1'},
+ p2:{k:'p2',Q:PH_P2,dir:'km',title:'חלק 2: מקמ״ש למ׳/שנ׳ (10 תרגילים)',short:'חלק 2'}};
 const PH_N=PH_Q.length;
-const phL=s=>`<span class="phl" dir="ltr">${s}</span>`;
+const phL=s=>`<bdi class="phl" dir="ltr">${s}</bdi>`;
+/* stacked fractions: units as km over h / m over s */
+const phF=(n,d)=>`<span class="phfr2"><span class="phfn2">${n}</span><span class="phfd2">${d}</span></span>`;
+const phU=u=>u==='ms'||u==='m/s'?phF('m','s'):phF('km','h');
+const phQU=(n,u,b)=>`<bdi class="phqty" dir="ltr">${b?'<b>':''}${phFmt(+n)}${phU(u)}${b?'</b>':''}</bdi>`;
+const phM=h=>`<div class="phmath" dir="ltr">${h}</div>`;
+const phT=t=>`<div class="phsl">${t}</div>`;
 const phFmt=n=>{const r=Math.round(n*1000)/1000;return String(r);};
+const phPron=q=>q.f?'מהירותה':'מהירותו';
 function phState(){if(!SAVE.ph||typeof SAVE.ph!=='object'||Array.isArray(SAVE.ph))SAVE.ph={};const s=SAVE.ph;
   if(!s.ok||typeof s.ok!=='object')s.ok={};if(!s.try||typeof s.try!=='object')s.try={};
   if(!s.ex||typeof s.ex!=='object')s.ex={best:null,n:0};return s;}
-const phSolvedN=()=>{const s=phState();return PH_Q.filter(q=>s.ok[q.id]).length;};
+function phBucket(k){const s=phState();if(k==='s0')return s;let b=s[k];if(!b||typeof b!=='object'||Array.isArray(b))b=s[k]={};
+  if(!b.ok||typeof b.ok!=='object')b.ok={};if(!b.try||typeof b.try!=='object')b.try={};if(!b.ex||typeof b.ex!=='object')b.ex={best:null,n:0};return b;}
+const phSolvedN=(k='s0')=>{const b=phBucket(k);return PH_SETS[k].Q.filter(q=>b.ok[q.id]).length;};
 function phParse(t){let s=String(t||'').trim().replace(/[\u200e\u200f\s]/g,'').replace(/[^\d.,\/]/g,'');
   if(!s)return null;
   if(/^\d+\/\d+$/.test(s)){const [a,b]=s.split('/').map(Number);return b?a/b:null;}
   s=s.replace(',', '.');if(!/^\d*\.?\d+$/.test(s))return null;const n=+s;return Number.isFinite(n)?n:null;}
-const phNear=(a,b)=>Math.abs(a-b)<0.051;
-/* step-by-step solution */
-function phSolution(q){const v=q.ms;
-  return `<div class="phsol"><b>📘 הפתרון שלב אחר שלב:</b>
-   <ol class="phsteps"><li><b>למה 3.6?</b> גוף שנע במהירות ${phL('1 m/s')} עובר ${phL('1 m')} בכל שנייה.
-     בשעה אחת יש ${phL('3600 s')} ${phL('(60 min · 60 s)')}, ולכן בשעה הוא עובר ${phL('3600 m')}.</li>
-    <li>ממירים מטרים לקילומטרים: ב־${phL('1 km')} יש ${phL('1000 m')}, לכן ${phL('3600 m = 3600 / 1000 km = 3.6 km')}.
-     מכאן: ${phL('<b>1 m/s = 3.6 km/h</b>')}.</li>
-    <li>בקמ״ש סופרים כמה קילומטרים עוברים בשעה, ובמ׳/שנ׳ – כמה מטרים עוברים בשנייה. באותה מהירות המספר בקמ״ש גדול פי 3.6, ולכן <b>מכפילים</b> ב־3.6.</li>
-    <li>${phL(`${v} m/s = ${v} · 3.6 km/h = <b>${phFmt(q.ans)} km/h</b>`)}</li></ol>
-   <div class="phchk">✅ בדיקה: ${phL(`${phFmt(q.ans)} / 3.6 = ${v} m/s`)} – חוזרים לנתון.</div></div>`;}
-function phWhyWrong(q,raw,val){const v=q.ms,A=q.ans;
+const phNear=(a,b)=>Math.abs(a-b)<0.011*Math.max(1,Math.abs(b))+0.04;
+/* ---------- conversion diagram (LTR, English units) ---------- */
+function phDiagram(hl,small){const g=hl==='km'?'dim':'on',b=hl==='mk'?'dim':'on';
+  return `<div class="phdg ${small?'small':''}" dir="ltr" role="img" aria-label="m/s × 3.6 → km/h ; km/h ÷ 3.6 → m/s">
+   <div class="phdgbox">${phU('ms')}</div>
+   <div class="phdgmid">
+    <div class="phdgrow ${g}"><span class="phdglab mul">× 3.6</span><svg viewBox="0 0 120 22" preserveAspectRatio="none"><line x1="4" y1="11" x2="104" y2="11"/><polygon points="102,2 118,11 102,20"/></svg></div>
+    <div class="phdgrow ${b}"><svg viewBox="0 0 120 22" preserveAspectRatio="none"><line x1="16" y1="11" x2="116" y2="11"/><polygon points="18,2 2,11 18,20"/></svg><span class="phdglab div">÷ 3.6</span></div>
+   </div>
+   <div class="phdgbox">${phU('km')}</div></div>`;}
+function phIntro(k,then){const S=PH_SETS[k];
+  modal(`<div class="phintro" id="phIntro"><h2>📘 לומדים את ההמרה</h2>
+   ${phDiagram(S.dir)}
+   <p class="phintrowhy"><b>למה 3.6?</b> בשעה אחת יש ${phL('3600 s')}, ובקילומטר אחד יש ${phL('1000 m')}, ולכן:</p>${phM(`<b>${phF('3600','1000')} = 3.6</b>`)}
+   <p class="phintrotip">💡 ליחידה הגדולה (קמ״ש) המספר גדל ← <b>כופלים</b>; למ׳/שנ׳ המספר קטן ← <b>מחלקים</b>.</p>
+   <p class="phintroset">⚛️ ${S.title}</p>
+   <button class="btn green" id="phIntroGo">▶ מתחילים לתרגל</button></div>`);
+  $('#phIntroGo').onclick=()=>{closeModal();then();};}
+/* ---------- step-by-step solution ---------- */
+function phSolution(q,dir){const v=phFmt(q.ms),A=phFmt(q.ans),mk=dir==='mk';
+  const xs='<span class="phx xs">s</span>',xm='<span class="phx xm">m</span>',xk='<span class="phx xk">km</span>',xh='<span class="phx xh">h</span>';
+  let h='<div class="phsol"><b>📘 הפתרון שלב אחר שלב:</b>';
+  if(mk){
+    h+=phT('מכפילים בשברים ששווים ל־1:')
+     +phM(`<span class="phml">1${phF(xm,xs)} · ${phF('3600 '+xs,'1 h')} · ${phF('1 km','1000 '+xm)}</span><span class="phml">= ${phF('3600','1000')} ${phU('km')} = 3.6${phU('km')}</span>`)
+     +phT('מצמצמים יחידות: השניות (s) והמטרים (m) מצטמצמים, ונשארים קילומטרים לשעה.')
+     +phT('למה 3.6?')+phM(`${phF('3600','1000')} = 3.6`)
+     +phT('לכן ממ׳/שנ׳ לקמ״ש <b>מכפילים ב־3.6</b>. התרגיל:')
+     +phM(`${v}${phU('ms')} = ${v} · 3.6${phU('km')} = <b>${A}</b>${phU('km')}`)
+     +phT('בדיקה – חוזרים לנתון:')+phM(`${A}${phU('km')} : 3.6 = ${v}${phU('ms')}`);
+  }else{
+    h+=phT('מכפילים בשברים ששווים ל־1:')
+     +phM(`<span class="phml">1${phF(xk,xh)} · ${phF('1000 m','1 '+xk)} · ${phF('1 '+xh,'3600 s')}</span><span class="phml">= ${phF('1000','3600')} ${phU('ms')} = ${phF('1','3.6')} ${phU('ms')}</span>`)
+     +phT('מצמצמים יחידות: הקילומטרים (km) והשעות (h) מצטמצמים, ונשארים מטרים לשנייה.')
+     +phT('למה 3.6?')+phM(`${phF('3600','1000')} = 3.6`)
+     +phT('לכן מקמ״ש למ׳/שנ׳ <b>מחלקים ב־3.6</b>. התרגיל:')
+     +phM(`${v}${phU('km')} = ${phF(v,'3.6')}${phU('ms')} = <b>${A}</b>${phU('ms')}`)
+     +phT('בדיקה – חוזרים לנתון:')+phM(`${A}${phU('ms')} · 3.6 = ${v}${phU('km')}`);
+  }
+  return h+'</div>';}
+function phWhyWrong(q,raw,val,dir){return dir==='mk'?phWhyMK(q,raw,val):phWhyKM(q,raw,val);}
+function phWhyMK(q,raw,val){const v=q.ms,A=q.ans,M=(h)=>phM(h),ms=phU('ms'),km=phU('km');
+  const calc=M(`${phFmt(v)}${ms} = ${phFmt(v)} · 3.6${km} = <b>${phFmt(A)}</b>${km}`);
   if(val==null)return `לא הצלחתי לקרוא את התשובה „${escH2(String(raw).slice(0,20))}”. כתוב מספר בלבד, למשל ${phL('7.2')} או ${phL('7,2')}.`;
-  if(phNear(val,v/3.6))return `<b>${phL(phFmt(val))}</b> יוצא כשמחלקים ב־3.6 ${phL(`(${v} / 3.6 ≈ ${phFmt(v/3.6)})`)}. אבל חילוק ב־3.6 הוא ההמרה <b>ההפוכה</b> – מקמ״ש למ׳/שנ׳. כאן מבקשים קמ״ש, ומספר הקמ״ש צריך להיות גדול יותר, לכן <b>מכפילים</b>: ${phL(`${v} · 3.6 = ${phFmt(A)}`)}.`;
-  if(phNear(val,v*1000))return `<b>${phL(phFmt(val))}</b> יוצא כשמכפילים ב־1000. כפל ב־1000 ממיר רק <b>קילומטרים למטרים</b> (או להפך), ולא שעות לשניות. צריך להכפיל ב־3.6, כי ${phL('3.6 = 3600 / 1000')} – גם השעות וגם הקילומטרים.`;
-  if(phNear(val,v/1000))return `<b>${phL(phFmt(val))}</b> יוצא כשמחלקים ב־1000. חילוק ב־1000 ממיר רק מטרים לקילומטרים, ולא שניות לשעות. צריך להכפיל ב־3.6, כי ${phL('3.6 = 3600 / 1000')}.`;
-  if(phNear(val,v*60))return `<b>${phL(phFmt(val))}</b> יוצא כשמכפילים ב־60 – זה מספר הדקות בשעה, לא השניות. בשעה יש ${phL('60 · 60 = 3600')} שניות, ולכן אחרי חלוקה ב־1000 מקבלים 3.6.`;
-  if(phNear(val,v*3600))return `<b>${phL(phFmt(val))}</b> יוצא כשמכפילים ב־3600 – המרת רק את השניות לשעות, אבל לא את המטרים לקילומטרים. צריך גם לחלק ב־1000: ${phL('3600 / 1000 = 3.6')}.`;
-  if(phNear(val,v*3.6*10)||phNear(val,v*3.6/10))return `<b>${phL(phFmt(val))}</b> – נראה שהנקודה העשרונית זזה. ${phL(`${v} · 3.6 = ${phFmt(A)}`)}.`;
-  if(phNear(val,v+3.6))return `<b>${phL(phFmt(val))}</b> יוצא כשמחברים 3.6. את 3.6 צריך <b>להכפיל</b>: ${phL(`${v} · 3.6 = ${phFmt(A)}`)}.`;
-  if(val<v)return `<b>${phL(phFmt(val))}</b> קטן מ־${phL(`${v} m/s`)}. כשממירים ממ׳/שנ׳ לקמ״ש המספר תמיד <b>גדל</b> (פי 3.6), כי קילומטרים בשעה הם יחידה „גדולה” יותר ביחס לזמן, אבל המטרים קטנים.`;
-  return `<b>${phL(phFmt(val))}</b> לא נכון. כדי להמיר ממ׳/שנ׳ לקמ״ש <b>מכפילים ב־3.6</b>: ${phL(`${v} · 3.6 = ${phFmt(A)}`)}.`;}
+  if(phNear(val,v/3.6))return `<b>${phL(phFmt(val))}</b> יוצא כשמחלקים ב־3.6:`+M(`${phF(phFmt(v),'3.6')} ≈ ${phFmt(v/3.6)}`)+`אבל חילוק ב־3.6 הוא ההמרה <b>ההפוכה</b> – מקמ״ש למ׳/שנ׳. כאן מבקשים קמ״ש, והמספר בקמ״ש צריך להיות <b>גדול</b> יותר, לכן <b>מכפילים</b>:`+calc;
+  if(phNear(val,v*1000))return `<b>${phL(phFmt(val))}</b> יוצא כשמכפילים ב־1000. כפל ב־1000 ממיר רק <b>קילומטרים למטרים</b> (או להפך), ולא שעות לשניות. צריך להכפיל ב־3.6, כי `+M(`${phF('3600','1000')} = 3.6`)+`גם השעות וגם הקילומטרים.`;
+  if(phNear(val,v/1000))return `<b>${phL(phFmt(val))}</b> יוצא כשמחלקים ב־1000. חילוק ב־1000 ממיר רק מטרים לקילומטרים, ולא שניות לשעות. צריך להכפיל ב־3.6, כי `+M(`${phF('3600','1000')} = 3.6`);
+  if(phNear(val,v*60))return `<b>${phL(phFmt(val))}</b> יוצא כשמכפילים ב־60 – זה מספר הדקות בשעה, לא השניות. בשעה יש `+M(`60 · 60 = 3600`)+`שניות, ולכן אחרי חלוקה ב־1000 מקבלים 3.6.`;
+  if(phNear(val,v*3600))return `<b>${phL(phFmt(val))}</b> יוצא כשמכפילים ב־3600 – המרת רק את השניות לשעות, אבל לא את המטרים לקילומטרים. צריך גם לחלק ב־1000:`+M(`${phF('3600','1000')} = 3.6`);
+  if(phNear(val,v*3.6*10)||phNear(val,v*3.6/10))return `<b>${phL(phFmt(val))}</b> – נראה שהנקודה העשרונית זזה.`+calc;
+  if(phNear(val,v+3.6))return `<b>${phL(phFmt(val))}</b> יוצא כשמחברים 3.6. את 3.6 צריך <b>להכפיל</b>:`+calc;
+  if(val<v)return `<b>${phL(phFmt(val))}</b> קטן מהמהירות הנתונה:`+M(`${phFmt(val)} &lt; ${phFmt(v)}${ms}`)+`כשממירים ממ׳/שנ׳ לקמ״ש המספר תמיד <b>גדל</b> (פי 3.6).`+calc;
+  return `<b>${phL(phFmt(val))}</b> לא נכון. כדי להמיר ממ׳/שנ׳ לקמ״ש <b>מכפילים ב־3.6</b>:`+calc;}
+function phWhyKM(q,raw,val){const v=q.ms,A=q.ans,V=phFmt(v),M=(h)=>phM(h),ms=phU('ms'),km=phU('km');
+  const calc=M(`${V}${km} = ${phF(V,'3.6')}${ms} = <b>${phFmt(A)}</b>${ms}`);
+  if(val==null)return `לא הצלחתי לקרוא את התשובה „${escH2(String(raw).slice(0,20))}”. כתוב מספר בלבד, למשל ${phL('7.2')} או ${phL('7,2')}.`;
+  if(phNear(val,v*3.6))return `<b>${phL(phFmt(val))}</b> יוצא כשמכפילים ב־3.6:`+M(`${V} · 3.6 = ${phFmt(v*3.6)}`)+`אבל כפל ב־3.6 הוא ההמרה <b>ההפוכה</b> – ממ׳/שנ׳ לקמ״ש. כאן מבקשים מ׳/שנ׳, והמספר במ׳/שנ׳ צריך להיות <b>קטן</b> יותר, לכן <b>מחלקים</b>:`+calc;
+  if(phNear(val,v/1000))return `<b>${phL(phFmt(val))}</b> יוצא כשמחלקים ב־1000. חילוק ב־1000 ממיר רק קילומטרים למטרים, ולא שעות לשניות. צריך לחלק ב־3.6, כי `+M(`${phF('3600','1000')} = 3.6`);
+  if(phNear(val,v/60))return `<b>${phL(phFmt(val))}</b> יוצא כשמחלקים ב־60 – זה מספר הדקות בשעה, לא השניות. בשעה יש `+M(`60 · 60 = 3600`)+`שניות, ולכן אחרי חלוקה ב־1000 מקבלים 3.6.`;
+  if(phNear(val,v/3600))return `<b>${phL(phFmt(val))}</b> יוצא כשמחלקים ב־3600 – המרת רק את השעות לשניות, אבל לא את הקילומטרים למטרים. צריך לחלק ב־3.6 ולא ב־3600, כי `+M(`${phF('3600','1000')} = 3.6`);
+  if(phNear(val,v*1000))return `<b>${phL(phFmt(val))}</b> יוצא כשמכפילים ב־1000. כדי להמיר מקמ״ש למ׳/שנ׳ <b>מחלקים</b> ב־3.6:`+calc;
+  if(phNear(val,v*60))return `<b>${phL(phFmt(val))}</b> יוצא כשמכפילים ב־60. כדי להמיר מקמ״ש למ׳/שנ׳ <b>מחלקים</b> ב־3.6:`+calc;
+  if(phNear(val,A*10)||phNear(val,A/10))return `<b>${phL(phFmt(val))}</b> – נראה שהנקודה העשרונית זזה.`+calc;
+  if(phNear(val,v-3.6))return `<b>${phL(phFmt(val))}</b> יוצא כשמחסרים 3.6. ב־3.6 צריך <b>לחלק</b>:`+calc;
+  if(val>v)return `<b>${phL(phFmt(val))}</b> גדול מהמהירות הנתונה:`+M(`${phFmt(val)} &gt; ${V}${km}`)+`כשממירים מקמ״ש למ׳/שנ׳ המספר תמיד <b>קטן</b> (פי 3.6).`+calc;
+  return `<b>${phL(phFmt(val))}</b> לא נכון. כדי להמיר מקמ״ש למ׳/שנ׳ <b>מחלקים ב־3.6</b>:`+calc;}
 /* ---------- formulas panel ---------- */
 const PH_FORMULAS=[
  ['מהירות:','v = d / t',''],
@@ -4515,87 +4637,103 @@ const PH_FORMULAS=[
  ['מהירות ממוצעת:','v<sub>avg</sub> = d<sub>total</sub> / t<sub>total</sub>','המרחק הכולל חלקי הזמן הכולל'],
  ['מהירות התקרבות – תנועה זה לקראת זה:','v = v<sub>1</sub> + v<sub>2</sub>','כששני גופים נעים אחד לקראת השני, מחברים את המהירויות'],
  ['מהירות התקרבות – כשאחד משיג את השני:','v = v<sub>1</sub> − v<sub>2</sub>','המהיר פחות האיטי'],
- ['המרה מקמ״ש למ׳/שנ׳:','km/h → m/s : ÷ 3.6','מחלקים ב־3.6'],
- ['המרה ממ׳/שנ׳ לקמ״ש:','m/s → km/h : × 3.6','מכפילים ב־3.6']];
+ ['המרה מקמ״ש למ׳/שנ׳:','<span class="phcv">'+phU('km')+' → '+phU('ms')+' : ÷ 3.6</span>','מחלקים ב־3.6'],
+ ['המרה ממ׳/שנ׳ לקמ״ש:','<span class="phcv">'+phU('ms')+' → '+phU('km')+' : × 3.6</span>','מכפילים ב־3.6']];
 function phFormulas(){modal(`<div class="phfm" id="phFormulas"><button class="btn ghost small phfmtop" id="phFmCloseTop">✕ סגור</button><h2>📐 נוסחאות – תנועה (פיזיקה, כיתה ז׳)</h2>
   <div class="phlegend" id="phLegend"><span>${phL('v')} = מהירות</span> · <span>${phL('d')} = מרחק</span> · <span>${phL('t')} = זמן</span></div>
-  <p class="phunits" dir="rtl">יחידות: ${phL('d')} במטרים (${phL('m')}) או בקילומטרים (${phL('km')}) · ${phL('t')} בשניות (${phL('s')}) או בשעות (${phL('h')}) · ${phL('v')} ב־${phL('m/s')} או ב־${phL('km/h')}</p>
+  <p class="phunits" dir="rtl">יחידות: ${phL('d')} במטרים (${phL('m')}) או בקילומטרים (${phL('km')}) · ${phL('t')} בשניות (${phL('s')}) או בשעות (${phL('h')}) · ${phL('v')} ב־${phU('ms')} או ב־${phU('km')}</p>
   <div class="phfl">${PH_FORMULAS.map(([n,f,x])=>`<div class="phfr"><div class="phfn">${n}</div><div class="phff" dir="ltr">${f}</div>${x?`<div class="phfx">${x}</div>`:''}</div>`).join('')}</div>
-  <div class="phwhy36"><b>למה 3.6?</b> ${phL('1 m/s = 3600 m / h = 3.6 km/h')}, כי ${phL('3.6 = 3600 / 1000')}.</div>
+  <div class="phunitsconv" id="phUnitsConv"><h3 class="ph3">📏 יחידות והמרות</h3>
+   ${phDiagram(null)}
+   <div class="phuc" dir="ltr"><div>1 km = 1000 m</div><div>1 h = 3600 s</div><div class="phucline">1${phU('ms')} = 3.6${phU('km')}</div></div>
+   <div class="phwhy36"><b>למה 3.6?</b><div class="phmath" dir="ltr">1${phU('ms')} = 3600${phF('m','h')} = 3.6${phU('km')}</div><div>כי ${phM(`${phF('3600','1000')} = 3.6`)}</div></div>
   <button class="btn" id="phFmClose">סגור</button></div>`);
   $('#phFmClose').onclick=closeModal;$('#phFmCloseTop').onclick=closeModal;}
 /* ---------- practice ---------- */
 let PHR=null;
+const phCur=()=>PH_SETS[(PHR&&PHR.set)||'s0'];
 function phEnsure(){if(document.getElementById('phquiz'))return;const s=document.createElement('section');s.id='phquiz';s.className='screen';
   s.innerHTML=`<div class="home enq phq"><div class="sphead"><button class="btn ghost small" id="phBack">→ למדעים</button><button class="btn phfmbtn" id="phFmBtn">📐 נוסחאות</button></div>
    <div class="card"><div id="phHead"></div><div class="prompt" id="phPrompt"></div>
-    <div class="phans"><input id="phInp" type="text" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="?" aria-label="התשובה בקמ״ש"><span class="phunit" dir="ltr">km/h</span><button class="btn green" id="phCheck">בדוק ✔</button></div>
+    <div class="phans"><span class="phansrow" dir="ltr"><input id="phInp" type="text" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="?" aria-label="התשובה"><span class="phunit" dir="ltr">km/h</span></span><button class="btn green" id="phCheck">בדוק ✔</button></div>
     <div class="phhintrow"><button class="btn ghost small" id="phHintBtn">💡 רמז</button><div class="phhint" id="phHint" hidden></div></div></div>
    <div class="phfb" id="phFb" hidden></div>
-   <div class="navrow"><button class="btn ghost small" id="phSkip" style="visibility:hidden"></button><button class="btn green pulse" id="phNext" style="display:none">לתרגיל הבא ←</button></div></div>`;
+   <div class="navrow"><button class="btn ghost small" id="phLearn" >📘 לומדים את ההמרה</button><button class="btn green pulse" id="phNext" style="display:none">לתרגיל הבא ←</button></div></div>`;
   document.body.insertBefore(s,document.getElementById('summary'));
-  s.querySelectorAll('.mascot').forEach(m=>{});
   $('#phBack').onclick=()=>openSubjPage('sci');$('#phFmBtn').onclick=phFormulas;
-  $('#phHintBtn').onclick=()=>{const h=$('#phHint');h.hidden=!h.hidden;h.innerHTML=`💡 ${phL('<b>1 m/s = 3.6 km/h</b>')}, לכן <b>מכפילים ב־3.6</b>.`;};
+  $('#phLearn').onclick=()=>phIntro(phCur().k,()=>{});
+  $('#phHintBtn').onclick=()=>{const h=$('#phHint'),S=phCur();h.hidden=!h.hidden;
+    h.innerHTML=S.dir==='mk'?`${phDiagram('mk',true)}${phM(`<b>1${phU('ms')} = 3.6${phU('km')}</b>`)}<b>מכפילים ב־3.6</b>.`:`${phDiagram('km',true)}💡 מקמ״ש למ׳/שנ׳ <b>מחלקים ב־3.6</b>.`;};
   $('#phCheck').onclick=phCheck;
   $('#phInp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(PHR&&PHR.answered)phNext();else phCheck();}});
   $('#phNext').onclick=phNext;}
-function phStart(i){closeModal();phEnsure();PHR={i:i||0,first:{},log:[],score:0,answered:false};
-  try{localStorage.setItem(KID_KEY,'adam');}catch(e){}show('phquiz');phDraw();}
-function phHead(){return `<div class="qhead"><div class="scorebig">⭐ <span class="co">${PHR.score}/${PHR.i+(PHR.answered?1:0)}</span></div><div class="prog">${PH_Q.map((q,k)=>{const r=PHR.first[q.id];return `<span class="${r==null?(k===PHR.i?'cur':''):r?'ok':'bad'}">${k+1}</span>`;}).join('')}</div></div>
-  <div class="qnum" style="font-size:16px">⚛️ ${PH_TITLE} · <span class="endate">📅 ${PH_ADDED}</span></div>`;}
-function phDraw(){const q=PH_Q[PHR.i];PHR.answered=false;
+function phStart(i,set){closeModal();phEnsure();const k=PH_SETS[set]?set:'s0';
+  try{localStorage.setItem(KID_KEY,'adam');}catch(e){}
+  const go=()=>{PHR={set:k,i:i||0,first:{},log:[],score:0,answered:false};show('phquiz');phDraw();};
+  if(k==='s0')go();else{show('phquiz');PHR={set:k,i:0,first:{},log:[],score:0,answered:false};phDraw();phIntro(k,()=>{});}}
+function phHead(){const S=phCur();return `<div class="qhead"><div class="scorebig">⭐ <span class="co">${PHR.score}/${PHR.i+(PHR.answered?1:0)}</span></div><div class="prog">${S.Q.map((q,k)=>{const r=PHR.first[q.id];return `<span class="${r==null?(k===PHR.i?'cur':''):r?'ok':'bad'}">${q.n||k+1}</span>`;}).join('')}</div></div>
+  <div class="qnum" style="font-size:16px">⚛️ ${S.title} · <span class="endate">📅 ${PH_ADDED}</span></div>`;}
+function phDraw(){const S=phCur(),q=S.Q[PHR.i],mk=S.dir==='mk';PHR.answered=false;
   $('#phHead').innerHTML=phHead();
-  $('#phPrompt').innerHTML=`<div class="phqe"><span class="phqemoji">${q.e}</span> תרגיל ${PHR.i+1} מתוך ${PH_N}</div>
-   <div class="phqt">${q.who} ${q.v} במהירות ${phL(`<b>${q.ms} m/s</b>`)}. מה מהירותו בקמ״ש?</div>`;
+  $('#phPrompt').innerHTML=`<div class="phqe"><span class="phqemoji">${q.e}</span> תרגיל ${PHR.i+1} מתוך ${S.Q.length}${q.n?` (מס׳ ${q.n})`:''}</div>
+   <div class="phqt">${q.who} ${q.v} במהירות ${phQU(q.ms,mk?'ms':'km',true)}. מה ${phPron(q)} ${mk?'בקמ״ש':'במ׳/שנ׳'}?</div>`;
   const inp=$('#phInp');inp.value='';inp.disabled=false;inp.classList.remove('ok','bad');$('#phCheck').disabled=false;$('#phCheck').style.display='';
+  document.querySelector('#phquiz .phunit').innerHTML=phU(mk?'km':'ms');inp.setAttribute('aria-label',mk?'התשובה בקמ״ש':'התשובה במ׳/שנ׳');
   $('#phHint').hidden=true;$('#phFb').hidden=true;$('#phFb').innerHTML='';$('#phNext').style.display='none';
   setTimeout(()=>{try{inp.focus({preventScroll:true});}catch(e){}},50);}
-function phCheck(){if(!PHR||PHR.answered)return;const q=PH_Q[PHR.i],inp=$('#phInp'),raw=inp.value;if(!String(raw).trim()){inp.focus();return;}
+function phCheck(){if(!PHR||PHR.answered)return;const S=phCur(),q=S.Q[PHR.i],mk=S.dir==='mk',inp=$('#phInp'),raw=inp.value;if(!String(raw).trim()){inp.focus();return;}
   const val=phParse(raw),ok=val!=null&&phNear(val,q.ans);PHR.answered=true;PHR.first[q.id]=ok;
-  const s=phState();s.try[q.id]=(+s.try[q.id]||0)+1;if(ok){s.ok[q.id]=Date.now();PHR.score++;}persistSafe();
+  const b=phBucket(S.k);b.try[q.id]=(+b.try[q.id]||0)+1;if(ok){b.ok[q.id]=Date.now();PHR.score++;}persistSafe();
   inp.disabled=true;inp.classList.add(ok?'ok':'bad');$('#phCheck').style.display='none';
+  const U=mk?'km/h':'m/s',from=mk?'m/s':'km/h';
   const fb=$('#phFb');fb.hidden=false;
-  if(ok){fb.className='phfb good';fb.innerHTML=`<div class="phfbt">🎉 נכון! ${phL(`${q.ms} m/s = ${phFmt(q.ans)} km/h`)}</div>${phSolution(q)}`;sfx('good');}
-  else{fb.className='phfb bad';fb.innerHTML=`<div class="phfbt">❌ לא נכון. התשובה הנכונה: ${phL(`<b>${phFmt(q.ans)} km/h</b>`)}</div>
-     <div class="phwhy"><b>למה התשובה שלך לא נכונה?</b> ${phWhyWrong(q,raw,val)}</div>${phSolution(q)}`;
+  if(ok){fb.className='phfb good';fb.innerHTML=`<div class="phfbt">🎉 נכון!</div>${phM(`${phFmt(q.ms)}${phU(from)} = <b>${phFmt(q.ans)}</b>${phU(U)}`)}${phSolution(q,S.dir)}`;sfx('good');}
+  else{fb.className='phfb bad';fb.innerHTML=`<div class="phfbt">❌ לא נכון. התשובה הנכונה:</div>${phM(`<b>${phFmt(q.ans)}</b>${phU(U)}`)}
+     <div class="phwhy"><b>למה התשובה שלך לא נכונה?</b> ${phWhyWrong(q,raw,val,S.dir)}</div>${phSolution(q,S.dir)}`;
     PHR.log.push({q,raw,val});sfx('bad');}
   $('#phHead').innerHTML=phHead();
-  const nx=$('#phNext');nx.style.display='';nx.textContent=PHR.i<PH_N-1?'לתרגיל הבא ←':'לסיכום ←';
+  const nx=$('#phNext');nx.style.display='';nx.textContent=PHR.i<S.Q.length-1?'לתרגיל הבא ←':'לסיכום ←';
   setTimeout(()=>fb.scrollIntoView({behavior:'smooth',block:'nearest'}),50);}
-function phNext(){if(!PHR||!PHR.answered)return;if(PHR.i<PH_N-1){PHR.i++;phDraw();}else phFinish();}
-function phFinish(){const c=PHR.score,s=phState(),prev=s.ex.best;s.ex.n=(+s.ex.n||0)+1;s.ex.last=c;if(prev==null||c>prev)s.ex.best=c;persistSafe();
-  const msg=c===PH_N?'כל הכבוד! פתרת את כל התרגילים נכון! 🏆':c>=3?'יפה מאוד! 💪':'ממשיכים לתרגל – כל תרגיל מקרב! 🌱';
+function phNext(){if(!PHR||!PHR.answered)return;if(PHR.i<phCur().Q.length-1){PHR.i++;phDraw();}else phFinish();}
+function phFinish(){const S=phCur(),N=S.Q.length,c=PHR.score,b=phBucket(S.k),prev=b.ex.best;b.ex.n=(+b.ex.n||0)+1;b.ex.last=c;if(prev==null||c>prev)b.ex.best=c;persistSafe();
+  const msg=c===N?'כל הכבוד! פתרת את כל התרגילים נכון! 🏆':c>=N*0.6?'יפה מאוד! 💪':'ממשיכים לתרגל – כל תרגיל מקרב! 🌱';
+  const mk=S.dir==='mk',U=mk?'km/h':'m/s',from=mk?'m/s':'km/h',k=S.k;
   show('summary');
-  $('#sumCard').innerHTML=`<div class="qnum" style="font-size:18px">⚛️ ${PH_TITLE}</div><div class="sumscore" id="sumScore">${c}<small>/${PH_N}</small></div>
-   <div class="summsg">${msg}</div><div class="sumsub">נכון בניסיון הראשון: <b>${c} מתוך ${PH_N}</b> · ✅ פתרת נכון ${phSolvedN()}/${PH_N} תרגילים${prev!=null?`<br>השיא הקודם: <b>${prev}/${PH_N}</b>`:''}</div>
-   ${PHR.log.length?`<div class="exreview"><h3 class="ph3">בדיקת התשובות</h3>${PHR.log.map(l=>`<div class="ptopic phlog"><span class="pn">${l.q.e}</span><span class="pt">${l.q.who}: ${phL(`${l.q.ms} m/s`)} · נכון: <b>${phL(phFmt(l.q.ans)+' km/h')}</b> · כתבת: ${phL(escH2(String(l.raw).slice(0,20)))}<br><small>❌ ${phWhyWrong(l.q,l.raw,l.val)}</small></span></div>`).join('')}</div>`:'<div class="chempty">🎉 אין טעויות בכלל!</div>'}
+  $('#sumCard').innerHTML=`<div class="qnum" style="font-size:18px">⚛️ ${S.title}</div><div class="sumscore" id="sumScore">${c}<small>/${N}</small></div>
+   <div class="summsg">${msg}</div><div class="sumsub">נכון בניסיון הראשון: <b>${c} מתוך ${N}</b> · ✅ פתרת נכון ${phSolvedN(k)}/${N} תרגילים${prev!=null?`<br>השיא הקודם: <b>${prev}/${N}</b>`:''}</div>
+   ${PHR.log.length?`<div class="exreview"><h3 class="ph3">בדיקת התשובות</h3>${PHR.log.map(l=>`<div class="ptopic phlog"><span class="pn">${l.q.e}</span><span class="pt">${l.q.n?`${l.q.n}. `:''}${l.q.who}: ${phQU(l.q.ms,from)} · נכון: <b>${phQU(l.q.ans,U)}</b> · כתבת: ${phL(escH2(String(l.raw).slice(0,20)))}<br><small>❌ ${phWhyWrong(l.q,l.raw,l.val,S.dir)}</small></span></div>`).join('')}</div>`:'<div class="chempty">🎉 אין טעויות בכלל!</div>'}
    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn orange" id="phAgain">🔄 עוד פעם</button><button class="btn phfmbtn" id="phFmSum">📐 נוסחאות</button><button class="btn" id="phSci">🔬 למדעים</button></div>`;
-  $('#phAgain').onclick=()=>phStart(0);$('#phFmSum').onclick=phFormulas;$('#phSci').onclick=()=>openSubjPage('sci');
-  if(c===PH_N){sfx('win');confetti(3000,180);}else sfx('good');}
-/* ---------- item on Adam's science page ---------- */
-function phItems(){const s=phState(),d=phSolvedN();
-  return [{added:PH_ADDED,type:'תרגול',newest:true,title:PH_TITLE,sub:'⚛️ פיזיקה · 5 תרגילים: כותבים את התשובה במספר · רמז ופתרון שלב אחר שלב · כפתור נוסחאות',
+  $('#phAgain').onclick=()=>phStart(0,k);$('#phFmSum').onclick=phFormulas;$('#phSci').onclick=()=>openSubjPage('sci');
+  if(c===N){sfx('win');confetti(3000,180);}else sfx('good');}
+/* ---------- items on Adam's science page ---------- */
+function phItems(){const s=phState(),d=phSolvedN();const out=[
+   {added:PH_ADDED,type:'תרגול',newest:true,title:PH_TITLE,sub:'⚛️ פיזיקה · 5 תרגילים: כותבים את התשובה במספר · רמז ופתרון שלב אחר שלב · כפתור נוסחאות',
     prog:`✅ ${d}/${PH_N} נפתרו נכון${s.ex.best!=null?` · 🏅 שיא: ${s.ex.best}/${PH_N}`:''}`,
-    act:['▶ לתרגל',()=>phStart(0)],more:[['📐 נוסחאות',()=>phFormulas()]]}];}
+    act:['▶ לתרגל',()=>phStart(0,'s0')],more:[['📐 נוסחאות',()=>phFormulas()]]}];
+  ['p1','p2'].forEach(k=>{const S=PH_SETS[k],b=phBucket(k),dd=phSolvedN(k);
+    out.unshift({added:PH_ADDED,type:'תרגול',newest:true,title:S.title,sub:`⚛️ פיזיקה · ${S.dir==='mk'?'ממ׳/שנ׳ לקמ״ש – כופלים ב־3.6':'מקמ״ש למ׳/שנ׳ – מחלקים ב־3.6'} · כרטיס „לומדים את ההמרה” · רמז ופתרון שלב אחר שלב · כפתור נוסחאות`,
+      prog:`✅ ${dd}/10 נפתרו נכון${b.ex.best!=null?` · 🏅 שיא: ${b.ex.best}/10`:''}`,
+      act:['▶ לתרגל',()=>phStart(0,k)],more:[['📘 לומדים את ההמרה',()=>phIntro(k,()=>phStart(0,k))],['📐 נוסחאות',()=>phFormulas()]]});});
+  return out;}
 (function(){const prev=renderSubjPage;
   const f=function(){prev();try{if(SUBJ_CUR==='sci'&&kidNow()!=='tom'){const B=$('#subjBody'),h=B.querySelector('.sphead');
     if(h&&!B.querySelector('#spPhFm')){const b=document.createElement('button');b.className='btn phfmbtn';b.id='spPhFm';b.textContent='📐 נוסחאות';b.onclick=phFormulas;h.appendChild(b);}
     if(!B.querySelector('#spPhHead')){const t=B.querySelector('.tl');if(t){const hd=document.createElement('h2');hd.className='hubh';hd.id='spPhHead';hd.textContent='⚛️ פיזיקה';t.parentNode.insertBefore(hd,t);}}}}catch(e){console.warn(e);}};
   renderSubjPage=f;window.renderSubjPage=f;})();
-/* ---------- deep link #phys-speed ---------- */
+/* ---------- deep links #phys-speed / #phys-speed2 / #phys-speed3 ---------- */
 (function(){const prevName=deepHashName,prevApply=applyDeepHash;
-  const norm=h=>{h=String(h||'').replace(/^#/,'').split('?')[0].toLowerCase();return ['phys-speed','physspeed','physics-speed'].includes(h)?'phys-speed':'';};
-  const dn=function(){const n=norm(location.hash);if(n)return n;const id=(document.querySelector('.screen.on')||{}).id;if(id==='phquiz')return 'phys-speed';return prevName();};
+  const norm=h=>{h=String(h||'').replace(/^#/,'').split('?')[0].toLowerCase();if(['phys-speed3','physspeed3'].includes(h))return 'phys-speed3';if(['phys-speed2','physspeed2'].includes(h))return 'phys-speed2';return ['phys-speed','physspeed','physics-speed'].includes(h)?'phys-speed':'';};
+  const setOf=n=>n==='phys-speed3'?'p2':n==='phys-speed2'?'p1':'s0';
+  const dn=function(){const n=norm(location.hash);if(n)return n;const id=(document.querySelector('.screen.on')||{}).id;if(id==='phquiz'){const k=phCur().k;return k==='p1'?'phys-speed2':k==='p2'?'phys-speed3':'phys-speed';}return prevName();};
   deepHashName=dn;window.deepHashName=dn;
   const ap=function(){let pending='';try{pending=localStorage.getItem('adamHash')||'';}catch(e){}
     const n=norm(pending)||norm(location.hash);if(!n)return prevApply();
     try{localStorage.removeItem('adamHash');localStorage.setItem('adamLoginAsked','1');localStorage.setItem(KID_KEY,'adam');}catch(e){}
-    phStart(0);return true;};
+    phStart(0,setOf(n));return true;};
   applyDeepHash=ap;window.applyDeepHash=ap;window.arApplyHash=ap;
-  window.addEventListener('hashchange',()=>{if(norm(location.hash))phStart(0);});
+  window.addEventListener('hashchange',()=>{const n=norm(location.hash);if(n)phStart(0,setOf(n));});
 })();
-window.__app.PH={PH_Q,phState,phStart,phFormulas,phParse,phItems,get PHR(){return PHR;}};
+window.__app.PH={PH_Q,PH_P1,PH_P2,PH_SETS,phState,phBucket,phStart,phFormulas,phParse,phItems,phIntro,get PHR(){return PHR;}};
 
 /* ============ v8: exams (25 questions, medium+ difficulty, no hints, review at the end) ============ */
 const EXAM_N=25,EXAM_FROM=40;   /* ranks 41-100 of each topic's ranked bank = top 60% (medium & hard) */
@@ -4721,7 +4859,8 @@ function mergeSaves(A,B){A=A||{};B=B||{};const newer=(+B._ts||0)>(+A._ts||0)?B:A
     M.e14.learn=Math.max(+M.e14.learn||0,+O.e14.learn||0);M.e14.ex=mergeEx(M.e14.ex,O.e14.ex);}
   if(O.e20){M.e20=M.e20||{};M.e20.ex=mergeEx(M.e20.ex,O.e20.ex);if(O.e20.miss&&typeof O.e20.miss==='object'){M.e20.miss=M.e20.miss||{};Object.keys(O.e20.miss).forEach(k=>{M.e20.miss[k]=mx(+M.e20.miss[k]||0,+O.e20.miss[k]||0);});}}
   if(O.ph){M.ph=M.ph||{};M.ph.ok=M.ph.ok||{};Object.keys(O.ph.ok||{}).forEach(k=>{const a=+M.ph.ok[k]||0,b=+O.ph.ok[k]||0;M.ph.ok[k]=(a&&b)?Math.min(a,b):(a||b||O.ph.ok[k]);});
-    M.ph.try=M.ph.try||{};Object.keys(O.ph.try||{}).forEach(k=>{M.ph.try[k]=mx(+M.ph.try[k]||0,+O.ph.try[k]||0);});M.ph.ex=mergeEx(M.ph.ex,O.ph.ex);}
+    M.ph.try=M.ph.try||{};Object.keys(O.ph.try||{}).forEach(k=>{M.ph.try[k]=mx(+M.ph.try[k]||0,+O.ph.try[k]||0);});M.ph.ex=mergeEx(M.ph.ex,O.ph.ex);
+    ['p1','p2'].forEach(pk=>{const o=O.ph[pk];if(!o||typeof o!=='object')return;const m=M.ph[pk]=M.ph[pk]||{};m.ok=m.ok||{};Object.keys(o.ok||{}).forEach(k=>{const a=+m.ok[k]||0,b=+o.ok[k]||0;m.ok[k]=(a&&b)?Math.min(a,b):(a||b||o.ok[k]);});m.try=m.try||{};Object.keys(o.try||{}).forEach(k=>{m.try[k]=mx(+m.try[k]||0,+o.try[k]||0);});m.ex=mergeEx(m.ex,o.ex);});}
   M._ts=Math.max(+A._ts||0,+B._ts||0);return M;}
 function applySave(M){Object.keys(SAVE).forEach(k=>delete SAVE[k]);Object.assign(SAVE,M);try{migrateSave();progClean();examsClean();enClean();hebClean();sciClean();chalClean();}catch(e){}
   LASTS=null;persist();const cur=(document.querySelector('.screen.on')||{}).id;if(['hub','subjpage','home','english','hebrew','science','science2','review','computers','arabic','unit','exams','progress'].includes(cur)){if(cur==='unit'&&HUB!=null)renderStages();else if(cur==='exams')renderExams();else if(cur==='progress')renderProgress();else show(cur);}}
