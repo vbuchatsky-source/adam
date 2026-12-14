@@ -581,6 +581,14 @@ details.whatis{margin-top:6px}details.whatis summary{cursor:pointer;color:#5b5bd
 .phchosen{direction:ltr;unicode-bidi:isolate;text-align:center;font-family:Arial,'Segoe UI',sans-serif;font-weight:700;margin:4px 0}
 @media (max-width:430px){.phopt{font-size:19px;min-height:62px}}
 @media (max-width:350px){.phopts{grid-template-columns:1fr}}
+/* v35 units inside options */
+.phopt{font-size:19px;padding:8px 4px}
+.phopt .phfr2{font-size:.8em;margin:0 1px}
+.phoptx{gap:3px}
+.phchosenm{font-size:18px}
+@media (max-width:430px){.phopt{font-size:16px;min-height:62px;padding:6px 2px}.phopts{gap:8px}}
+@media (max-width:370px){.phopts{grid-template-columns:1fr}}
+@media (max-width:430px){.phopts{grid-template-columns:minmax(0,1fr)}.phopt{font-size:18px}}
 /* ===== angles side-track ===== */
 .sidetrack{margin:22px 0 8px;padding:14px 12px 16px;border-radius:30px;background:repeating-linear-gradient(45deg,#f3eeff,#f3eeff 14px,#ece5ff 14px,#ece5ff 28px);border:3px dashed #a78bfa}
 .sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 4px 10px}
@@ -4693,7 +4701,12 @@ function phOptions(q,dir){const v=q.ms,mk=dir==='mk';
   for(const o of pick){if(out.length>=4)break;if(seen.some(x=>Math.abs(x-phR2(o.val))<0.005))continue;seen.push(phR2(o.val));out.push(o);}
   for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
   return out;}
-function phOptHtml(o,i){return `<button class="phopt" data-i="${i}" dir="ltr"><span class="phoptx" dir="ltr">${o.expr} <span class="phoptr">${o.txt.slice(o.expr.length)}</span></span></button>`;}
+/* v35: units on every option – given value with its unit, result with the target unit (stacked) */
+function phOptParts(o,dir){const mk=dir==='mk';const m=o.expr.match(/^(\S+)\s(\S)\s(\S+)$/);
+  return {v:m[1],op:m[2],k:m[3],res:o.txt.slice(o.expr.length).trim(),from:mk?'ms':'km',to:mk?'km':'ms'};}
+function phOptCalc(o,dir,units=true){const P=phOptParts(o,dir);
+  return `${P.v}${units?phU(P.from):''} ${P.op} ${P.k} <span class="phoptr">${P.res}${units?phU(P.to):''}</span>`;}
+function phOptHtml(o,i,dir){return `<button class="phopt" data-i="${i}" dir="ltr"><span class="phoptx" dir="ltr">${phOptCalc(o,dir)}</span></button>`;}
 /* ---------- practice ---------- */
 let PHR=null;
 const phCur=()=>PH_SETS[(PHR&&PHR.set)||'s0'];
@@ -4721,7 +4734,7 @@ function phDraw(){const S=phCur(),q=S.Q[PHR.i],mk=S.dir==='mk';PHR.answered=fals
   $('#phPrompt').innerHTML=`<div class="phqe"><span class="phqemoji">${q.e}</span> תרגיל ${PHR.i+1} מתוך ${S.Q.length}${q.n?` (מס׳ ${q.n})`:''}</div>
    <div class="phqt">${q.who} ${q.v} במהירות ${phQU(q.ms,mk?'ms':'km',true)}. מה ${phPron(q)} ${mk?'בקמ״ש':'במ׳/שנ׳'}?</div>`;
   if(!PHR.opts)PHR.opts={};if(!PHR.opts[q.id])PHR.opts[q.id]=phOptions(q,S.dir);
-  $('#phOpts').innerHTML=PHR.opts[q.id].map(phOptHtml).join('');
+  $('#phOpts').innerHTML=PHR.opts[q.id].map((o,i)=>phOptHtml(o,i,S.dir)).join('');
   $('#phOpts').querySelectorAll('.phopt').forEach(b=>b.onclick=()=>phChoose(+b.dataset.i));
   $('#phHint').hidden=true;$('#phFb').hidden=true;$('#phFb').innerHTML='';$('#phNext').style.display='none';
   setTimeout(()=>{try{inp.focus({preventScroll:true});}catch(e){}},50);}
@@ -4733,9 +4746,9 @@ function phChoose(k){if(!PHR||PHR.answered)return;const S=phCur(),q=S.Q[PHR.i],m
   const U=mk?'km':'ms',from=mk?'ms':'km';
   const fb=$('#phFb');fb.hidden=false;
   if(ok){fb.className='phfb good';fb.innerHTML=`<div class="phfbt">🎉 נכון! בחרת את החישוב הנכון:</div>${phM(ch.expr+' = <b>'+phFmt(q.ans)+'</b>'+phU(U))}${phSolution(q,S.dir)}`;sfx('good');}
-  else{fb.className='phfb bad';fb.innerHTML=`<div class="phfbt">❌ לא נכון. החישוב הנכון:</div>${phM('<b>'+opts.find(o=>o.ok).txt+'</b> '+phU(U))}
-     <div class="phwhy"><b>למה הבחירה שלך לא נכונה?</b><div class="phchosen" dir="ltr">בחרת: ${ch.txt}</div>${phWhyWrong(q,raw,val,S.dir)}</div>${phSolution(q,S.dir)}`;
-    PHR.log.push({q,raw,val});sfx('bad');}
+  else{fb.className='phfb bad';fb.innerHTML=`<div class="phfbt">❌ לא נכון. החישוב הנכון:</div>${phM('<b>'+phOptCalc(opts.find(o=>o.ok),S.dir)+'</b>')}
+     <div class="phwhy"><b>למה הבחירה שלך לא נכונה?</b><div class="phchosen">בחרת:</div><div class="phmath phchosenm" dir="ltr">${phOptCalc(ch,S.dir)}</div>${phWhyWrong(q,raw,val,S.dir)}</div>${phSolution(q,S.dir)}`;
+    PHR.log.push({q,raw,val,ch,dir:S.dir});sfx('bad');}
   $('#phHead').innerHTML=phHead();
   const nx=$('#phNext');nx.style.display='';nx.textContent=PHR.i<S.Q.length-1?'לתרגיל הבא ←':'לסיכום ←';
   setTimeout(()=>fb.scrollIntoView({behavior:'smooth',block:'nearest'}),50);}
@@ -4746,7 +4759,7 @@ function phFinish(){const S=phCur(),N=S.Q.length,c=PHR.score,b=phBucket(S.k),pre
   show('summary');
   $('#sumCard').innerHTML=`<div class="qnum" style="font-size:18px">⚛️ ${S.title}</div><div class="sumscore" id="sumScore">${c}<small>/${N}</small></div>
    <div class="summsg">${msg}</div><div class="sumsub">נכון בניסיון הראשון: <b>${c} מתוך ${N}</b> · ✅ פתרת נכון ${phSolvedN(k)}/${N} תרגילים${prev!=null?`<br>השיא הקודם: <b>${prev}/${N}</b>`:''}</div>
-   ${PHR.log.length?`<div class="exreview"><h3 class="ph3">בדיקת התשובות</h3>${PHR.log.map(l=>`<div class="ptopic phlog"><span class="pn">${l.q.e}</span><span class="pt">${l.q.n?`${l.q.n}. `:''}${l.q.who}: ${phQU(l.q.ms,from)} · נכון: <b>${phQU(l.q.ans,U)}</b> · בחרת: <bdi dir="ltr">${escH2(String(l.raw).slice(0,30))}</bdi><br><small>❌ ${phWhyWrong(l.q,l.raw,l.val,S.dir)}</small></span></div>`).join('')}</div>`:'<div class="chempty">🎉 אין טעויות בכלל!</div>'}
+   ${PHR.log.length?`<div class="exreview"><h3 class="ph3">בדיקת התשובות</h3>${PHR.log.map(l=>`<div class="ptopic phlog"><span class="pn">${l.q.e}</span><span class="pt">${l.q.n?`${l.q.n}. `:''}${l.q.who}: ${phQU(l.q.ms,from)} · נכון: <b>${phQU(l.q.ans,U)}</b> · בחרת: ${l.ch?`<bdi class="phqty" dir="ltr">${phOptCalc(l.ch,l.dir)}</bdi>`:`<bdi dir="ltr">${escH2(String(l.raw).slice(0,30))}</bdi>`}<br><small>❌ ${phWhyWrong(l.q,l.raw,l.val,S.dir)}</small></span></div>`).join('')}</div>`:'<div class="chempty">🎉 אין טעויות בכלל!</div>'}
    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn orange" id="phAgain">🔄 עוד פעם</button><button class="btn phfmbtn" id="phFmSum">📐 נוסחאות</button><button class="btn" id="phSci">🔬 למדעים</button></div>`;
   $('#phAgain').onclick=()=>phStart(0,k);$('#phFmSum').onclick=phFormulas;$('#phSci').onclick=()=>openSubjPage('sci');
   if(c===N){sfx('win');confetti(3000,180);}else sfx('good');}
