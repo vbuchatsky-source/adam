@@ -629,6 +629,17 @@ details.whatis{margin-top:6px}details.whatis summary{cursor:pointer;color:#5b5bd
  .wpside h3{margin:0 0 6px;font-size:18px}
  .wpmob{display:none}
 }
+/* v37: part completed only at 100% */
+.wpoverall{text-align:center;background:#eff6ff;border:2px solid #93c5fd;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:19px}
+.wpoverall.allok{background:#f0fdf4;border-color:#4ade80}
+.wpobar{height:12px;background:#dbeafe;border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.wpobar>div{height:100%;background:#22c55e;border-radius:999px}
+.wponote{font-size:14px;color:#475569}
+.wpcard.mid{background:#fffbeb;border-color:#fcd34d}
+.wpcard .wpp{line-height:1.35}
+.wpstat{text-align:center;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:18px}
+.wpstat.ok{background:#f0fdf4;border:2px solid #4ade80}
+.wpstat.no{background:#fffbeb;border:2px solid #fcd34d}
 /* ===== angles side-track ===== */
 .sidetrack{margin:22px 0 8px;padding:14px 12px 16px;border-radius:30px;background:repeating-linear-gradient(45deg,#f3eeff,#f3eeff 14px,#ece5ff 14px,#ece5ff 28px);border:3px dashed #a78bfa}
 .sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 4px 10px}
@@ -4898,12 +4909,19 @@ function wpOpenPicker(k){closeModal();const A=WPX[k];wpState(k);
   wpRenderPicker();}
 function wpRenderPicker(){const k=WPS.k,A=WPX[k],w=wpState(k),parts=WPS.parts,miss=wpMissList(k);
   const total=parts.reduce((a,p)=>a+p.length,0);
-  const cards=parts.map((p,i)=>{const n=i+1,r=w.parts[n]||{};const rr=WPS.round.res&&WPS.round.res[n];
-    const prog=rr&&rr.done?`✅ סיימת: <b>${rr.c}/${p.length}</b>`:rr?`⏸ באמצע: שאלה ${rr.at+1}`:'עוד לא תורגל';
-    return `<button class="wpcard ${rr&&rr.done?'done':rr?'mid':''}" data-p="${n}"><span class="wpn">חלק ${n}</span><span class="wpc">${p.length} שאלות</span><span class="wpp">${prog}</span>${r.best!=null?`<span class="wpb">🏅 שיא: ${r.best}/${p.length}</span>`:''}</button>`;}).join('');
+  const doneOf=n=>{const r=w.parts[n]||{};const L=parts[n-1].length;return !!r.perfect||(r.best!=null&&+r.best>=L);};
+  const nDone=parts.filter((_,i)=>doneOf(i+1)).length,allDone=nDone===parts.length;
+  const cards=parts.map((p,i)=>{const n=i+1,r=w.parts[n]||{};const rr=WPS.round.res&&WPS.round.res[n];const L=p.length,done=doneOf(n);
+    let prog;
+    if(done)prog=`✅ <b>הושלם</b> (${L}/${L})`;
+    else if(rr&&!rr.done)prog=`⏸ באמצע: שאלה ${rr.at+1}${r.best!=null?`<br>🔁 עוד לא הושלם – הכי טוב: ${r.best}/${L}`:''}`;
+    else if(r.best!=null)prog=`🔁 <b>עוד לא הושלם</b><br>הכי טוב: <b>${r.best}/${L}</b> · צריך ${L}/${L}<br>💪 נסה שוב!`;
+    else prog='עוד לא תורגל';
+    return `<button class="wpcard ${done?'done':(rr||r.best!=null)?'mid':''}" data-p="${n}"><span class="wpn">חלק ${n}</span><span class="wpc">${L} שאלות</span><span class="wpp">${prog}</span></button>`;}).join('');
   show('summary');
   $('#sumCard').innerHTML=`<div class="wppicker" id="wpPicker"><div class="qnum" style="font-size:18px">${A.kid==='tom'?'🧒 טום · ':''}📝 ${A.title()}</div>
    <p class="wpsub">המבחן מחולק ל־<b>${parts.length} חלקים</b> של עד ${WP_SIZE} שאלות (${total} שאלות בסך הכול). בוחרים חלק ומתרגלים.</p>
+   <div class="wpoverall ${allDone?'allok':''}" id="wpOverall">${allDone?`🏆 <b>המבחן הושלם!</b> כל ${parts.length} החלקים ב־100%`:`הושלמו <b>${nDone}</b> מתוך <b>${parts.length}</b> חלקים`}<div class="wpobar"><div style="width:${Math.round(nDone/parts.length*100)}%"></div></div><div class="wponote">חלק נחשב הושלם רק כשמקבלים בו 100% ✅</div></div>
    <div class="wpgrid">${cards}</div>
    <div class="wpmissbox ${miss.length?'':'empty'}"><h3 class="ph3">📋 מילים שטעיתי בהן – ${miss.length}</h3>
     ${miss.length?`<div class="wpml">${miss.map(m=>`<div class="wpmi">${wpWordHtml(m)}</div>`).join('')}</div><button class="btn orange" id="wpPracticeMiss">🎯 לתרגל רק את המילים שטעיתי בהן</button>`:'<div class="chempty">אין כרגע מילים ברשימה 🎉</div>'}</div>
@@ -4953,24 +4971,30 @@ function wpReviewHtml(k,Q){if(!Q.log||!Q.log.length)return '';
 function wpFinishHook(k,origFinish){if(!WPS||WPS.k!==k||(WPS.mode!=='part'&&WPS.mode!=='review'))return origFinish();
   const A=WPX[k],Q=A.Q(),w=wpState(k);const n=Q.qs.length,c=Q.res.filter(x=>x==='st').length;
   const seen=new Set(),miss=[];Q.qs.forEach((q,i)=>{if(Q.res[i]==='x'){const wd=A.word(q);if(!seen.has(wd.id)){seen.add(wd.id);miss.push(wd);}}});
-  if(WPS.mode==='part'){const p=WPS.part,r=w.parts[p]=w.parts[p]||{best:null,n:0};r.n=(+r.n||0)+1;r.last=c;if(r.best==null||c>r.best)r.best=c;
+  if(WPS.mode==='part'){const p=WPS.part,r=w.parts[p]=w.parts[p]||{best:null,n:0};r.n=(+r.n||0)+1;r.last=c;if(r.best==null||c>r.best)r.best=c;if(c===n)r.perfect=1;
     WPS.round.res=WPS.round.res||{};WPS.round.res[p]={at:n,res:Q.res.slice(),done:true,c};}
   A.persist();
   const mode=WPS.mode,p=WPS.part,parts=WPS.parts||[];
   const allMiss=wpMissList(k);
+  const perfect=c===n;
+  const doneNow=q=>{const r=w.parts[q]||{};const L=(parts[q-1]||[]).length;return !!r.perfect||(r.best!=null&&+r.best>=L);};
+  const nDoneNow=parts.filter((_,i)=>doneNow(i+1)).length,allDoneNow=parts.length>0&&nDoneNow===parts.length;
   const msg=c===n?'מושלם! 🌟':c>=n*.7?'יפה מאוד! 💪':'ממשיכים ללמוד 🌱';
   show('summary');
   const nextExists=mode==='part'&&p<parts.length;
   $('#sumCard').innerHTML=`<div class="qnum" style="font-size:18px">${A.kid==='tom'?'🧒 טום · ':''}${mode==='part'?`חלק ${p} · `:''}${mode==='review'?'🎯 תרגול מילים שטעיתי בהן · ':''}📝 ${A.title()}</div>
    <div class="sumscore" id="sumScore">${c}<small>/${n}</small></div><div class="summsg">${msg}</div>
    <div class="sumsub">נכון: <b>${c} מתוך ${n}</b>${mode==='part'&&w.parts[p]?` · 🏅 שיא בחלק ${p}: <b>${w.parts[p].best}/${n}</b>`:''}</div>
+   ${mode==='part'?(perfect?(allDoneNow?`<div class="wpstat ok">🏆 <b>המבחן הושלם!</b> כל ${parts.length} החלקים ב־100%</div>`:`<div class="wpstat ok">✅ <b>חלק ${p} הושלם!</b> ${c}/${n} – 100% 🎉<br>הושלמו <b>${nDoneNow}</b> מתוך <b>${parts.length}</b> חלקים</div>`):`<div class="wpstat no">🔁 <b>חלק ${p} עוד לא הושלם</b><br>כדי להשלים את החלק צריך <b>${n}/${n}</b>. נסה שוב – אתה יכול! 💪</div>`):''}
    ${miss.length?`<div class="exreview"><h3 class="ph3">🔍 מילים שטעית בהן ב${mode==='part'?'חלק הזה':'תרגול הזה'} – ${miss.length}</h3>${miss.map(m=>`<div class="ptopic"><span class="pn" dir="ltr">${escH2(m.en)}</span><span class="pt"><b>${escH2(m.he)}</b></span></div>`).join('')}</div>`:'<div class="chempty">🎉 אין טעויות בכלל!</div>'}
    ${wpReviewHtml(k,Q)}
    <div class="wpsumtot">📋 כל המילים שטעיתי בהן (נשמר): <b>${allMiss.length}</b></div>
    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-    ${nextExists?`<button class="btn green" id="wpNextPart">▶ לחלק ${p+1}</button>`:''}
+    ${mode==='part'&&!perfect?`<button class="btn green" id="wpAgainPart">🔄 שוב חלק ${p}</button>`:''}
+    ${nextExists&&(mode!=='part'||perfect)?`<button class="btn green" id="wpNextPart">▶ לחלק ${p+1}</button>`:''}
     ${allMiss.length?`<button class="btn orange" id="wpPracMiss">🎯 לתרגל רק את המילים שטעיתי בהן (${allMiss.length})</button>`:''}
-    ${mode==='part'?`<button class="btn ghost" id="wpAgainPart">🔄 שוב חלק ${p}</button>`:''}
+    ${mode==='part'&&perfect?`<button class="btn ghost" id="wpAgainPart">🔄 שוב חלק ${p}</button>`:''}
+    ${nextExists&&mode==='part'&&!perfect?`<button class="btn ghost" id="wpNextPart">▶ לחלק ${p+1}</button>`:''}
     <button class="btn" id="wpToPicker">📑 לכל החלקים</button><button class="btn ghost" id="wpHome2">${A.homeTxt}</button></div>`;
   const nb=$('#wpNextPart');if(nb)nb.onclick=()=>wpStartPart(k,p+1);
   const pb=$('#wpPracMiss');if(pb)pb.onclick=()=>wpStartReview(k,wpMissList(k).map(m=>m.id));
