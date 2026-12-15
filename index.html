@@ -589,6 +589,46 @@ details.whatis{margin-top:6px}details.whatis summary{cursor:pointer;color:#5b5bd
 @media (max-width:430px){.phopt{font-size:16px;min-height:62px;padding:6px 2px}.phopts{gap:8px}}
 @media (max-width:370px){.phopts{grid-template-columns:1fr}}
 @media (max-width:430px){.phopts{grid-template-columns:minmax(0,1fr)}.phopt{font-size:18px}}
+/* v36 word exams: parts + missed words panel */
+.wpwrap{display:flex;flex-direction:column}
+.wpwrap>.wpanel{order:-1;width:100%}
+.wpanel:empty{display:none}
+.wpside{display:none}
+.wpmob{background:#fff7ed;border:2px solid #fdba74;border-radius:14px;padding:8px 12px;margin:0 0 10px}
+.wpmob summary{cursor:pointer;font-weight:800;font-size:17px;list-style:none;display:flex;align-items:center;gap:8px}
+.wpmob summary::-webkit-details-marker{display:none}
+.wpmob summary::after{content:'▾';margin-inline-start:auto}
+.wpmob[open] summary::after{content:'▴'}
+.wpcnt{display:inline-block;min-width:26px;text-align:center;background:#ea580c;color:#fff;border-radius:999px;padding:0 8px;font-size:15px}
+.wpml{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.wpmi{background:#fff;border:1px solid #fed7aa;border-radius:10px;padding:5px 9px;font-size:16px}
+.wpmi.now{border-color:#dc2626;background:#fef2f2}
+.wpmi.now::after{content:' ✗';color:#dc2626;font-weight:800}
+.wpw bdi{font-weight:800;color:#1d4ed8}
+.wpnone{color:#15803d;font-weight:700;margin:8px 0}
+.wpprac{margin-top:4px;width:100%}
+.wpgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.wpcard{display:flex;flex-direction:column;align-items:center;gap:3px;background:#eff6ff;border:2px solid #93c5fd;border-radius:14px;padding:12px 6px;cursor:pointer;font-family:inherit;color:inherit}
+.wpcard:hover{background:#dbeafe}
+.wpcard.done{background:#f0fdf4;border-color:#86efac}
+.wpcard.mid{background:#fffbeb;border-color:#fcd34d}
+.wpn{font-size:20px;font-weight:800}
+.wpc,.wpp{font-size:14px}
+.wpb{font-size:13px;font-weight:700;color:#92400e}
+.wpsub{text-align:center}
+.wpmissbox{background:#fff7ed;border:2px solid #fdba74;border-radius:14px;padding:10px 14px;margin:12px 0;text-align:center}
+.wpmissbox.empty{background:#f0fdf4;border-color:#86efac}
+.wpmissbox .wpml{flex-direction:row;flex-wrap:wrap;justify-content:center}
+.wpsumtot{text-align:center;margin:10px 0;font-size:17px}
+@media(max-width:520px){.wpgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){
+ .wpwrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start;max-width:1100px}
+ .wpwrap>:not(.wpanel){grid-column:2}
+ .wpwrap>.wpanel{grid-column:1;grid-row:1/span 30;order:0;position:sticky;top:10px}
+ .wpside{display:block;background:#fff7ed;border:2px solid #fdba74;border-radius:16px;padding:12px}
+ .wpside h3{margin:0 0 6px;font-size:18px}
+ .wpmob{display:none}
+}
 /* ===== angles side-track ===== */
 .sidetrack{margin:22px 0 8px;padding:14px 12px 16px;border-radius:30px;background:repeating-linear-gradient(45deg,#f3eeff,#f3eeff 14px,#ece5ff 14px,#ece5ff 28px);border:3px dashed #a78bfa}
 .sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 4px 10px}
@@ -4793,6 +4833,179 @@ function phItems(){const s=phState(),d=phSolvedN();const out=[
 })();
 window.__app.PH={PH_Q,PH_P1,PH_P2,PH_SETS,phState,phBucket,phStart,phFormulas,phParse,phItems,phIntro,get PHR(){return PHR;}};
 
+/* ============ v36: מבחני מילים – חלוקה לחלקים של 10 שאלות + פאנל "מילים שטעיתי בהן" (צד במחשב, בלוק מתקפל באייפון) ============
+   New save fields (additive, nothing removed): SAVE.e20.wp, SAVE.e14.wp, SAVE.e12.wp, TSAVE.tu1.wp = {miss:{id:{en,he,t,n}}, parts:{p:{best,n,last}}, rev:[{ids,part,t,res}], full:null} */
+const WP_SIZE=10;
+const WPX={};
+function wpReg(k,o){WPX[k]=o;}
+wpReg('e20',{hash:'en-2012-exam',screen:'e20exam',kid:'adam',
+  title:()=>E20_TITLE,
+  state:()=>e20State(),persist:()=>persistSafe(),
+  gen:()=>{startE20Exam(true);return EQ20;},Q:()=>EQ20,setQ:q=>{EQ20=q;},
+  draw:()=>{show('e20exam');e20Draw();},
+  word:q=>({id:q.o.uid,en:q.o.w.en,he:q.o.w.he}),
+  mk:(ids,dir)=>{const pool=e20Pool();return ids.map(id=>pool.find(o=>o.uid===id)).filter(Boolean).map(o=>e20Question(o,dir||(Math.random()<.5?'eh':'he'),pool));},
+  home:()=>openSubjPage('en'),homeTxt:'🔤 לאנגלית',
+  startName:'startE20Exam',finishName:'e20Finish',answerName:'e20Answer',drawName:'e20Draw'});
+wpReg('e14',{hash:'en-1214-exam',screen:'e14exam',kid:'adam',
+  title:()=>'מבחן '+E14_TITLE,
+  state:()=>e14State(),persist:()=>persistSafe(),
+  gen:()=>{startE14Exam(true);return EQ14;},Q:()=>EQ14,setQ:q=>{EQ14=q;},
+  draw:()=>{show('e14exam');e14Draw();},
+  word:q=>({id:q.w.id,en:q.w.en,he:q.w.he}),
+  mk:(ids,dir)=>ids.map(id=>E14W[id]).filter(Boolean).map(w=>e14Question(w,dir||(Math.random()<.5?'eh':'he'),E14_WORDS)),
+  home:()=>openSubjPage('en'),homeTxt:'🔤 לאנגלית',
+  startName:'startE14Exam',finishName:'e14Finish',answerName:'e14Answer',drawName:'e14Draw'});
+wpReg('e12',{hash:'en-1207-exam',screen:'e12exam',kid:'adam',
+  title:()=>'מבחן '+E12_TITLE,
+  state:()=>e12State(),persist:()=>persistSafe(),
+  gen:()=>{startE12Exam(true);return EQ12;},Q:()=>EQ12,setQ:q=>{EQ12=q;},
+  draw:()=>{show('e12exam');e12Draw();},
+  word:q=>({id:q.w.id,en:q.w.en,he:q.w.he}),
+  mk:(ids,dir)=>ids.map(id=>E12W[id]).filter(Boolean).map(w=>e12Question(w,dir||(Math.random()<.5?'eh':'he'),E12_WORDS)),
+  home:()=>openSubjPage('en'),homeTxt:'🔤 לאנגלית',
+  startName:'startE12Exam',finishName:'e12Finish',answerName:'e12Answer',drawName:'e12Draw'});
+wpReg('tu',{hash:'tom-en-u1-exam',screen:'tuexam',kid:'tom',
+  title:()=>'מבחן '+TU_TITLE,
+  state:()=>tuState(),persist:()=>tuPersist(),
+  gen:()=>{tuStartExam(true);return TUQ;},Q:()=>TUQ,setQ:q=>{TUQ=q;},
+  draw:()=>{show('tuexam');tuDraw();},
+  word:q=>({id:q.w.id,en:q.w.en,he:q.w.he}),
+  mk:(ids,dir)=>ids.map(id=>TU_WORDS.find(w=>w.id===id)).filter(Boolean).map(w=>tuQuestion(w,dir||(Math.random()<.5?'eh':'he'),TU_WORDS)),
+  home:()=>openSubjPage('en'),homeTxt:'🔤 לאנגלית של טום',
+  startName:'tuStartExam',finishName:'tuFinish',answerName:'tuAnswer',drawName:'tuDraw'});
+function wpState(k){const A=WPX[k];const s=A.state();let w=s.wp;if(!w||typeof w!=='object'||Array.isArray(w))w=s.wp={};
+  if(!w.miss||typeof w.miss!=='object'||Array.isArray(w.miss))w.miss={};
+  if(!w.parts||typeof w.parts!=='object'||Array.isArray(w.parts))w.parts={};
+  if(!Array.isArray(w.rev))w.rev=[];
+  /* migrate: older missed-word counters (e20.miss) become entries in the missed list */
+  if(!w.mig){w.mig=1;if(k==='e20'){try{const pool=e20Pool();Object.keys(s.miss||{}).forEach(uid=>{if((+s.miss[uid]||0)>0&&!w.miss[uid]){const o=pool.find(x=>x.uid===uid);if(o)w.miss[uid]={en:o.w.en,he:o.w.he,t:0,n:+s.miss[uid]||1};}});}catch(e){}}A.persist();}
+  return w;}
+const wpMissList=k=>Object.entries(wpState(k).miss).map(([id,m])=>Object.assign({id},m)).sort((a,b)=>(b.t||0)-(a.t||0));
+const wpWordHtml=m=>`<span class="wpw"><bdi dir="ltr">${escH2(m.en)}</bdi> – <b>${escH2(m.he)}</b></span>`;
+/* ---------- session ---------- */
+let WPS=null; /* {k, mode:'part'|'review'|'full', part, parts:[[q..]], full:[q..], reviewIds} */
+const wpPartsOf=qs=>{const out=[];for(let i=0;i<qs.length;i+=WP_SIZE)out.push(qs.slice(i,i+WP_SIZE));return out;};
+function wpNewRound(k){const A=WPX[k];const Q=A.gen();const full=Q.qs.slice();const w=wpState(k);
+  w.rev.push({t:Date.now(),res:{},parts:wpPartsOf(full).map(p=>p.map(q=>[A.word(q).id,q.dir]))});if(w.rev.length>2)w.rev.splice(0,w.rev.length-2);
+  A.persist();return full;}
+function wpRound(k){const w=wpState(k);const r=w.rev[w.rev.length-1];if(!r||!Array.isArray(r.parts)||!r.parts.length)return null;
+  const A=WPX[k];try{const parts=r.parts.map(p=>p.map(([id,dir])=>A.mk([id],dir)[0]).filter(Boolean));if(parts.some(p=>!p.length))return null;return {r,parts};}catch(e){return null;}}
+function wpOpenPicker(k){closeModal();const A=WPX[k];wpState(k);
+  let R=wpRound(k);if(!R){wpNewRound(k);R=wpRound(k);}
+  WPS={k,mode:'picker',parts:R.parts,round:R.r};
+  try{if(A.kid==='tom')localStorage.setItem(KID_KEY,'tom');}catch(e){}
+  wpRenderPicker();}
+function wpRenderPicker(){const k=WPS.k,A=WPX[k],w=wpState(k),parts=WPS.parts,miss=wpMissList(k);
+  const total=parts.reduce((a,p)=>a+p.length,0);
+  const cards=parts.map((p,i)=>{const n=i+1,r=w.parts[n]||{};const rr=WPS.round.res&&WPS.round.res[n];
+    const prog=rr&&rr.done?`✅ סיימת: <b>${rr.c}/${p.length}</b>`:rr?`⏸ באמצע: שאלה ${rr.at+1}`:'עוד לא תורגל';
+    return `<button class="wpcard ${rr&&rr.done?'done':rr?'mid':''}" data-p="${n}"><span class="wpn">חלק ${n}</span><span class="wpc">${p.length} שאלות</span><span class="wpp">${prog}</span>${r.best!=null?`<span class="wpb">🏅 שיא: ${r.best}/${p.length}</span>`:''}</button>`;}).join('');
+  show('summary');
+  $('#sumCard').innerHTML=`<div class="wppicker" id="wpPicker"><div class="qnum" style="font-size:18px">${A.kid==='tom'?'🧒 טום · ':''}📝 ${A.title()}</div>
+   <p class="wpsub">המבחן מחולק ל־<b>${parts.length} חלקים</b> של עד ${WP_SIZE} שאלות (${total} שאלות בסך הכול). בוחרים חלק ומתרגלים.</p>
+   <div class="wpgrid">${cards}</div>
+   <div class="wpmissbox ${miss.length?'':'empty'}"><h3 class="ph3">📋 מילים שטעיתי בהן – ${miss.length}</h3>
+    ${miss.length?`<div class="wpml">${miss.map(m=>`<div class="wpmi">${wpWordHtml(m)}</div>`).join('')}</div><button class="btn orange" id="wpPracticeMiss">🎯 לתרגל רק את המילים שטעיתי בהן</button>`:'<div class="chempty">אין כרגע מילים ברשימה 🎉</div>'}</div>
+   <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button class="btn ghost" id="wpNewRound">🔀 לערבב מבחן חדש (חלקים חדשים)</button><button class="btn" id="wpHome">${A.homeTxt}</button></div></div>`;
+  $('#sumCard').querySelectorAll('.wpcard').forEach(b=>b.onclick=()=>wpStartPart(k,+b.dataset.p));
+  const pm=$('#wpPracticeMiss');if(pm)pm.onclick=()=>wpStartReview(k,miss.map(m=>m.id));
+  $('#wpNewRound').onclick=()=>{wpNewRound(k);wpOpenPicker(k);};
+  $('#wpHome').onclick=A.home;}
+function wpBase(k){const A=WPX[k];let Q=A.Q();if(!Q){A.gen();Q=A.Q();}return Q;}
+function wpStartPart(k,p){closeModal();const A=WPX[k];let R=wpRound(k);if(!R){wpNewRound(k);R=wpRound(k);}
+  if(!R.parts[p-1]){wpOpenPicker(k);return;}
+  const Q=Object.assign({},wpBase(k));Q.qs=R.parts[p-1].slice();Q.idx=0;Q.res=[];Q.score=0;Q.qt=[];Q.log=[];Q.miss=k==='hv'?{}:[];Q.done=false;if('newM' in Q)Q.newM=0;
+  A.setQ(Q);WPS={k,mode:'part',part:p,parts:R.parts,round:R.r,partMiss:[]};
+  const w=wpState(k);const rr=R.r.res[p];if(rr&&!rr.done&&rr.at>0&&rr.at<Q.qs.length&&Array.isArray(rr.res)){Q.idx=rr.at;Q.res=rr.res.slice(0,rr.at);Q.score=Q.res.filter(x=>x==='st').length;}
+  A.draw();window.scrollTo(0,0);wpPanel();}
+function wpStartReview(k,ids){closeModal();const A=WPX[k];ids=(ids||[]).filter(id=>wpState(k).miss[id]);if(!ids.length){wpOpenPicker(k);return;}
+  const qs=shuffle(A.mk(ids,'eh').concat(A.mk(ids,'he')));
+  const Q=Object.assign({},wpBase(k));Q.qs=qs;Q.idx=0;Q.res=[];Q.score=0;Q.qt=[];Q.log=[];Q.miss=k==='hv'?{}:[];Q.done=false;if('newM' in Q)Q.newM=0;
+  A.setQ(Q);WPS={k,mode:'review',part:null,reviewIds:ids.slice(),okIds:{},partMiss:[]};
+  A.draw();window.scrollTo(0,0);wpPanel();}
+/* ---------- missed words panel ---------- */
+function wpEnsurePanel(k){const A=WPX[k];const scr=document.getElementById(A.screen);if(!scr)return null;
+  let pnl=scr.querySelector('.wpanel');if(pnl)return pnl;
+  pnl=document.createElement('aside');pnl.className='wpanel';pnl.id='wpPanel_'+k;
+  const home=scr.querySelector('.home');home.classList.add('wpwrap');home.appendChild(pnl);return pnl;}
+function wpPanel(){if(!WPS||WPS.mode==='picker')return;const k=WPS.k,A=WPX[k];const pnl=wpEnsurePanel(k);if(!pnl)return;
+  const miss=wpMissList(k);const wasOpen=pnl.querySelector('details')?pnl.querySelector('details').open:false;
+  const list=miss.length?`<div class="wpml">${miss.map(m=>`<div class="wpmi ${WPS.partMiss&&WPS.partMiss.includes(m.id)?'now':''}">${wpWordHtml(m)}</div>`).join('')}</div>`:'<div class="wpnone">אין כרגע מילים ברשימה 🎉</div>';
+  const btn=miss.length&&WPS.mode!=='review'?`<button class="btn orange small wpprac" id="wpPanelPrac">🎯 לתרגל רק אותן</button>`:'';
+  pnl.innerHTML=`<div class="wpside"><h3>📋 מילים שטעיתי בהן <span class="wpcnt">${miss.length}</span></h3>${list}${btn}</div>
+   <details class="wpmob" ${wasOpen||miss.length&&WPS.justMissed?'open':''}><summary>📋 מילים שטעיתי בהן <span class="wpcnt">${miss.length}</span></summary>${list}${btn}</details>`;
+  WPS.justMissed=false;
+  pnl.querySelectorAll('.wpprac').forEach(b=>b.onclick=()=>wpStartReview(k,wpMissList(k).map(m=>m.id)));}
+function wpHidePanel(k){const scr=document.getElementById(WPX[k].screen);if(scr){const p=scr.querySelector('.wpanel');if(p)p.innerHTML='';}}
+function wpOnAnswer(k){if(!WPS||WPS.k!==k||WPS.mode==='picker')return;const A=WPX[k],Q=A.Q();if(!Q)return;const i=Q.idx,q=Q.qs[i];if(!q)return;
+  const res=Q.res[i];if(res!=='st'&&res!=='x')return;const wd=A.word(q),w=wpState(k);
+  if(res==='x'){const m=w.miss[wd.id]||{en:wd.en,he:wd.he,n:0};m.n=(+m.n||0)+1;m.t=Date.now();m.en=wd.en;m.he=wd.he;w.miss[wd.id]=m;WPS.partMiss=WPS.partMiss||[];if(!WPS.partMiss.includes(wd.id))WPS.partMiss.push(wd.id);WPS.justMissed=true;}
+  else if(WPS.mode==='review'&&w.miss[wd.id]){ /* review: remove after correct in both directions, or if only one direction asked */ WPS.okIds[wd.id]=(WPS.okIds[wd.id]||0)+1;
+    const dirs=new Set(Q.qs.filter(x=>A.word(x).id===wd.id).map(x=>x.dir));if(WPS.okIds[wd.id]>=dirs.size)delete w.miss[wd.id];}
+  if(WPS.mode==='part'){const r=WPS.round.res=WPS.round.res||{};r[WPS.part]={at:i+1,res:Q.res.slice(0,i+1),done:false};}
+  A.persist();wpPanel();}
+function wpReviewHtml(k,Q){if(!Q.log||!Q.log.length)return '';
+  const items=Q.log.map((x,i)=>{if(x&&x.w&&x.c!==undefined&&!x.e){const wd=x.w;return `<div class="ptopic"><span class="pn" dir="ltr">${escH2(wd.en)}</span><span class="pt">${x.dir==='eh'?'מה הפירוש':'איך אומרים באנגלית'}: נכון: <b ${x.dir==='he'?'dir="ltr"':''}>${escH2(x.c)}</b> · בחרת: <span ${x.dir==='he'?'dir="ltr"':''}>${escH2(x.g)}</span>${x.x?`<div class="why yes">👍 <b>למה כן:</b> ${x.x}</div>`:''}${x.why?`<div class="why no">❌ <b>למה לא:</b> ${x.why}</div>`:''}</span></div>`;}
+    try{return mistakeItem(x,'wp'+k+i);}catch(e){return '';}});
+  return `<div class="exreview"><h3 class="ph3">בדיקת התשובות</h3>${items.join('')}</div>`;}
+/* ---------- end of part / review ---------- */
+function wpFinishHook(k,origFinish){if(!WPS||WPS.k!==k||(WPS.mode!=='part'&&WPS.mode!=='review'))return origFinish();
+  const A=WPX[k],Q=A.Q(),w=wpState(k);const n=Q.qs.length,c=Q.res.filter(x=>x==='st').length;
+  const seen=new Set(),miss=[];Q.qs.forEach((q,i)=>{if(Q.res[i]==='x'){const wd=A.word(q);if(!seen.has(wd.id)){seen.add(wd.id);miss.push(wd);}}});
+  if(WPS.mode==='part'){const p=WPS.part,r=w.parts[p]=w.parts[p]||{best:null,n:0};r.n=(+r.n||0)+1;r.last=c;if(r.best==null||c>r.best)r.best=c;
+    WPS.round.res=WPS.round.res||{};WPS.round.res[p]={at:n,res:Q.res.slice(),done:true,c};}
+  A.persist();
+  const mode=WPS.mode,p=WPS.part,parts=WPS.parts||[];
+  const allMiss=wpMissList(k);
+  const msg=c===n?'מושלם! 🌟':c>=n*.7?'יפה מאוד! 💪':'ממשיכים ללמוד 🌱';
+  show('summary');
+  const nextExists=mode==='part'&&p<parts.length;
+  $('#sumCard').innerHTML=`<div class="qnum" style="font-size:18px">${A.kid==='tom'?'🧒 טום · ':''}${mode==='part'?`חלק ${p} · `:''}${mode==='review'?'🎯 תרגול מילים שטעיתי בהן · ':''}📝 ${A.title()}</div>
+   <div class="sumscore" id="sumScore">${c}<small>/${n}</small></div><div class="summsg">${msg}</div>
+   <div class="sumsub">נכון: <b>${c} מתוך ${n}</b>${mode==='part'&&w.parts[p]?` · 🏅 שיא בחלק ${p}: <b>${w.parts[p].best}/${n}</b>`:''}</div>
+   ${miss.length?`<div class="exreview"><h3 class="ph3">🔍 מילים שטעית בהן ב${mode==='part'?'חלק הזה':'תרגול הזה'} – ${miss.length}</h3>${miss.map(m=>`<div class="ptopic"><span class="pn" dir="ltr">${escH2(m.en)}</span><span class="pt"><b>${escH2(m.he)}</b></span></div>`).join('')}</div>`:'<div class="chempty">🎉 אין טעויות בכלל!</div>'}
+   ${wpReviewHtml(k,Q)}
+   <div class="wpsumtot">📋 כל המילים שטעיתי בהן (נשמר): <b>${allMiss.length}</b></div>
+   <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    ${nextExists?`<button class="btn green" id="wpNextPart">▶ לחלק ${p+1}</button>`:''}
+    ${allMiss.length?`<button class="btn orange" id="wpPracMiss">🎯 לתרגל רק את המילים שטעיתי בהן (${allMiss.length})</button>`:''}
+    ${mode==='part'?`<button class="btn ghost" id="wpAgainPart">🔄 שוב חלק ${p}</button>`:''}
+    <button class="btn" id="wpToPicker">📑 לכל החלקים</button><button class="btn ghost" id="wpHome2">${A.homeTxt}</button></div>`;
+  const nb=$('#wpNextPart');if(nb)nb.onclick=()=>wpStartPart(k,p+1);
+  const pb=$('#wpPracMiss');if(pb)pb.onclick=()=>wpStartReview(k,wpMissList(k).map(m=>m.id));
+  const ab=$('#wpAgainPart');if(ab)ab.onclick=()=>wpStartPart(k,p);
+  $('#wpToPicker').onclick=()=>wpOpenPicker(k);$('#wpHome2').onclick=A.home;
+  if(c===n){sfx('win');confetti(2500,160);}else sfx('good');}
+/* ---------- wiring ---------- */
+(function(){Object.keys(WPX).forEach(k=>{const A=WPX[k];
+  const os=eval(A.startName);A.gen=(o=>{return ()=>{o(true);return A.Q();};})(os);const oe=window[A.finishName]||eval(A.finishName);
+  const startWrap=function(){wpOpenPicker(k);};
+  window[A.startName]=startWrap;try{eval(A.startName+'=startWrap');}catch(e){}
+  const finWrap=function(){return wpFinishHook(k,oe);};try{eval(A.finishName+'=finWrap');}catch(e){}
+  const oa=eval(A.answerName);const ansWrap=function(x){const r=oa(x);try{wpOnAnswer(k);if(WPS&&WPS.k===k&&WPS.mode!=='picker')wpLabel(k);}catch(e){console.warn(e);}return r;};try{eval(A.answerName+'=ansWrap');}catch(e){}
+  const od=eval(A.drawName);const drawWrap=function(){const r=od();try{if(WPS&&WPS.k===k&&WPS.mode!=='picker'){wpPanel();wpLabel(k);}else wpHidePanel(k);}catch(e){console.warn(e);}return r;};try{eval(A.drawName+'=drawWrap');}catch(e){}
+ });})();
+function wpLabel(k){const A=WPX[k];const scr=document.getElementById(A.screen);const qn=scr&&scr.querySelector('.qnum');if(!qn)return;
+  if(WPS.mode==='part'){qn.innerHTML=qn.innerHTML.replace(/שאלה (\d+) מתוך (\d+)/,`חלק ${WPS.part} · שאלה $1 מתוך $2`);}
+  else if(WPS.mode==='review'){qn.innerHTML='🎯 מילים שטעיתי בהן · '+qn.innerHTML;}}
+/* ---------- deep links: #en-2012-exam-p1.. , picker links ---------- */
+(function(){const prevName=deepHashName,prevApply=applyDeepHash;
+  const parse=h=>{h=String(h||'').replace(/^#/,'').split('?')[0].toLowerCase();
+    for(const k of Object.keys(WPX)){const base=WPX[k].hash;const m=h.match(new RegExp('^'+base+'-p(\\d+)$'));if(m)return {k,p:+m[1]};
+      if(h===base+'-parts'||h===base+'-picker')return {k,p:0};}
+    return null;};
+  const dn=function(){const x=parse(location.hash);if(x)return WPX[x.k].hash+(x.p?'-p'+x.p:'');return prevName();};deepHashName=dn;window.deepHashName=dn;
+  const run=x=>{if(x.p)wpStartPart(x.k,x.p);else wpOpenPicker(x.k);};
+  const ap=function(){let pending='';try{pending=localStorage.getItem('adamHash')||'';}catch(e){}
+    const x=parse(pending)||parse(location.hash);if(!x)return prevApply();
+    try{localStorage.removeItem('adamHash');localStorage.setItem('adamLoginAsked','1');if(WPX[x.k].kid==='tom')localStorage.setItem(KID_KEY,'tom');}catch(e){}
+    run(x);return true;};
+  applyDeepHash=ap;window.applyDeepHash=ap;window.arApplyHash=ap;
+  window.addEventListener('hashchange',()=>{const x=parse(location.hash);if(x)run(x);});
+})();
+window.__app.WP={WPX,wpState,wpMissList,wpOpenPicker,wpStartPart,wpStartReview,get WPS(){return WPS;}};
+
 /* ============ v8: exams (25 questions, medium+ difficulty, no hints, review at the end) ============ */
 const EXAM_N=25,EXAM_FROM=40;   /* ranks 41-100 of each topic's ranked bank = top 60% (medium & hard) */
 const EXAM_TOPICS=[1,2,3,4,5,6,7,8,'ang'];
@@ -4919,6 +5132,12 @@ function mergeSaves(A,B){A=A||{};B=B||{};const newer=(+B._ts||0)>(+A._ts||0)?B:A
   if(O.ph){M.ph=M.ph||{};M.ph.ok=M.ph.ok||{};Object.keys(O.ph.ok||{}).forEach(k=>{const a=+M.ph.ok[k]||0,b=+O.ph.ok[k]||0;M.ph.ok[k]=(a&&b)?Math.min(a,b):(a||b||O.ph.ok[k]);});
     M.ph.try=M.ph.try||{};Object.keys(O.ph.try||{}).forEach(k=>{M.ph.try[k]=mx(+M.ph.try[k]||0,+O.ph.try[k]||0);});M.ph.ex=mergeEx(M.ph.ex,O.ph.ex);
     ['p1','p2'].forEach(pk=>{const o=O.ph[pk];if(!o||typeof o!=='object')return;const m=M.ph[pk]=M.ph[pk]||{};m.ok=m.ok||{};Object.keys(o.ok||{}).forEach(k=>{const a=+m.ok[k]||0,b=+o.ok[k]||0;m.ok[k]=(a&&b)?Math.min(a,b):(a||b||o.ok[k]);});m.try=m.try||{};Object.keys(o.try||{}).forEach(k=>{m.try[k]=mx(+m.try[k]||0,+o.try[k]||0);});m.ex=mergeEx(m.ex,o.ex);});}
+  /* v36: parts + missed-words list (wp) — keep whichever side has it; if both, take the newer one, and keep the best per-part score */
+  ['e12','e14','e20'].forEach(kk=>{const ow=O[kk]&&O[kk].wp,mw=M[kk]&&M[kk].wp;
+    if(!ow&&!mw)return;M[kk]=M[kk]||{};
+    if(!mw){M[kk].wp=JSON.parse(JSON.stringify(ow));return;}
+    if(!ow)return;
+    const P=M[kk].wp.parts=M[kk].wp.parts||{};Object.keys(ow.parts||{}).forEach(p=>{const o=ow.parts[p]||{},m=P[p]=P[p]||{best:null,n:0};if(o.best!=null&&(m.best==null||o.best>m.best))m.best=o.best;m.n=mx(m.n||0,o.n||0);});});
   M._ts=Math.max(+A._ts||0,+B._ts||0);return M;}
 function applySave(M){Object.keys(SAVE).forEach(k=>delete SAVE[k]);Object.assign(SAVE,M);try{migrateSave();progClean();examsClean();enClean();hebClean();sciClean();chalClean();}catch(e){}
   LASTS=null;persist();const cur=(document.querySelector('.screen.on')||{}).id;if(['hub','subjpage','home','english','hebrew','science','science2','review','computers','arabic','unit','exams','progress'].includes(cur)){if(cur==='unit'&&HUB!=null)renderStages();else if(cur==='exams')renderExams();else if(cur==='progress')renderProgress();else show(cur);}}
