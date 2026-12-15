@@ -5101,7 +5101,7 @@ function msVariants(en){let s=String(en||'').replace(/\(.*?\)/g,' ');const out=n
   return [...out];}
 function msLev(a,b){const m=a.length,n=b.length;const dp=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)dp[0][j]=j;
   for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return dp[m][n];}
-function msCheckTyped(typed,en){const x=msNorm(typed);if(!x)return {ok:false};const vs=msVariants(en);
+function msCheckTyped(typed,en){const x=msNorm(String(typed||'').replace(/\(.*?\)/g,' '));if(!x)return {ok:false};const vs=msVariants(en);
   if(vs.includes(x)||vs.some(v=>v.replace(/ /g,'')===x.replace(/ /g,'')))return {ok:true,exact:true};
   for(const v of vs){const L=Math.max(v.length,x.length);if(L>=4&&msLev(v.replace(/ /g,''),x.replace(/ /g,''))===1)return {ok:true,almost:true};}
   return {ok:false};}
