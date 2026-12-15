@@ -640,6 +640,32 @@ details.whatis{margin-top:6px}details.whatis summary{cursor:pointer;color:#5b5bd
 .wpstat{text-align:center;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:18px}
 .wpstat.ok{background:#f0fdf4;border:2px solid #4ade80}
 .wpstat.no{background:#fffbeb;border:2px solid #fcd34d}
+/* v38 mastery loop */
+.msrule{font-size:14px;color:#475569;text-align:center;margin:4px 0 2px}
+.msprog{text-align:center;font-size:17px;margin:6px 0 2px}
+.msprog .wpobar{max-width:360px;margin:4px auto}
+.msdots{display:inline-flex;gap:4px;direction:ltr;vertical-align:middle}
+.msdots i{width:12px;height:12px;border-radius:50%;border:2px solid #94a3b8;background:#fff;display:inline-block}
+.msdots i.on{background:#22c55e;border-color:#16a34a}
+.msdots.big{flex-wrap:wrap;justify-content:center;margin-top:4px}
+.msdots.big i{width:9px;height:9px}
+.msrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.msrow.mast{background:#f0fdf4;border-color:#86efac}
+.msrow.now::after{content:''}
+.msok{font-size:16px}
+.msmissn{font-size:14px;color:#475569;margin-top:6px}
+.mscnt{margin-top:6px;font-weight:700}
+.mscnt.bad{color:#b91c1c}
+.msmast{margin-top:6px;font-weight:800;color:#15803d}
+.mstype{display:flex;flex-direction:column;gap:10px;max-width:520px;margin:0 auto;width:100%}
+.msinput{font-size:26px;padding:14px 16px;border:3px solid #93c5fd;border-radius:14px;text-align:center;font-family:inherit;width:100%;box-sizing:border-box;background:#fff}
+.msinput.right{border-color:#22c55e;background:#f0fdf4}
+.msinput.almost{border-color:#f59e0b;background:#fffbeb}
+.msinput.wrong{border-color:#ef4444;background:#fef2f2}
+.msbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.msbtns .btn{font-size:19px;padding:12px 22px}
+.opts.enopts>.mstype{grid-column:1/-1;width:100%}
+.msHideProg .prog{display:none}
 /* ===== angles side-track ===== */
 .sidetrack{margin:22px 0 8px;padding:14px 12px 16px;border-radius:30px;background:repeating-linear-gradient(45deg,#f3eeff,#f3eeff 14px,#ece5ff 14px,#ece5ff 28px);border:3px dashed #a78bfa}
 .sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 4px 10px}
@@ -5030,6 +5056,280 @@ function wpLabel(k){const A=WPX[k];const scr=document.getElementById(A.screen);c
 })();
 window.__app.WP={WPX,wpState,wpMissList,wpOpenPicker,wpStartPart,wpStartReview,get WPS(){return WPS;}};
 
+/* ============ v38: mastery loop for word practices (like the earlier "המילים של אדם" app) ============
+   Rule: each word needs 3 correct answers (both directions together). A wrong answer resets the word to 0 and brings it back soon (2–3 questions).
+   A correct word comes back after 4–6 questions. When a word has 2 correct answers, its 3rd one is TYPED in English (Hebrew→English).
+   Only the first try counts. Mastered words (3/3) are skipped. A part/practice ends only when every word in it is mastered.
+   Save (additive): wp.ms = {id:{c,wrong,d:{eh,he},t}}, wp.msMig */
+const MS_NEED=3;
+const MSR={
+ e20:{k:'e20',kid:'adam',examScreen:'e20exam',Q:()=>EQ20,setQ:q=>{EQ20=q;},draw:()=>e20Draw(),finish:()=>e20Finish(),
+   els:()=>({head:'#e20Head',prompt:'#e20Prompt',opts:'#e20Opts',talk:'#e20Talk',next:'#e20Next'}),
+   nexts:['#e20Next'],word:q=>({id:q.o.uid,en:q.o.w.en,he:q.o.w.he,pos:q.o.w.pos}),
+   mk:(id,dir)=>WPX.e20.mk([id],dir)[0],state:()=>e20State(),persist:()=>persistSafe(),title:()=>E20_TITLE,home:()=>openSubjPage('en'),homeTxt:'🔤 לאנגלית',
+   old:id=>{const o=e20Pool().find(x=>x.uid===id);if(!o)return 0;if(o.mastered)return 1;const W=o.src==='e14'?E14W:o.src==='e12'?E12W:ENW;const r=W[o.w.id];return r&&((+r.eh||0)+(+r.he||0)>0)?1:0;}},
+ e14:{k:'e14',kid:'adam',examScreen:'e14exam',pracScreen:'e14quiz',Q:()=>EQ14,setQ:q=>{EQ14=q;},draw:()=>e14Draw(),finish:()=>e14Finish(),
+   els:()=>e14Els(),nexts:['#e14qNext','#e14xNext'],word:q=>({id:q.w.id,en:q.w.en,he:q.w.he,pos:q.w.pos}),
+   mk:(id,dir,scope)=>e14Question(E14W[id],dir,scope),state:()=>e14State(),persist:()=>persistSafe(),title:()=>'מבחן '+E14_TITLE,home:()=>openSubjPage('en'),homeTxt:'🔤 לאנגלית',
+   chunks:()=>E14_CHUNKS,startPrac:'startE14Practice',old:id=>{const r=e14State().w[id];return r&&((+r.eh||0)+(+r.he||0)>0)?1:0;}},
+ e12:{k:'e12',kid:'adam',examScreen:'e12exam',pracScreen:'e12quiz',Q:()=>EQ12,setQ:q=>{EQ12=q;},draw:()=>e12Draw(),finish:()=>e12Finish(),
+   els:()=>e12Els(),nexts:['#e12qNext','#e12xNext'],word:q=>({id:q.w.id,en:q.w.en,he:q.w.he,pos:q.w.pos}),
+   mk:(id,dir,scope)=>e12Question(E12W[id],dir,scope),state:()=>e12State(),persist:()=>persistSafe(),title:()=>'מבחן '+E12_TITLE,home:()=>openSubjPage('en'),homeTxt:'🔤 לאנגלית',
+   chunks:()=>E12_CHUNKS,startPrac:'startE12Practice',old:id=>{const r=e12State().w[id];return r&&((+r.eh||0)+(+r.he||0)>0)?1:0;}},
+ tu:{k:'tu',kid:'tom',examScreen:'tuexam',pracScreen:'tuquiz',Q:()=>TUQ,setQ:q=>{TUQ=q;},draw:()=>tuDraw(),finish:()=>tuFinish(),
+   els:()=>tuEls(),nexts:['#tuqNext','#tuxNext'],word:q=>({id:q.w.id,en:q.w.en,he:q.w.he,pos:q.w.pos}),
+   mk:(id,dir,scope)=>tuQuestion(TU_WORDS.find(w=>w.id===id),dir,scope),state:()=>tuState(),persist:()=>tuPersist(),title:()=>'מבחן '+TU_TITLE,home:()=>{try{localStorage.setItem(KID_KEY,'tom');}catch(e){}openSubjPage('en');},homeTxt:'🔤 לאנגלית של טום',
+   chunks:()=>TU_CHUNKS,startPrac:'tuStartPractice',old:id=>{const r=tuState().w[id];return r&&((+r.eh||0)+(+r.he||0)>0)?1:0;}}
+};
+let MSS=null; /* active mastery session */
+const msEsc=s=>escH2(String(s==null?'':s));
+function msState(k){const R=MSR[k],w=wpState(k);if(!w.ms||typeof w.ms!=='object'||Array.isArray(w.ms))w.ms={};
+  if(!w.msMig){w.msMig=1;try{msAllIds(k).forEach(id=>{if(!w.ms[id]&&R.old(id))w.ms[id]={c:1,wrong:0,d:{},t:0,mig:1};});}catch(e){}R.persist();}
+  return w;}
+function msAllIds(k){if(k==='e20')return e20Pool().map(o=>o.uid);if(k==='e14')return E14_WORDS.map(w=>w.id);if(k==='e12')return E12_WORDS.map(w=>w.id);return TU_WORDS.map(w=>w.id);}
+function msRec(k,id){const w=msState(k);let r=w.ms[id];if(!r||typeof r!=='object')r=w.ms[id]={c:0,wrong:0,d:{},t:0};r.c=Math.max(0,Math.min(MS_NEED,+r.c||0));if(!r.d||typeof r.d!=='object')r.d={};return r;}
+const msCount=(k,id)=>msRec(k,id).c;
+const msMastered=(k,id)=>msCount(k,id)>=MS_NEED;
+const msDots=c=>`<span class="msdots" aria-label="${c} מתוך 3">${[0,1,2].map(i=>`<i class="${i<c?'on':''}"></i>`).join('')}</span>`;
+/* ---------- word info ---------- */
+function msInfo(k,id){const R=MSR[k];try{const q=R.mk(id,'eh');if(!q)return null;return R.word(q);}catch(e){return null;}}
+/* ---------- accepted spellings for typing ---------- */
+function msNorm(s){return String(s||'').toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ').trim();}
+function msVariants(en){let s=String(en||'').replace(/\(.*?\)/g,' ');const out=new Set();const add=x=>{x=msNorm(x);if(x)out.add(x);};
+  add(s);s.split(/\s*[\/;,]\s*|\s+or\s+/).forEach(add);add(s.replace(/\s*[\/;,]\s*/g,' '));
+  const base=msNorm(s.replace(/\s*[\/;,]\s*/g,' '));if(/^(a|an|the|to) /.test(base))add(base.replace(/^(a|an|the|to) /,''));
+  return [...out];}
+function msLev(a,b){const m=a.length,n=b.length;const dp=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)dp[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return dp[m][n];}
+function msCheckTyped(typed,en){const x=msNorm(typed);if(!x)return {ok:false};const vs=msVariants(en);
+  if(vs.includes(x)||vs.some(v=>v.replace(/ /g,'')===x.replace(/ /g,'')))return {ok:true,exact:true};
+  for(const v of vs){const L=Math.max(v.length,x.length);if(L>=4&&msLev(v.replace(/ /g,''),x.replace(/ /g,''))===1)return {ok:true,almost:true};}
+  return {ok:false};}
+/* ---------- harder distractors: similar spelling for English options ---------- */
+function msHarden(k,q){try{if(!q||q.dir!=='he'||!Array.isArray(q.opts))return q;const R=MSR[k];const wd=R.word(q);
+  const ids=msAllIds(k);const all=ids.map(id=>msInfo(k,id)).filter(Boolean);
+  const tgt=msNorm(wd.en);const sim=all.filter(x=>x.id!==wd.id&&msNorm(x.en)!==tgt&&x.he!==wd.he).map(x=>{const e=msNorm(x.en);let s=msLev(e,tgt);if(e[0]===tgt[0])s-=0.5;if(x.pos&&x.pos===wd.pos)s-=0.5;return {x,s};}).sort((a,b)=>a.s-b.s);
+  const have=new Set(q.opts.map(o=>msNorm(o.t)));const wrong=q.opts.filter(o=>!o.ok);
+  const cand=sim.filter(c=>!have.has(msNorm(c.x.en))&&c.s<=3).slice(0,2);
+  cand.forEach(c=>{ /* replace the least similar wrong option */
+    let worst=-1,ws=-1;q.opts.forEach((o,i)=>{if(o.ok)return;const s=msLev(msNorm(o.t),tgt);if(s>ws){ws=s;worst=i;}});
+    if(worst>=0&&ws>c.s){const x=c.x;q.opts[worst]={t:x.en,ok:0,why:`<b dir="ltr">${msEsc(x.en)}</b> זה ${msEsc(x.he)} – לא <b dir="ltr">${msEsc(wd.en)}</b>.`};have.add(msNorm(x.en));}});
+  q.opts=shuffle(q.opts);}catch(e){}return q;}
+/* ---------- session ---------- */
+function msScope(k){const ids=msAllIds(k);return k==='e20'?null:ids.map(id=>k==='e14'?E14W[id]:k==='e12'?E12W[id]:TU_WORDS.find(w=>w.id===id));}
+function msMkQ(k,id,dir){const R=MSR[k];let q;
+  if(k==='e20')q=R.mk(id,dir);else q=R.mk(id,dir,msScope(k));
+  if(!q)return null;q=msHarden(k,q);const c=msCount(k,id);
+  q.msType=(c===MS_NEED-1);if(q.msType)q.dir='he';
+  q.msId=id;return q;}
+function msPrefDir(k,id){const r=msRec(k,id);if(r.c===MS_NEED-1)return 'he';if((r.d.eh||0)&&!(r.d.he||0))return 'he';if((r.d.he||0)&&!(r.d.eh||0))return 'eh';return Math.random()<.5?'eh':'he';}
+function msInsert(item,delay){const S=MSS;let pos=Math.min(S.queue.length,Math.max(0,delay));S.queue.splice(pos,0,item);}
+function msRemaining(){return MSS.ids.filter(id=>!msMastered(MSS.k,id));}
+function msRefill(){const S=MSS;if(S.queue.length)return;const rem=msRemaining();if(!rem.length)return;
+  /* missed words appear more often: a word with mistakes gets an extra turn */
+  let list=shuffle(rem);rem.forEach(id=>{if(msRec(S.k,id).wrong>0&&Math.random()<.6)list.push(id);});
+  list.forEach(id=>{if(S.queue.length&&S.queue[S.queue.length-1].id===id&&list.length>1)S.queue.unshift({id,dir:msPrefDir(S.k,id)});else S.queue.push({id,dir:msPrefDir(S.k,id)});});}
+function msNext(){const S=MSS,R=MSR[S.k];
+  S.queue=S.queue.filter(it=>S.ids.includes(it.id)&&!msMastered(S.k,it.id));
+  msRefill();
+  if(!msRemaining().length){msFinish();return;}
+  msRefill();
+  if(S.queue.length>1&&S.queue[0].id===S.lastId){const i=S.queue.findIndex(it=>it.id!==S.lastId);if(i>0)S.queue.unshift(S.queue.splice(i,1)[0]);}
+  let item=S.queue.shift(),q=null,guard=0;
+  while(item&&!q&&guard++<50){q=msMkQ(S.k,item.id,item.dir);if(!q)item=S.queue.shift();}
+  if(!q){msFinish();return;}
+  const Q=R.Q();Q.qs.push(q);Q.idx=Q.qs.length-1;Q.done=false;S.cur=q;S.lastId=q.msId;S.answered=false;
+  R.draw();window.scrollTo(0,0);}
+function msStart(k,o){closeModal();const R=MSR[k];
+  const ids=[...new Set(o.ids)].filter(id=>msInfo(k,id));if(!ids.length)return;
+  msState(k);
+  const Q=Object.assign({},wpBase(k));Q.qs=[];Q.idx=0;Q.res=[];Q.score=0;Q.qt=[];Q.log=[];Q.miss=[];Q.done=false;if('newM' in Q)Q.newM=0;
+  if(o.kind==='practice'){Q.exam=false;Q.cid=o.cid;}else Q.exam=true;
+  R.setQ(Q);
+  MSS={k,kind:o.kind,part:o.part||null,cid:o.cid||null,ids,queue:[],lastId:null,cur:null,answered:false,nAsked:0,nRight:0,wrongWords:[],title:o.title,parts:o.parts||null,replay:false};
+  if(o.kind==='part'||o.kind==='review'){WPS={k,mode:o.kind==='part'?'part':'review',part:o.part||null,parts:o.parts||[],round:o.round||null,partMiss:[]};}
+  else WPS=null;
+  try{if(R.kid==='tom')localStorage.setItem(KID_KEY,'tom');}catch(e){}
+  show(o.kind==='practice'?R.pracScreen:R.examScreen);
+  if(!msRemaining().length){MSS.replay=true;}
+  msNext();}
+/* v38: parts are groups of 10 distinct words (a word asked in both directions counts once) */
+function msRegroup(k,parts){const A=WPX[k];const flat=[].concat(...parts);const order=[],byId={};
+  flat.forEach(q=>{const id=A.word(q).id;if(!byId[id]){byId[id]=[];order.push(id);}byId[id].push(q);});
+  const out=[];for(let i=0;i<order.length;i+=10){const ids=order.slice(i,i+10);out.push([].concat(...ids.map(id=>byId[id])));}
+  return out;}
+let wpRoundV37=wpRound;
+wpRound=function(k){let R=wpRoundV37(k);if(!R)return R;const w=wpState(k);
+  if(R.r.msv!==38){ /* migrate stored v36/v37 rounds (10 questions) to parts of 10 distinct words; keep results only for "in progress" display */
+    try{R.r.parts=msRegroup(k,R.parts).map(p=>p.map(q=>[WPX[k].word(q).id,q.dir]));R.r.res={};}catch(e){}
+    R.r.msv=38;MSR[k].persist();R=wpRoundV37(k)||R;}
+  return R;};
+/* start a part as a mastery loop over the words in that part */
+function msStartPart(k,p){const A=WPX[k];let R=wpRound(k);if(!R){wpNewRound(k);R=wpRound(k);}
+  if(!R.parts[p-1]){wpOpenPicker(k);return;}
+  const ids=R.parts[p-1].map(q=>A.word(q).id);
+  msStart(k,{kind:'part',part:p,ids,parts:R.parts,round:R.r,title:A.title()});}
+function msStartReview(k,ids){ids=(ids||[]).filter(id=>wpState(k).miss[id]);if(!ids.length){wpOpenPicker(k);return;}
+  /* review: practise missed words until each is mastered again */
+  ids.forEach(id=>{const r=msRec(k,id);if(r.c>=MS_NEED)r.c=0;});MSR[k].persist();
+  msStart(k,{kind:'review',ids,title:WPX[k].title()});}
+function msStartPractice(k,cid){const R=MSR[k];const C=R.chunks().find(x=>x.id===cid);if(!C)return;
+  msStart(k,{kind:'practice',cid,ids:C.ids.slice(),title:C.t});}
+/* ---------- after an answer ---------- */
+function msOnAnswer(k,typedRes){const S=MSS;if(!S||S.k!==k||S.answered)return;const R=MSR[k],Q=R.Q();if(!Q)return;const i=Q.idx,q=Q.qs[i];if(!q||!q.msId)return;
+  const res=typedRes||Q.res[i];if(res!=='st'&&res!=='x')return;S.answered=true;S.nAsked++;
+  const id=q.msId,r=msRec(k,id),wd=R.word(q);const w=wpState(k);
+  let masteredNow=false;
+  if(res==='st'){S.nRight++;r.c=Math.min(MS_NEED,r.c+1);r.d[q.msType?'he':q.dir]=(r.d[q.msType?'he':q.dir]||0)+1;r.t=Date.now();
+    if(r.c>=MS_NEED){masteredNow=true;delete w.miss[id];}
+    else msInsert({id,dir:msPrefDir(k,id)},4+Math.floor(Math.random()*3));}
+  else{r.c=0;r.wrong=(+r.wrong||0)+1;r.t=Date.now();
+    const m=w.miss[id]||{en:wd.en,he:wd.he,n:0};m.n=(+m.n||0)+1;m.t=Date.now();m.en=wd.en;m.he=wd.he;w.miss[id]=m;
+    if(!S.wrongWords.includes(id))S.wrongWords.push(id);if(WPS){WPS.partMiss=WPS.partMiss||[];if(!WPS.partMiss.includes(id))WPS.partMiss.push(id);}
+    msInsert({id,dir:q.msType?'he':q.dir},2+Math.floor(Math.random()*2));
+    if(S.ids.length>3)msInsert({id,dir:msPrefDir(k,id)},6+Math.floor(Math.random()*3));}
+  R.persist();
+  msDecorate(masteredNow,res);
+  msPanel();}
+/* ---------- UI decoration ---------- */
+function msScreenEl(){const S=MSS;const R=MSR[S.k];return document.getElementById(S.kind==='practice'?R.pracScreen:R.examScreen);}
+function msRuleHtml(){return `<div class="msrule">📌 כל מילה צריך לענות נכון <b>3 פעמים</b> – בפעם השלישית <b>מקלידים</b> באנגלית. טעות מחזירה את המילה ל־0.</div>`;}
+function msProgressHtml(){const S=MSS;const m=S.ids.filter(id=>msMastered(S.k,id)).length;return `<div class="msprog" id="msProg">שלטת ב־<b>${m}</b> מתוך <b>${S.ids.length}</b> מילים<div class="wpobar"><div style="width:${Math.round(m/S.ids.length*100)}%"></div></div></div>`;}
+function msDecorate(masteredNow,res){const S=MSS;if(!S)return;const R=MSR[S.k],el=R.els();const scr=msScreenEl();if(!scr)return;scr.classList.add('msHideProg');
+  const head=$(el.head);if(head){const qn=head.querySelector('.qnum');
+    const lab=S.kind==='part'?`חלק ${S.part} · `:S.kind==='review'?'🎯 מילים שטעיתי בהן · ':'';
+    const kid=R.kid==='tom'?'🧒 טום · ':'';
+    if(qn)qn.innerHTML=`${kid}${lab}${S.kind==='practice'?'🔤 ':'📝 '}${msEsc(S.title)} · שאלה ${S.nAsked+(S.answered?0:1)}`;
+    head.querySelectorAll('.mssub').forEach(x=>x.remove());
+    head.insertAdjacentHTML('beforeend',msProgressHtml()+msRuleHtml());
+    const sb=head.querySelector('.scorebig .co');if(sb)sb.textContent=`${S.nRight}/${S.nAsked}`;}
+  const q=S.cur;
+  if(q&&q.msType)msRenderTyping(res);
+  if(S.answered&&masteredNow){const t=$(el.talk);const wd=R.word(q);if(t){const b=t.querySelector('.bubble')||t;b.insertAdjacentHTML('beforeend',`<div class="msmast">🎓 המילה <b dir="ltr">${msEsc(wd.en)}</b> נלמדה! (3/3)</div>`);}}
+  else if(S.answered&&res==='st'&&q){const t=$(el.talk);const c=msCount(S.k,q.msId);if(t){const b=t.querySelector('.bubble')||t;b.insertAdjacentHTML('beforeend',`<div class="mscnt">${msDots(c)} נכון ${c} מתוך 3${c===2?' – בפעם הבאה מקלידים ⌨️':''}</div>`);}}
+  else if(S.answered&&res==='x'){const t=$(el.talk);if(t){const b=t.querySelector('.bubble')||t;b.insertAdjacentHTML('beforeend',`<div class="mscnt bad">${msDots(0)} המילה חוזרת ל־0 ותחזור שוב בקרוב</div>`);}}
+  const nx=$(el.next);if(nx&&S.answered){const left=msRemaining().length;nx.textContent=left?'לשאלה הבאה ←':'לסיכום 🏁';}
+  msPanel();}
+function msRenderTyping(res){const S=MSS,R=MSR[S.k],el=R.els();const q=S.cur;const wd=R.word(q);
+  const pr=$(el.prompt);if(pr&&!S.answered)pr.innerHTML=`<div class="enask">⌨️ איך כותבים באנגלית?</div><div class="enword">${msEsc(wd.he)}</div>`;
+  const opts=$(el.opts);if(!opts)return;
+  if(!S.answered){opts.innerHTML=`<div class="mstype"><input id="msInput" class="msinput" type="text" lang="en" dir="ltr" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="הקלד באנגלית"><div class="msbtns"><button class="btn green" id="msCheck">בדיקה ✓</button><button class="btn ghost" id="msDontKnow">🤷 לא יודע</button></div></div>`;
+    const inp=$('#msInput');$('#msCheck').onclick=()=>msTyped(inp.value,false);$('#msDontKnow').onclick=()=>msTyped('',true);
+    inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();msTyped(inp.value,false);}};
+    try{if(!('ontouchstart' in window))inp.focus();}catch(e){}
+    say(el.talk,'מקלידים את המילה באנגלית. זו הפעם השלישית – ככה יודעים שבאמת זוכרים! ⌨️','');}
+}
+function msTyped(val,dontKnow){const S=MSS;if(!S||S.answered)return;const R=MSR[S.k],el=R.els(),Q=R.Q();const q=S.cur;const wd=R.word(q);
+  const chk=dontKnow?{ok:false}:msCheckTyped(val,wd.en);const secs=tmStop()/1000;Q.done=true;
+  const inp=$('#msInput');if(inp)inp.disabled=true;$('#msCheck')&&($('#msCheck').disabled=true);$('#msDontKnow')&&($('#msDontKnow').disabled=true);
+  const right=msVariants(wd.en)[0]||wd.en;
+  if(chk.ok){Q.score++;Q.res[Q.idx]='st';sfx('good');
+    say(el.talk,`${chk.almost?'כמעט – שים לב לאיות ✏️':'נכון מאוד! 🎉'}<br>✅ <b dir="ltr">${msEsc(wd.en)}</b> – ${msEsc(wd.he)}${chk.almost?`<br>כתבת: <b dir="ltr">${msEsc(val)}</b>`:''}`,'happy');if(inp)inp.classList.add(chk.almost?'almost':'right');}
+  else{Q.res[Q.idx]='x';if(Array.isArray(Q.miss))Q.miss.push(q.o||q.w);sfx('bad');
+    const whyYes=q.x||`המילה <b dir="ltr">${msEsc(wd.en)}</b> פירושה <b>${msEsc(wd.he)}</b>.`;
+    const whyNo=dontKnow?`לא נורא – עכשיו רואים את המילה, ובפעם הבאה יהיה קל יותר לזכור.`:`כתבת <b dir="ltr">${msEsc(val||'(ריק)')}</b>. זה לא האיות של <b dir="ltr">${msEsc(wd.en)}</b>, שפירושו <b>${msEsc(wd.he)}</b>.`;
+    const rec={t:Date.now(),e:{u:'en',key:S.k+':'+q.msId,tpl:S.k,args:[],lvl:0},en:1,ex:true,st:S.title,g:[dontKnow?'לא יודע':(val||'')],c:wd.en,s:Math.round(secs),pr:`איך כותבים באנגלית: <b>${msEsc(wd.he)}</b>?`,fx:false};
+    try{const L=mlogOf('en');L.push(rec);if(L.length>LOG_CAP)L.splice(0,L.length-LOG_CAP);}catch(e){}
+    Q.log.push({w:{id:q.msId,en:wd.en,he:wd.he},dir:'he',g:dontKnow?'לא יודע':(val||'(ריק)'),c:wd.en,x:whyYes,why:whyNo});
+    say(el.talk,`לא הפעם 🙂<br>✅ התשובה הנכונה: <b dir="ltr">${msEsc(wd.en)}</b><div class="why yes">👍 <b>למה כן:</b> ${whyYes}</div><div class="why no">❌ <b>למה לא:</b> ${whyNo}</div>`,'oops');if(inp)inp.classList.add('wrong');}
+  R.persist();
+  msOnAnswer(S.k,chk.ok?'st':'x');
+  const nx=$(el.next);nx.style.display='';}
+/* ---------- panel with dots ---------- */
+function msPanel(){const S=MSS;if(!S)return;const k=S.k,scr=msScreenEl();if(!scr)return;
+  let pnl=scr.querySelector('.wpanel');if(!pnl){pnl=document.createElement('aside');pnl.className='wpanel';const home=scr.querySelector('.home');home.classList.add('wpwrap');home.appendChild(pnl);}
+  const wasOpen=pnl.querySelector('details')?pnl.querySelector('details').open:false;
+  const w=wpState(k);
+  const rows=S.ids.map(id=>{const info=msInfo(k,id);const c=msCount(k,id);return {id,info,c,missed:!!w.miss[id]};}).sort((a,b)=>(b.missed-a.missed)||(a.c-b.c));
+  const list=`<div class="wpml mslist">${rows.map(r=>`<div class="wpmi msrow ${r.c>=MS_NEED?'mast':''} ${r.missed&&r.c<MS_NEED?'now':''}"><span class="wpw"><bdi dir="ltr">${msEsc(r.info.en)}</bdi> – <b>${msEsc(r.info.he)}</b></span>${r.c>=MS_NEED?'<span class="msok">🎓</span>':msDots(r.c)}</div>`).join('')}</div>`;
+  const m=S.ids.filter(id=>msMastered(k,id)).length;
+  const missN=wpMissList(k).length;
+  const head=`📋 המילים ב${S.kind==='part'?'חלק':'תרגול'} <span class="wpcnt">${m}/${S.ids.length}</span>`;
+  pnl.innerHTML=`<div class="wpside"><h3>${head}</h3>${list}<div class="msmissn">מילים שטעיתי בהן (בכל החלקים): <b>${missN}</b></div></div>
+   <details class="wpmob" ${wasOpen?'open':''}><summary>${head}</summary>${list}<div class="msmissn">מילים שטעיתי בהן (בכל החלקים): <b>${missN}</b></div></details>`;}
+/* ---------- end ---------- */
+function msFinish(){const S=MSS;const k=S.k,R=MSR[k],Q=R.Q(),w=wpState(k);
+  const m=S.ids.filter(id=>msMastered(k,id)).length;const all=m===S.ids.length;
+  if(S.kind==='part'){const p=S.part,r=w.parts[p]=w.parts[p]||{best:null,n:0};r.n=(+r.n||0)+1;r.mast=m;
+    if(S.round){S.round.res=S.round.res||{};S.round.res[p]={at:0,res:[],done:true,c:m,mast:true};}}
+  R.persist();
+  show('summary');
+  const parts=S.parts||[];
+  const partDone=q=>{const ids=(parts[q-1]||[]).map(x=>WPX[k].word(x).id);return ids.length>0&&ids.every(id=>msMastered(k,id));};
+  const nDone=parts.filter((_,i)=>partDone(i+1)).length,allDone=parts.length>0&&nDone===parts.length;
+  const wrong=[...new Set(S.wrongWords)];
+  const kid=R.kid==='tom'?'🧒 טום · ':'';
+  const lab=S.kind==='part'?`חלק ${S.part} · `:S.kind==='review'?'🎯 מילים שטעיתי בהן · ':'🔤 ';
+  const nextExists=S.kind==='part'&&S.part<parts.length;
+  const pct=S.nAsked?Math.round(S.nRight/S.nAsked*100):0;
+  let stat='';
+  if(S.kind==='part')stat=all?(allDone?`<div class="wpstat ok">🏆 <b>המבחן הושלם!</b> כל ${parts.length} החלקים – כל המילים נלמדו</div>`:`<div class="wpstat ok">✅ <b>חלק ${S.part} הושלם!</b> שלטת בכל ${S.ids.length} המילים 🎉<br>הושלמו <b>${nDone}</b> מתוך <b>${parts.length}</b> חלקים</div>`):`<div class="wpstat no">🔁 חלק ${S.part} עוד לא הושלם</div>`;
+  else stat=all?`<div class="wpstat ok">✅ <b>כל המילים נלמדו!</b> 🎉</div>`:'';
+  const againTxt=S.kind==='part'?`🔄 שוב חלק ${S.part}`:'🔄 עוד תרגול';
+  const again=()=>{if(S.kind==='part')msStartPart(k,S.part);else if(S.kind==='review')msStartReview(k,S.ids);else msStartPractice(k,S.cid);};
+  const missIds=wpMissList(k).map(x=>x.id);
+  $('#sumCard').innerHTML=`<div class="qnum" style="font-size:18px">${kid}${lab}${msEsc(S.title)}</div>
+   <div class="sumscore" id="sumScore">${m}<small>/${S.ids.length}</small></div><div class="summsg">${all?'כל המילים נלמדו! 🌟':'ממשיכים ללמוד 🌱'}</div>
+   <div class="sumsub">שלטת ב־<b>${m} מתוך ${S.ids.length}</b> מילים · נכון ב־<b>${S.nRight}</b> מתוך <b>${S.nAsked}</b> שאלות (${pct}%)</div>
+   ${stat}
+   <div class="exreview"><h3 class="ph3">📋 המילים</h3><div class="wpml mslist">${S.ids.map(id=>{const info=msInfo(k,id);const c=msCount(k,id);return `<div class="wpmi msrow ${c>=MS_NEED?'mast':''}"><span class="wpw"><bdi dir="ltr">${msEsc(info.en)}</bdi> – <b>${msEsc(info.he)}</b></span>${c>=MS_NEED?'<span class="msok">🎓</span>':msDots(c)}</div>`;}).join('')}</div></div>
+   ${wrong.length?`<div class="exreview"><h3 class="ph3">🔍 מילים שטעית בהן בתרגול הזה – ${wrong.length}</h3>${wrong.map(id=>{const info=msInfo(k,id);return `<div class="ptopic"><span class="pn" dir="ltr">${msEsc(info.en)}</span><span class="pt"><b>${msEsc(info.he)}</b></span></div>`;}).join('')}</div>`:''}
+   ${wpReviewHtml(k,Q)}
+   <div class="wpsumtot">📋 כל המילים שטעיתי בהן (נשמר): <b>${missIds.length}</b></div>
+   <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    ${S.kind==='part'&&!all?`<button class="btn green" id="msAgain">${againTxt}</button>`:''}
+    ${nextExists&&all?`<button class="btn green" id="msNextPart">▶ לחלק ${S.part+1}</button>`:''}
+    ${S.kind!=='part'&&!all?`<button class="btn green" id="msAgain">${againTxt}</button>`:''}
+    ${missIds.length&&S.kind!=='review'?`<button class="btn orange" id="msPracMiss">🎯 לתרגל רק את המילים שטעיתי בהן (${missIds.length})</button>`:''}
+    ${S.kind==='part'&&all?`<button class="btn ghost" id="msAgain">${againTxt}</button>`:''}
+    ${nextExists&&!all?`<button class="btn ghost" id="msNextPart">▶ לחלק ${S.part+1}</button>`:''}
+    ${S.kind!=='practice'?`<button class="btn" id="msPicker">📑 לכל החלקים</button>`:''}<button class="btn ghost" id="msHome">${R.homeTxt}</button></div>`;
+  const a=$('#msAgain');if(a)a.onclick=again;
+  const np=$('#msNextPart');if(np)np.onclick=()=>msStartPart(k,S.part+1);
+  const pm=$('#msPracMiss');if(pm)pm.onclick=()=>msStartReview(k,wpMissList(k).map(x=>x.id));
+  const pk=$('#msPicker');if(pk)pk.onclick=()=>{MSS=null;wpOpenPicker(k);};
+  $('#msHome').onclick=()=>{MSS=null;R.home();};
+  if(all){sfx('win');confetti(2500,160);}else sfx('good');
+  MSS=null;}
+/* ---------- picker: completion = every word mastered ---------- */
+const wpRenderPickerV37=wpRenderPicker;
+wpRenderPicker=function(){const k=WPS.k,A=WPX[k];msState(k);wpRenderPickerV37();
+  const parts=WPS.parts;const idsOf=p=>[...new Set(p.map(q=>A.word(q).id))];
+  const doneOf=p=>{const ids=idsOf(p);return ids.length>0&&ids.every(id=>msMastered(k,id));};
+  const nDone=parts.filter(doneOf).length,allDone=nDone===parts.length;
+  const ov=$('#wpOverall');if(ov){ov.classList.toggle('allok',allDone);ov.innerHTML=`${allDone?`🏆 <b>המבחן הושלם!</b> כל ${parts.length} החלקים – כל המילים נלמדו`:`הושלמו <b>${nDone}</b> מתוך <b>${parts.length}</b> חלקים`}<div class="wpobar"><div style="width:${Math.round(nDone/parts.length*100)}%"></div></div><div class="wponote">חלק נחשב הושלם רק כשכל המילים בו נלמדו: כל מילה נענתה נכון 3 פעמים, בפעם השלישית בהקלדה ✅</div>`;}
+  $('#sumCard').querySelectorAll('.wpcard').forEach(b=>{const n=+b.dataset.p,p=parts[n-1],ids=idsOf(p);const m=ids.filter(id=>msMastered(k,id)).length;const done=doneOf(p);
+    const rr=WPS.round.res&&WPS.round.res[n];
+    b.classList.toggle('done',done);b.classList.toggle('mid',!done&&(m>0||!!rr));
+    const dots=`<span class="msdots big">${ids.map(id=>`<i class="${msMastered(k,id)?'on':''}" title=""></i>`).join('')}</span>`;
+    b.querySelector('.wpc').textContent=`${ids.length} מילים`;
+    b.querySelector('.wpp').innerHTML=done?`✅ <b>הושלם</b> (${m}/${ids.length})`:m>0?`🔁 <b>עוד לא הושלם</b><br>נלמדו <b>${m}/${ids.length}</b> מילים<br>💪 נסה שוב!`:'עוד לא תורגל';
+    const old=b.querySelector('.wpb');if(old)old.remove();
+    b.insertAdjacentHTML('beforeend',dots);});
+  const sub=$('#wpPicker .wpsub');if(sub)sub.innerHTML=`המבחן מחולק ל־<b>${parts.length} חלקים</b> של עד ${WP_SIZE} מילים. בכל חלק מתרגלים עד שכל מילה נענית נכון <b>3 פעמים</b> (הפעם השלישית בהקלדה).`;
+  /* missed list with dots */
+  $('#wpPicker').querySelectorAll('.wpmissbox .wpmi').forEach((el,i)=>{});
+  const miss=wpMissList(k);const items=$('#wpPicker').querySelectorAll('.wpmissbox .wpmi');items.forEach((el,i)=>{const mm=miss[i];if(mm)el.insertAdjacentHTML('beforeend',' '+msDots(msCount(k,mm.id)));});
+};
+/* ---------- wiring ---------- */
+(function(){
+  wpStartPart=msStartPart;wpStartReview=msStartReview;
+  Object.keys(MSR).forEach(k=>{const R=MSR[k];
+    if(R.startPrac){const f=function(cid){msStartPractice(k,cid);};window[R.startPrac]=f;try{eval(R.startPrac+'=f');}catch(e){}}
+    /* answer hook: runs after existing answer wrappers */
+    R.answerName={e20:'e20Answer',e14:'e14Answer',e12:'e12Answer',tu:'tuAnswer'}[k];
+    const oa=eval(R.answerName);const aw=function(x){const r=oa(x);try{if(MSS&&MSS.k===k)msOnAnswer(k);}catch(e){console.warn(e);}return r;};try{eval(R.answerName+'=aw');}catch(e){}
+    R.drawName={e20:'e20Draw',e14:'e14Draw',e12:'e12Draw',tu:'tuDraw'}[k];
+    const od=eval(R.drawName);const dw=function(){const r=od();try{if(MSS&&MSS.k===k){const Q=R.Q();if(Q&&Q.qs[Q.idx]===MSS.cur||!MSS.answered)msDecorate(false);msPanel();}}catch(e){console.warn(e);}return r;};try{eval(R.drawName+'=dw');}catch(e){}
+  });
+  /* next buttons */
+  const nxt=(k,sel)=>{const n=$(sel);if(!n)return;const old=n.onclick;n.onclick=function(ev){if(MSS&&MSS.k===k){if(!MSS.answered)return;msNext();return;}return old&&old.call(this,ev);};};
+  nxt('e20','#e20Next');nxt('e14','#e14qNext');nxt('e14','#e14xNext');nxt('e12','#e12qNext');nxt('e12','#e12xNext');nxt('tu','#tuqNext');nxt('tu','#tuxNext');
+  /* leaving a mastery screen clears the session */
+  const os=show;const sw=function(id){if(MSS){const R=MSR[MSS.k];const scr=MSS.kind==='practice'?R.pracScreen:R.examScreen;if(id!==scr&&id!=='summary')MSS=null;}return os(id);};show=sw;window.show=sw;
+})();
+window.__app.MS={MSR,msStartPart,msStartPractice,msStartReview,msCheckTyped,msCount,msMastered,get MSS(){return MSS;}};
+
 /* ============ v8: exams (25 questions, medium+ difficulty, no hints, review at the end) ============ */
 const EXAM_N=25,EXAM_FROM=40;   /* ranks 41-100 of each topic's ranked bank = top 60% (medium & hard) */
 const EXAM_TOPICS=[1,2,3,4,5,6,7,8,'ang'];
@@ -5161,6 +5461,8 @@ function mergeSaves(A,B){A=A||{};B=B||{};const newer=(+B._ts||0)>(+A._ts||0)?B:A
     if(!ow&&!mw)return;M[kk]=M[kk]||{};
     if(!mw){M[kk].wp=JSON.parse(JSON.stringify(ow));return;}
     if(!ow)return;
+    /* v38: mastery counts — if the newer copy has none, keep the older ones */
+    if((!M[kk].wp.ms||!Object.keys(M[kk].wp.ms).length)&&ow.ms)M[kk].wp.ms=JSON.parse(JSON.stringify(ow.ms));if(ow.msMig&&!M[kk].wp.msMig)M[kk].wp.msMig=ow.msMig;
     const P=M[kk].wp.parts=M[kk].wp.parts||{};Object.keys(ow.parts||{}).forEach(p=>{const o=ow.parts[p]||{},m=P[p]=P[p]||{best:null,n:0};if(o.best!=null&&(m.best==null||o.best>m.best))m.best=o.best;m.n=mx(m.n||0,o.n||0);});});
   M._ts=Math.max(+A._ts||0,+B._ts||0);return M;}
 function applySave(M){Object.keys(SAVE).forEach(k=>delete SAVE[k]);Object.assign(SAVE,M);try{migrateSave();progClean();examsClean();enClean();hebClean();sciClean();chalClean();}catch(e){}
