@@ -773,6 +773,63 @@ details.whatis{margin-top:6px}details.whatis summary{cursor:pointer;color:#5b5bd
 .arexambtn{border-color:#ffbe0b;background:#fffbea;box-shadow:0 5px 0 #f2c94c;margin-bottom:12px}
 .arexambtn:hover{background:#fff3c4}
 
+/* v40 math exam prep */
+.mxwrap{max-width:1100px;margin:0 auto;padding:10px}
+.mxoverall{background:#eef2ff;border:2px solid #c7d2fe;border-radius:14px;padding:10px 14px;font-weight:bold;font-size:19px;margin:10px 0;text-align:center}
+.mxoverall.all{background:#fef9c3;border-color:#facc15}
+.mxtopics{display:grid;gap:12px}
+.mxtopic{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:12px}
+.mxtopic.fin{border-color:#86efac;background:#f0fdf4}
+.mxth{display:flex;gap:8px;align-items:center}.mxth h3{margin:0;font-size:18px}.mxte{font-size:26px}
+.mxmeta{color:#475569;font-size:14px;margin:4px 0}
+.mxparts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mxpart{background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:10px;margin:10px 0}
+.mxpart.fin{border-color:#86efac;background:#f0fdf4}
+.mxitems{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.mxdots{display:inline-flex;gap:2px;direction:ltr}
+.mxdots i{width:10px;height:10px;border-radius:50%;border:2px solid #94a3b8;display:inline-block}
+.mxdots i.on{background:#22c55e;border-color:#16a34a}
+.mxtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.mxlayout{display:grid;grid-template-columns:1fr 270px;gap:14px;align-items:start}
+.mxcard{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:14px}
+.mxprog{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.mxq{font-size:19px;line-height:1.7;margin-bottom:8px}
+.mxl{display:block;direction:ltr;text-align:center;font-family:'Cambria','Times New Roman',serif;font-size:21px;margin:4px 0;unicode-bidi:isolate}
+.mxop{display:block}
+.mxcalc{display:block;direction:ltr;text-align:center;font-size:15px;color:#475569}
+.mxopt .mxl{font-size:20px;margin:0}
+.mxfr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;direction:ltr}
+.mxfr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.mxfr>span:last-child{padding:0 4px}
+.mxfig{display:flex;justify-content:center;margin:6px 0;overflow-x:auto}
+.mxsvg{max-width:100%;height:auto;background:#fff}
+.mxopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.mxopt{display:flex;align-items:center;gap:8px;border:2px solid #cbd5e1;border-radius:12px;background:#f8fafc;padding:10px;font-size:17px;cursor:pointer;text-align:right;min-height:52px}
+.mxopt .mxot{flex:1}
+.mxol{font-weight:bold;color:#6366f1}
+.mxopt.good{background:#dcfce7;border-color:#22c55e}
+.mxopt.bad{background:#fee2e2;border-color:#ef4444}
+.mxopt:disabled{cursor:default;opacity:1}
+.mxfb{margin-top:10px}
+.mxok{color:#15803d;font-weight:bold;font-size:18px}
+.mxbad{color:#b91c1c;font-weight:bold;font-size:18px}
+.mxwhy{background:#f8fafc;border-radius:10px;padding:8px;margin-top:6px;line-height:1.6}
+.mxwhy.expl{background:#eff6ff}
+.mxagain{margin-top:6px;color:#92400e}
+#mxNext{margin-top:10px}
+.mxside .mxmiss,.mxside .mxall{background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:10px;margin-bottom:10px}
+.mxside ul{padding-inline-start:18px;margin:6px 0;font-size:14px}
+.mxside li{margin:3px 0}
+.mxtasks{background:#fff7ed;border:2px solid #fed7aa;border-radius:14px;padding:10px 14px;margin-top:14px}
+.mxtl li{margin:6px 0}
+.mxlink{color:#1d4ed8;font-weight:bold;text-decoration:underline}
+.mxwarn{color:#b45309}
+.mxsub{color:#64748b}
+.mxtbl{border-collapse:collapse;margin:6px auto;direction:rtl}
+.mxtbl th,.mxtbl td{border:1px solid #94a3b8;padding:3px 10px}
+.mxtbl th{background:#e2e8f0}
+@media (max-width:800px){.mxlayout{grid-template-columns:1fr}.mxside{order:2}.mxopts{grid-template-columns:1fr}.mxq{font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -5586,6 +5643,617 @@ function sumShow(r){const li=(a,ic)=>a&&a.length?`<ul>${a.map(x=>`<li>${ic} ${su
    ${r.tips.length?`<div class="sumbox tip"><h4>🎯 טיפים לפעם הבאה</h4>${li(r.tips,'')}</div>`:''}</div>`;
   $('#sumOut').scrollIntoView({behavior:'smooth',block:'start'});}
 window.__app.SUMM={openSumm,sumShow,sumCheck};
+
+/* ============ v40: הכנה למבחן הרבעון במתמטיקה (ז׳4, 22–23.12.2026) – built from scratch from the teacher's sheet ============ */
+const MX_KEY='adamMathExam_v1', MX_VER='v40';
+const mxEsc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const mxN=n=>{n=Math.round(n*1000)/1000;return (n<0?'−':'')+Math.abs(n);};
+const mxP=n=>n<0?'('+mxN(n)+')':mxN(n);
+const mxM=(s,o)=>{let h='<span class="mxl" dir="ltr">'+s+'</span>';if(o&&o.calc)h='<span class="mxop"><span class="mxl" dir="ltr">'+s+'</span><span class="mxcalc" dir="ltr">'+o.calc+'</span></span>';return h;};
+const mxF=(a,b)=>`<span class="mxfr"><span>${a}</span><span>${b}</span></span>`;
+const mxSh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* ---------- SVG helpers ---------- */
+const MXS={
+ plane(o){ // o:{xr:[a,b],yr:[a,b],pts:[{x,y,l,c}],segs:[[i,j]],poly:[[x,y]],labels:[{x,y,t}],grid:true}
+  const [x0,x1]=o.xr,[y0,y1]=o.yr,u=o.u||28,pad=26,W=(x1-x0)*u+2*pad,H=(y1-y0)*u+2*pad;
+  const X=x=>pad+(x-x0)*u,Y=y=>pad+(y1-y)*u;let s=`<svg class="mxsvg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" direction="ltr">`;
+  if(o.grid!==false){for(let x=x0;x<=x1;x++)s+=`<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke="#dde3ee"/>`;for(let y=y0;y<=y1;y++)s+=`<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke="#dde3ee"/>`;}
+  (o.poly||[]).forEach(P=>{s+=`<polygon points="${P.p.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="${P.c||'#dbeafe'}" fill-opacity=".6" stroke="${P.s||'#2563eb'}" stroke-width="2.5"/>`;});
+  s+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)+10}" y2="${Y(0)}" stroke="#111" stroke-width="2"/><polygon points="${X(x1)+16},${Y(0)} ${X(x1)+8},${Y(0)-4} ${X(x1)+8},${Y(0)+4}" fill="#111"/>`;
+  s+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)-10}" stroke="#111" stroke-width="2"/><polygon points="${X(0)},${Y(y1)-16} ${X(0)-4},${Y(y1)-8} ${X(0)+4},${Y(y1)-8}" fill="#111"/>`;
+  s+=`<text x="${X(x1)+10}" y="${Y(0)+18}" font-size="15" font-style="italic">x</text><text x="${X(0)+8}" y="${Y(y1)-10}" font-size="15" font-style="italic">y</text>`;
+  if(o.grid!==false){for(let x=x0;x<=x1;x++)if(x)s+=`<text x="${X(x)}" y="${Y(0)+15}" font-size="11" text-anchor="middle">${mxN(x)}</text>`;for(let y=y0;y<=y1;y++)if(y)s+=`<text x="${X(0)-5}" y="${Y(y)+4}" font-size="11" text-anchor="end">${mxN(y)}</text>`;}
+  else (o.ticks||[]).forEach(t=>{if(t.x!=null){s+=`<line x1="${X(t.x)}" y1="${Y(0)-4}" x2="${X(t.x)}" y2="${Y(0)+4}" stroke="#111"/>`;}if(t.y!=null){s+=`<line x1="${X(0)-4}" y1="${Y(t.y)}" x2="${X(0)+4}" y2="${Y(t.y)}" stroke="#111"/>`;}});
+  (o.segs||[]).forEach(([a,b,st])=>s+=`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${st||'#2563eb'}" stroke-width="2.5"/>`);
+  (o.lines||[]).forEach(L=>{const [a,b]=L;s+=`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="#94a3b8" stroke-dasharray="5 4" stroke-width="1.5"/>`;});
+  (o.pts||[]).forEach(p=>{s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5" fill="${p.c||'#dc2626'}"/>`;if(p.l)s+=`<text x="${X(p.x)+(p.dx==null?7:p.dx)}" y="${Y(p.y)+(p.dy==null?-7:p.dy)}" font-size="15" font-weight="bold" font-style="italic">${p.l}</text>`;});
+  (o.labels||[]).forEach(t=>s+=`<text x="${X(t.x)}" y="${Y(t.y)}" font-size="13" text-anchor="middle" fill="#1e3a8a">${t.t}</text>`);
+  return s+'</svg>';},
+ cross(lines,labels,extra){ // lines: angles (deg) of lines through centre; labels: [{a,t,r}] a=direction deg of label; extra: arcs for right angles [{a}]
+  const W=300,H=230,cx=150,cy=115,R=105;let s=`<svg class="mxsvg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" direction="ltr">`;
+  const P=(a,r)=>[cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)];
+  lines.forEach(a=>{const [x1,y1]=P(a,R),[x2,y2]=P(a+180,R);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#111" stroke-width="2"/>`;});
+  (extra||[]).forEach(e=>{if(e.dash){const [x1,y1]=P(e.a,0),[x2,y2]=P(e.a,R);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#111" stroke-width="2" stroke-dasharray="6 4"/>`;}
+   if(e.ray){const [x1,y1]=P(e.a,0),[x2,y2]=P(e.a,R);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#111" stroke-width="2"/>`;const [tx,ty]=P(e.a,R+10);if(e.l)s+=`<text x="${tx}" y="${ty+5}" font-size="15" font-style="italic" text-anchor="middle">${e.l}</text>`;}
+   if(e.end){const [x1,y1]=P(e.a,R);s+=`<line x1="${x1-4}" y1="${y1-6}" x2="${x1+4}" y2="${y1+6}" stroke="#111"/>`;let [tx,ty]=P(e.a,R+11);tx=Math.max(9,Math.min(W-9,tx));ty=Math.max(12,Math.min(H-4,ty));s+=`<text x="${tx}" y="${ty+5}" font-size="15" font-style="italic" text-anchor="middle">${e.end}</text>`;}
+   if(e.right!=null){const a=e.right,r=16;const [ax,ay]=P(a,r),[bx,by]=P(a+90,r),[mx,my]=[ax+bx-cx,ay+by-cy];s+=`<polyline points="${ax},${ay} ${mx},${my} ${bx},${by}" fill="none" stroke="#111"/>`;}});
+  labels.forEach(L=>{const [x,y]=P(L.a,L.r||34);s+=`<text x="${x}" y="${y+5}" font-size="${L.big?15:15}" text-anchor="middle" fill="${L.c||'#111'}">${L.t}</text>`;});
+  return s+'</svg>';},
+ tri(pts,labs,extra){ // pts [[x,y]..] in svg coords, labs [{x,y,t}], extra raw svg
+  let s=`<svg class="mxsvg" viewBox="0 0 300 210" width="300" height="210" direction="ltr"><polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="#eff6ff" stroke="#111" stroke-width="2"/>`;
+  (labs||[]).forEach(L=>s+=`<text x="${L.x}" y="${L.y}" font-size="15" text-anchor="middle" font-style="${L.i?'italic':'normal'}">${L.t}</text>`);
+  return s+(extra||'')+'</svg>';}
+};
+/* mid-direction between two boundary directions a->b going ccw */
+function mxAngFig(lines,labs,ex){ // lines: list of line angles; labs: {sectorStartAngle: text}; sectors are between consecutive sorted ray directions
+ const rays=[];lines.forEach(a=>{rays.push(((a%360)+360)%360,(((a+180)%360)+360)%360);});(ex||[]).forEach(e=>{if(e.ray||e.dash)rays.push(((e.a%360)+360)%360);});
+ rays.sort((a,b)=>a-b);const L=[];
+ Object.keys(labs||{}).forEach(k=>{const st=+k;let i=rays.findIndex(r=>Math.abs(r-st)<0.01);if(i<0)return;const a=rays[i];let b=rays[(i+1)%rays.length];if(b<=a)b+=360;
+  const v=labs[k];L.push({a:(a+b)/2,t:typeof v==='object'?v.t:v,r:typeof v==='object'?v.r:null});});
+ return MXS.cross(lines,L,ex);}
+/* ---------- option helpers ---------- */
+const mxNumOpts=(ans,cands)=>{ // numeric: ans {v,calc}; cands [{v,calc,why}]
+ const seen=new Set([String(ans.v)]),out=[{v:ans.v,calc:ans.calc,ok:true}];
+ cands.concat([{v:ans.v+1},{v:ans.v-1},{v:-ans.v},{v:ans.v+10},{v:ans.v*2}]).forEach(c=>{if(out.length>=4||seen.has(String(c.v))||c.v==null||!isFinite(c.v))return;seen.add(String(c.v));out.push(c);});
+ return mxSh(out).map(c=>({h:mxM(mxN(c.v)+(c.calc?'':''),{calc:c.calc||''}),ok:!!c.ok,why:c.why||''}));};
+const mxTxtOpts=(ok,okWhy,wrong)=>mxSh([{h:ok,ok:true,why:okWhy}].concat(wrong.map(w=>({h:w[0],ok:false,why:w[1]}))));
+const MXQ=[];const mxAdd=(t,id,q,opts,why,fig,src)=>{MXQ.push({t,id:'m'+t+'_'+id,q,opts,why,fig:fig||'',src:src||''});if(typeof why==='string'&&why.startsWith('<svg')&&!fig){const Q=MXQ[MXQ.length-1];Q.fig=why;Q.why=(opts.find(o=>o.ok)||{}).why||'';}}
+/* ======================= נושא 1: מספרים מכוונים, סדר, נגדיים, ערך מוחלט ======================= */
+(function(){const T=1;
+ mxAdd(T,'q1','מטוס ניסוי טס בגובה רב, שבו הטמפרטורה מחוץ למטוס היא<br>'+mxM('(−55)°C')+'המטוס נכנס לאזור של זרמי אוויר חמים, והגורמים לטמפרטורה החיצונית לעלות ב־12°. מהי הטמפרטורה מחוץ למטוס לאחר שעלו?',
+  mxNumOpts({v:-43,calc:'(−55) + 12 = −43'},[{v:-67,calc:'(−55) − 12 = −67',why:'זה חיסור. הטמפרטורה עלתה, כלומר זזה ימינה על ציר המספרים, ולכן מוסיפים 12.'},{v:43,calc:'55 − 12 = 43',why:'הטמפרטורה התחילה ב־55° מתחת לאפס, ולכן התשובה חייבת להיות שלילית.'},{v:-55,calc:'',why:'הטמפרטורה השתנתה, היא עלתה ב־12°.'}]),
+  'עלייה בטמפרטורה היא תנועה ימינה על ציר המספרים, ולכן מחברים:<br>'+mxM('(−55) + 12 = −43'));
+ mxAdd(T,'q2a','צוללת מחקר שטה בעומק של '+mxM('(−250)')+'מטרים מתחת לפני המים. הצוללת עלתה 80 מטרים לכיוון פני המים.<br>יואב אמר: "מכיוון שהצוללת נמצאת בתוך המים, כל תנועה שלה היא שלילית. לכן אם היא עלתה 80 מטרים, אז התרגיל הוא:<br>'+mxM('(−250) + (−80) = −330')+'"<br>האם הוא צודק? התרגיל הוא:',
+  mxTxtOpts('לא צודק. העלייה היא תנועה חיובית:<br>'+mxM('(−250) + 80 = −170'),'עלייה מקרבת את הצוללת לפני המים, כלומר העומק נהיה פחות שלילי. לכן מוסיפים מספר חיובי, והצוללת נמצאת בעומק של 170 מטר.',
+   [['צודק:<br>'+mxM('(−250) + (−80) = −330'),'יואב טועה: עלייה היא תנועה כלפי מעלה, כלומר הוספה של מספר חיובי. התוצאה הנכונה היא '+mxM('(−250) + 80 = −170')],
+    ['לא צודק:<br>'+mxM('(−250) − (−80) = −330'),'חיסור של מספר שלילי שווה לחיבור, ולכן זה שוב ירידה. עלייה היא הוספה של 80.'],
+    ['צודק, כי מתחת לפני המים כל מספר שלילי','העומק אכן שלילי, אבל התנועה כלפי מעלה היא חיובית.']]),
+  'כשעולים, מוסיפים מספר חיובי:<br>'+mxM('(−250) + 80 = −170')+'<br>יואב טעה כשחיבר (−80), כי זה מתאר ירידה.');
+ mxAdd(T,'q2b','צוללת מחקר שטה בעומק של '+mxM('(−250)')+'מטרים מתחת לפני המים, ועלתה 80 מטרים כדי להגיע לספינת מחקר.<br>אם ספינת המחקר הייתה נמצאת בעומק שבו הגובה הוא '+mxM('(+20)')+'מטרים (כלומר מעל פני המים) – מאיזה עומק הייתה הצוללת מתחילה, אם גם אז היא עלתה 80 מטרים?',
+  mxNumOpts({v:-60,calc:'20 − 80 = −60'},[{v:100,calc:'20 + 80 = 100',why:'הצוללת עלתה, ולכן היא התחילה נמוך יותר, לא גבוה יותר.'},{v:-100,calc:'−20 − 80',why:'הגובה של הספינה הוא (+20), לא (−20).'},{v:60,calc:'80 − 20 = 60',why:'התוצאה צריכה להיות מתחת לפני המים, כלומר שלילית.'}]),
+  'אם הצוללת עלתה 80 מטרים והגיעה ל־(+20), היא התחילה 80 מטרים מתחת לזה:<br>'+mxM('20 − 80 = −60'));
+ mxAdd(T,'q3','בחשבון הבנק של רינת 1,200 ש"ח. בחשבון הבנק של שלמית '+mxM('(−600)')+'ש"ח.<br>כמה כסף צריכה שלמית להכניס לחשבון הבנק שלה, כדי שישווה לזה של רינת?',
+  mxNumOpts({v:1800,calc:'1,200 − (−600) = 1,800'},[{v:600,calc:'0 − (−600) = 600',why:'600 ש"ח רק מביאים את החשבון ל־0. צריך להגיע ל־1,200.'},{v:1200,calc:'',why:'זה הסכום של רינת, אבל לשלמית יש חוב של 600 ש"ח שצריך לכסות קודם.'},{v:1800-600,calc:'1,200',why:'צריך לכסות את החוב ולהוסיף 1,200.'}]),
+  'שלמית צריכה לכסות את החוב של 600 ש"ח, ואז להוסיף עוד 1,200 ש"ח:<br>'+mxM('600 + 1,200 = 1,800')+'<br>או בהפרש בין היתרות:<br>'+mxM('1,200 − (−600) = 1,800'));
+ const tbl='<table class="mxtbl"><tr><th>שם היישוב</th><th>גובה במטרים ביחס לפני הים</th></tr><tr><td>קיבוץ נווה איתן</td><td dir="ltr">−240</td></tr><tr><td>מושב נאות הכיכר</td><td dir="ltr">−354</td></tr><tr><td>מושב ארבל</td><td dir="ltr">+47</td></tr><tr><td>קיבוץ עין גדי</td><td dir="ltr">−304</td></tr><tr><td>מושב תומר</td><td dir="ltr">−243</td></tr><tr><td>בית שאן</td><td dir="ltr">−134</td></tr></table>';
+ mxAdd(T,'q4a',tbl+'לפי הטבלה, מהו היישוב הגבוה ביותר, ומהו הנמוך ביותר?',
+  mxTxtOpts('הגבוה: מושב ארבל · הנמוך: מושב נאות הכיכר','47+ הוא המספר הגדול ביותר בטבלה, ו־(−354) הוא הקטן ביותר, כי הוא הרחוק ביותר מתחת לאפס.',
+   [['הגבוה: מושב נאות הכיכר · הנמוך: מושב ארבל','להפך: 354 הוא המספר הגדול בערכו המוחלט, אבל (−354) נמצא הכי נמוך.'],
+    ['הגבוה: בית שאן · הנמוך: קיבוץ נווה איתן','בית שאן (−134) גבוה מנווה איתן, אבל ארבל (+47) גבוה ממנו. נווה איתן (−240) לא הנמוך, כי נאות הכיכר (−354) נמוך ממנו.'],
+    ['הגבוה: מושב ארבל · הנמוך: קיבוץ עין גדי','עין גדי (−304) נמוך, אבל נאות הכיכר (−354) נמוך ממנו.']]),
+  'משווים את המספרים על ציר המספרים: ככל שהמספר גדול יותר, היישוב גבוה יותר.<br>'+mxM('−354 < −304 < −243 < −240 < −134 < +47')+'<br>לכן הגבוה הוא ארבל, והנמוך הוא נאות הכיכר.');
+ mxAdd(T,'q4b',tbl+'בכמה מטרים גבוה היישוב הגבוה ביותר מהיישוב הנמוך ביותר?',
+  mxNumOpts({v:401,calc:'47 − (−354) = 401'},[{v:307,calc:'354 − 47 = 307',why:'כשמחסרים מספר שלילי מחברים. אי אפשר לחסר 47 מ־354 כשהגבוה נמצא מעל האפס.'},{v:354,calc:'',why:'זה רק העומק של נאות הכיכר מתחת לפני הים. צריך להוסיף גם את 47 המטרים שמעל פני הים.'},{v:47,calc:'',why:'זה רק הגובה של ארבל.'}]),
+  'ההפרש בין הגבהים:<br>'+mxM('47 − (−354) = 47 + 354 = 401')+'<br>354 מטרים עד פני הים, ועוד 47 מטרים מעליהם.');
+ const nl=(pts)=>'<svg class="mxsvg" viewBox="0 0 320 70" width="320" height="70" direction="ltr"><line x1="10" y1="35" x2="300" y2="35" stroke="#111" stroke-width="2"/><polygon points="312,35 300,30 300,40" fill="#111"/>'+pts.map(p=>`<circle cx="${p.x}" cy="35" r="4" fill="#dc2626"/><text x="${p.x}" y="22" font-size="16" font-style="italic" text-anchor="middle">${p.t}</text>${p.tick?`<line x1="${p.x}" y1="30" x2="${p.x}" y2="40" stroke="#111"/>`:''}`).join('')+'</svg>';
+ mxAdd(T,'q5',nl([{x:60,t:'a'},{x:150,t:'0',tick:1},{x:205,t:'b'}])+'על ציר המספרים מסומנים המספרים a ו־b. איזה מהטענות <b>נכונה בהכרח</b>?',
+  mxTxtOpts(mxM('a + b < b'),'b הוא מספר חיובי, ו־a שלילי. כשמחברים ל־b מספר שלילי, התוצאה קטנה מ־b. וגם '+mxM('a + b > a')+' נכון, כי b חיובי.',
+   [[mxM('|a| = |b|'),'a רחוק יותר מ־0 מאשר b, ולכן '+mxM('|a| > |b|')],
+    [mxM('a > b'),'a שלילי ו־b חיובי, ולכן '+mxM('a < b')],
+    [mxM('a + b = 0'),'זה נכון רק אם a ו־b נגדיים, כלומר באותו מרחק מ־0. כאן a רחוק יותר.'],
+    [mxM('|a| + |b| = 0'),'סכום של שני ערכים מוחלטים חיוביים הוא חיובי, לא 0.']]),
+  'מהציור: '+mxM('a < 0 < b')+' ו־'+mxM('|a| > |b|')+'.<br>הטענות הנכונות בדף: '+mxM('a + b > a')+' (מוסיפים מספר חיובי) ו־'+mxM('a + b < b')+' (מוסיפים מספר שלילי).');
+ mxAdd(T,'q6',nl([{x:110,t:'0',tick:1},{x:175,t:'a'},{x:250,t:'b'}])+'על ציר המספרים מסומנים המספרים a ו־b. איזו מהטענות <b>אינה נכונה</b>?',
+  mxTxtOpts(mxM('−a < −b'),'a ו־b חיוביים ו־'+mxM('a < b')+'. כשהופכים את הסימן, הסדר מתהפך: '+mxM('−a > −b')+'. למשל 2 < 5 אבל −2 > −5.',
+   [[mxM('b > a'),'זו טענה נכונה: b מימין ל־a.'],[mxM('a − b < 0'),'זו טענה נכונה: a קטן מ־b, ולכן ההפרש שלילי.'],[mxM('b − a > 0'),'זו טענה נכונה: b גדול מ־a, ולכן ההפרש חיובי.'],[mxM('0 − b < a'),'זו טענה נכונה: (−b) שלילי, ו־a חיובי.']]),
+  'מהציור: '+mxM('0 < a < b')+'.<br>הטענות שאינן נכונות בדף: '+mxM('−a < −b')+' ו־'+mxM('|a| > |b|')+'.');
+ mxAdd(T,'v1','מהו המספר הנגדי של '+mxM('(−7)')+'?',mxNumOpts({v:7,calc:'−(−7) = 7'},[{v:-7,calc:'',why:'הנגדי הוא באותו מרחק מ־0 אבל בצד השני.'},{v:0,calc:'',why:'רק 0 הוא הנגדי של עצמו.'}]),'מספרים נגדיים נמצאים באותו מרחק מ־0, משני צדדיו:<br>'+mxM('−(−7) = 7'));
+ mxAdd(T,'v2','מהו הערך של '+mxM('|−12|')+'?',mxNumOpts({v:12,calc:'|−12| = 12'},[{v:-12,calc:'',why:'ערך מוחלט הוא המרחק מ־0, ולכן הוא אף פעם לא שלילי.'},{v:0,calc:'',why:'המרחק של (−12) מ־0 הוא 12.'}]),'ערך מוחלט הוא המרחק של המספר מ־0:<br>'+mxM('|−12| = 12'));
+ mxAdd(T,'v3','איזה מספר גדול יותר?',mxTxtOpts(mxM('−3 > −8'),'(−3) נמצא מימין ל־(−8) על ציר המספרים.',[[mxM('−8 > −3'),'ככל שמספר שלילי רחוק יותר מ־0, הוא קטן יותר.'],[mxM('−3 = −8'),'אלה שני מספרים שונים.']]),'במספרים שליליים, המספר הקרוב יותר ל־0 גדול יותר:<br>'+mxM('−3 > −8'));
+})();
+/* ======================= נושא 2: ארבע פעולות, סדר פעולות, האפס בכפל וחילוק ======================= */
+(function(){const T=2;
+ const sgn=(a,b,op)=>{const r=op==='·'?a*b:a/b;return r;};
+ const mul=[['5 · (−3)',5,-3,'·'],['(−1) · (−1)',-1,-1,'·'],['(−8) · (−2)',-8,-2,'·'],['18 : (−3)',18,-3,':'],['(−12) : (−4)',-12,-4,':'],['(−27) : 3',-27,3,':'],['24 : 6',24,6,':'],
+  [mxF('−27','−3'),-27,-3,':'],['(−5) · (−7)',-5,-7,'·'],['3 · (−4)',3,-4,'·'],['5 · 6',5,6,'·'],[mxF('(−36)','9'),-36,9,':'],['3 · (−2)',3,-2,'·'],['(−100) · 2',-100,2,'·'],['18 : (−3) ',18,-3,':'],['(−5) : (−5)',-5,-5,':'],['(−5) : 5',-5,5,':']];
+ const rule=op=>'כלל הסימנים: סימנים שונים ← תוצאה שלילית; סימנים זהים ← תוצאה חיובית.';
+ mul.forEach((m,i)=>{const [e,a,b,op]=m,r=sgn(a,b,op),ab=Math.abs(r);
+  const diff=(a<0)!==(b<0);
+  mxAdd(T,'mul'+i,'פתרו:<br>'+mxM(e+' = ___'),
+   mxNumOpts({v:r,calc:e+' = '+mxN(r)},[{v:-r,calc:e+' = '+mxN(-r),why:diff?'הסימנים שונים, ולכן התוצאה שלילית.':'הסימנים זהים, ולכן התוצאה חיובית.'},{v:op==='·'?a+b:a-b,calc:'',why:'זו לא פעולת '+(op==='·'?'כפל':'חילוק')+'.'},{v:op==='·'?r+1:ab+2,calc:'',why:'בדקו שוב את החישוב של המספרים עצמם.'}]),
+   mxM(e+' = '+mxN(r))+'<br>'+rule(op)+(i<17?' (מדף ההכנה, שאלה 1)':''),'','sheet');});
+ // multiplication drill (Moodle: תשבץ מספרים, כפל) – similar variants
+ [[-6,7],[-9,-4],[8,-5],[-7,-8],[12,-3],[-11,5]].forEach((p,i)=>{const [a,b]=p,r=a*b,e=mxP(a)+' · '+mxP(b),diff=(a<0)!==(b<0);
+  mxAdd(T,'md'+i,'תשבץ מספרים – כפל: חשבו<br>'+mxM(e+' = ___'),
+   mxNumOpts({v:r,calc:e+' = '+mxN(r)},[{v:-r,calc:e+' = '+mxN(-r),why:diff?'הסימנים שונים, ולכן התוצאה שלילית.':'הסימנים זהים, ולכן התוצאה חיובית.'},{v:a+b,calc:mxP(a)+' + '+mxP(b)+' = '+mxN(a+b),why:'זה חיבור, לא כפל.'}]),
+   mxM(e+' = '+mxN(r))+'<br>'+rule());});
+ const oo=[
+  ['−21 + 3 · (−5)',-36,[['−21 + 3 = −18','−18 · (−5) = 90','קודם כופלים: 3 · (−5) = −15, ורק אחר כך מחברים.'],['−21 + 3 · (−5)','−18 · (−5)','קודם כופלים.']],null],
+ ];
+ const O=[
+  ['−21 + 3 · (−5)',-36,'3 · (−5) = −15 ;  −21 + (−15) = −36',[[-90,'(−21 + 3) · (−5)','חיברתם לפני שכפלתם. כפל קודם לחיבור.'],[36,'','הסימן: (−21) + (−15) הוא שלילי.']]],
+  ['7 · (−8) − (−26)',-30,'7 · (−8) = −56 ;  −56 − (−26) = −56 + 26 = −30',[[-82,'−56 − 26','חיסור של מספר שלילי הוא חיבור.'],[30,'','(−56) + 26 הוא שלילי.']]],
+  ['−5 · 3 + 1',-14,'−15 + 1 = −14',[[-20,'−5 · 4','קודם כופלים, אחר כך מחברים 1.'],[14,'','']]],
+  ['(−20) − 5 · (−3)',-5,'5 · (−3) = −15 ;  −20 − (−15) = −20 + 15 = −5',[[-35,'−20 − 15','חיסור של (−15) הוא חיבור של 15.'],[75,'(−20 − 5) · (−3)',''],[5,'','']]],
+  ['4 · 5 − 26 + 3',-3,'20 − 26 + 3 = −6 + 3 = −3',[[3,'','מ־20 עד 26 חסרים 6, ועוד 3 נותן (−3).'],[-9,'20 − 26 − 3','']]],
+  ['18 : 6 + 10 − 3 · (−2)',19,'3 + 10 − (−6) = 13 + 6 = 19',[[7,'3 + 10 − 6','כפל: 3 · (−2) = −6, וחיסור של (−6) הוא חיבור.'],[-19,'','']]],
+  ['84 − 7 + (−14)',63,'77 + (−14) = 63',[[77,''],[-63,''],[91,'84 − 7 − (−14)']]],
+  ['36 : 6 + 30 : 5 − 2',10,'6 + 6 − 2 = 10',[[-10,''],[14,'6 + 6 + 2']]],
+  ['(−4) + 3 · 2 − (−9) + 4',15,'−4 + 6 + 9 + 4 = 15',[[-3,'−4 + 6 − 9 + 4','חיסור של (−9) הוא חיבור של 9.'],[21,'']]],
+  ['18 − 4 · 3 − (−2)',8,'18 − 12 + 2 = 8',[[4,'18 − 12 − 2','חיסור של (−2) הוא חיבור של 2.'],[44,'(18 − 4) · 3 − (−2)']]],
+  ['36 : (−9) + 3 · 5 − 2',9,'−4 + 15 − 2 = 9',[[-9,''],[13,'']]],
+  ['(−3) + 10 · 4 − 9',28,'−3 + 40 − 9 = 28',[[19,''],[-28,'']]],
+  ['(−15) : 5 · 4',-12,'−3 · 4 = −12',[[-0.9375,'(−15) : 20','כפל וחילוק באותה דרגה, ומבצעים משמאל לימין.'],[12,'']]],
+  ['19 − 9 : 2 − 5 : 5',13.5,'19 − 4.5 − 1 = 13.5',[[4,'','קודם מחלקים.'],[15.5,'']]],
+  [mxF('−9 · (−3) + 5','2 · 4'),4,mxF('27 + 5','8')+' = '+mxF('32','8')+' = 4',[[-4,''],[32,''],[8,'']]],
+  [mxF('−3 · (−7) + 3','−6'),-4,mxF('21 + 3','−6')+' = '+mxF('24','−6')+' = −4',[[4,''],[24,''],[-6,'']]]
+ ];
+ O.forEach((o,i)=>{const [e,r,steps,wr]=o;
+  mxAdd(T,'oo'+i,'פתרו לפי סדר פעולות החשבון:<br>'+mxM(e+' = ___'),
+   mxNumOpts({v:r,calc:''},wr.map(w=>({v:w[0],calc:w[1]||'',why:w[2]||'בדקו שוב את סדר הפעולות ואת הסימנים.'}))),
+   'סדר הפעולות: סוגריים, כפל וחילוק, ואז חיבור וחיסור.<br>'+mxM(steps)+'<br>לכן '+mxM(e+' = '+mxN(r)));});
+ const miss=[
+  ['6 · 0 = ___ − 8',8,'6 · 0 = 0, ולכן ___ − 8 = 0, כלומר ___ = 8',[[0,''],[-8,''],[6,'']]],
+  ['3 : 1 = ___ · 3',1,'3 : 1 = 3, ולכן ___ · 3 = 3, כלומר ___ = 1',[[3,''],[0,''],[9,'']]],
+  ['6 · ___ − 1 = 5',1,'6 · ___ = 6, ולכן ___ = 1',[[6,''],[0,''],[2,'']]],
+  ['5 · (22 − ___) = 5',21,'5 · (22 − ___) = 5 ולכן 22 − ___ = 1, כלומר ___ = 21',[[1,''],[23,''],[17,'']]]
+ ];
+ miss.forEach((m,i)=>mxAdd(T,'ms'+i,'השלימו את המספר החסר כך שהשוויון יהיה נכון:<br>'+mxM(m[0]),
+  mxNumOpts({v:m[1],calc:''},m[3].map(w=>({v:w[0]}))),mxM(m[2])));
+ // fix: missing number answer is m[1]
+ const Z0='0',ZA='מספר אחר (לא 0)',ZU='ביטוי חסר משמעות (אי אפשר לחשב)';
+ const zz=[
+  [mxF('(3 + 1)','(6 − 2 · 3)'),ZU,mxM('6 − 2 · 3 = 6 − 6 = 0')+'<br>מחלקים ב־0, וחילוק ב־0 לא מוגדר.'],
+  [mxF('(8 − 24 : 3)','(4 : 2)'),Z0,mxM('8 − 24 : 3 = 8 − 8 = 0')+' ، '+mxM('4 : 2 = 2')+'<br>'+mxM('0 : 2 = 0')],
+  [mxF('(2 + 10)','(−6 − 2 · 3)'),ZA,mxM('2 + 10 = 12')+' ، '+mxM('−6 − 6 = −12')+'<br>'+mxM('12 : (−12) = −1')],
+  [mxM('(3 + 1) · (6 − 2 · 3)'),Z0,mxM('4 · (6 − 6) = 4 · 0 = 0')+'<br>כל מספר כפול 0 שווה 0.'],
+  [mxF('(4 : 2)','(8 − 24 : 3)'),ZU,mxM('8 − 24 : 3 = 0')+'<br>'+mxM('2 : 0')+' – חילוק ב־0 לא מוגדר.'],
+  [mxM('(4 : 2) · (6 − 24 : 3)'),ZA,mxM('2 · (6 − 8) = 2 · (−2) = −4')]
+ ];
+ const zwhy={};zwhy[Z0]='התוצאה היא 0.';zwhy[ZA]='התוצאה היא מספר שאינו 0.';zwhy[ZU]='יש כאן חילוק ב־0, והביטוי חסר משמעות.';
+ zz.forEach((z,i)=>{const opts=[Z0,ZA,ZU].map(t=>({h:t,ok:t===z[1],why:t===z[1]?'':zwhy[t]+' כאן: '+zwhy[z[1]]}));
+  mxAdd(T,'z'+i,'התאימו לתרגיל: 0, מספר אחר, או ביטוי חסר משמעות?<br>'+z[0].replace(' ، ','&nbsp;&nbsp;'),mxSh(opts),'אם המכנה שווה 0 – הביטוי חסר משמעות. אם המונה 0 והמכנה לא 0 – התוצאה 0.<br>'+z[2].replace(' ، ','&nbsp;&nbsp;'));});
+})();
+/* ======================= נושא 3: שאלות מילוליות ======================= */
+(function(){const T=3;
+ const W=(id,q,ans,c,why)=>mxAdd(T,id,q,mxNumOpts(ans,c),why);
+ W('q1','מטוס ניסוי טס בגובה רב, שבו הטמפרטורה מחוץ למטוס היא (−55)°C. המטוס נכנס לאזור של זרמי אוויר חמים, והטמפרטורה החיצונית עלתה ב־12°. מהי הטמפרטורה מחוץ למטוס לאחר שעלו?',
+  {v:-43,calc:'(−55) + 12 = −43'},[{v:-67,calc:'(−55) − 12',why:'הטמפרטורה עלתה, ולכן מוסיפים.'},{v:43,why:'הטמפרטורה נשארת מתחת לאפס.'}],'עלייה = חיבור:<br>'+mxM('(−55) + 12 = −43'));
+ W('q2','צוללת מחקר שטה בעומק של (−250) מטרים. היא עלתה 80 מטרים והגיעה לספינת מחקר. באיזה עומק נמצאת הצוללת עכשיו?',
+  {v:-170,calc:'(−250) + 80 = −170'},[{v:-330,calc:'(−250) + (−80)',why:'עלייה היא הוספה של מספר חיובי.'},{v:170,why:'הצוללת עדיין מתחת לפני המים.'}],'עלייה מקרבת לפני המים:<br>'+mxM('(−250) + 80 = −170'));
+ W('q2b','צוללת עלתה 80 מטרים והגיעה לספינה שנמצאת בגובה (+20) מטרים. מאיזה עומק התחילה הצוללת?',
+  {v:-60,calc:'20 − 80 = −60'},[{v:100,calc:'20 + 80',why:'אם עלתה, התחילה נמוך יותר.'},{v:60,why:'ההתחלה מתחת לפני המים.'}],'הולכים אחורה מהסוף:<br>'+mxM('20 − 80 = −60'));
+ W('q3','בחשבון הבנק של רינת 1,200 ש"ח. בחשבון הבנק של שלמית (−600) ש"ח. כמה כסף צריכה שלמית להכניס לחשבון שלה, כדי שישווה לזה של רינת?',
+  {v:1800,calc:'1,200 − (−600) = 1,800'},[{v:600,why:'600 רק מאפסים את החוב.'},{v:1200,why:'צריך גם לכסות את החוב של 600.'}],'מכסים את החוב ומוסיפים 1,200:<br>'+mxM('600 + 1,200 = 1,800'));
+ W('q4','לפי טבלת היישובים: ארבל בגובה (+47) מטרים, ונאות הכיכר בגובה (−354) מטרים. בכמה מטרים גבוה ארבל מנאות הכיכר?',
+  {v:401,calc:'47 − (−354) = 401'},[{v:307,calc:'354 − 47',why:'מוסיפים את שני המרחקים מפני הים.'},{v:354,why:'חסרים 47 המטרים שמעל פני הים.'}],'הפרש גבהים:<br>'+mxM('47 − (−354) = 401'));
+ W('v1','בבוקר הייתה הטמפרטורה (−4)°C. עד הצהריים היא עלתה ב־9°. מה הייתה הטמפרטורה בצהריים?',
+  {v:5,calc:'(−4) + 9 = 5'},[{v:-13,calc:'(−4) − 9',why:'עלייה היא חיבור.'},{v:-5,why:'מ־(−4) עולים 4 מעלות עד 0, ועוד 5.'}],mxM('(−4) + 9 = 5'));
+ W('v2','צוללן צלל לעומק של (−18) מטרים, ואחר כך ירד עוד 7 מטרים. באיזה עומק הוא נמצא?',
+  {v:-25,calc:'(−18) + (−7) = −25'},[{v:-11,calc:'(−18) + 7',why:'ירידה מרחיקה מפני המים, ולכן העומק שלילי יותר.'},{v:25,why:'עומק מתחת לפני המים הוא שלילי.'}],'ירידה = הוספת מספר שלילי:<br>'+mxM('(−18) + (−7) = −25'));
+ W('v3','בחשבון הבנק של דנה היו 350 ש"ח. היא שילמה בכרטיס האשראי 500 ש"ח. מהי היתרה בחשבון עכשיו?',
+  {v:-150,calc:'350 − 500 = −150'},[{v:150,why:'היא הוציאה יותר ממה שהיה לה, ולכן היתרה שלילית (חוב).'},{v:850,why:'תשלום מקטין את היתרה.'}],'תשלום = חיסור:<br>'+mxM('350 − 500 = −150'));
+ W('v4','מעלית נמצאת בקומה (−2) (חניון). היא עלתה 6 קומות. באיזו קומה היא נמצאת?',
+  {v:4,calc:'(−2) + 6 = 4'},[{v:-8,why:'עלייה היא חיבור.'},{v:8,why:'שתי קומות מתוך השש מובילות לקומת הקרקע 0.'}],mxM('(−2) + 6 = 4'));
+ W('v5','הטמפרטורה בלילה הייתה (−9)°C, ובצהריים (+6)°C. בכמה מעלות עלתה הטמפרטורה?',
+  {v:15,calc:'6 − (−9) = 15'},[{v:3,calc:'9 − 6',why:'מחברים את המרחקים משני צדי האפס.'},{v:-15,why:'עלייה היא שינוי חיובי.'}],'הפרש טמפרטורות:<br>'+mxM('6 − (−9) = 6 + 9 = 15'));
+})();
+/* ======================= נושא 4: מערכת צירים מלאה, צורות, שיעורי נקודות, שטח והיקף ======================= */
+(function(){const T=4;
+ const pt=(x,y)=>'('+mxN(x)+' , '+mxN(y)+')';
+ const pOpts=(ok,wrong,why)=>mxTxtOpts(mxM(pt(ok[0],ok[1])),why,wrong.map(w=>[mxM(pt(w[0][0],w[0][1])),w[1]]));
+ const rect=(A,B,C,D,xr,yr,extra)=>MXS.plane(Object.assign({xr,yr,poly:[{p:[A,B,C,D]}],pts:[{x:A[0],y:A[1],l:'A'},{x:B[0],y:B[1],l:'B',dx:-16},{x:C[0],y:C[1],l:'C',dx:-16,dy:16},{x:D[0],y:D[1],l:'D',dy:16}].filter(p=>p.l)},extra||{}));
+ // Q1
+ const f1=MXS.plane({xr:[-5,5],yr:[-4,4],pts:[{x:-2,y:1.5,l:'A'},{x:1,y:-2.5,l:'B',dy:16},{x:2.5,y:0.5,l:'C'}]});
+ mxAdd(T,'q1a','מהם שיעורי הנקודה B?',pOpts([1,-2.5],[[[1,2.5],'הנקודה B נמצאת מתחת לציר x, ולכן שיעור y שלילי.'],[[-2.5,1],'החלפתם בין x ל־y. קודם קוראים את x (ימינה או שמאלה), ואחר כך את y.'],[[-1,-2.5],'B נמצאת מימין לציר y.']],'B נמצאת יחידה אחת מימין לראשית, ו־2.5 יחידות מתחת לציר x:<br>'+mxM('B '+pt(1,-2.5))),f1);
+ mxAdd(T,'q1b','מסמנים את D, הנקודה הנגדית ל־B '+mxM(pt(1,-2.5))+'ביחס לציר x. מהם שיעורי D?',pOpts([1,2.5],[[[1,-2.5],'זו הנקודה B עצמה.'],[[-1,-2.5],'זה שיקוף ביחס לציר y, לא לציר x.'],[[-1,2.5],'שיקוף ביחס לציר x משאיר את x כמו שהוא.']],'שיקוף ביחס לציר x: x נשאר, ו־y מחליף סימן:<br>'+mxM('D '+pt(1,2.5))),f1);
+ mxAdd(T,'q1c','מסמנים את הנקודה הנגדית ל־A '+mxM(pt(-2,1.5))+'ביחס לציר y. מהם שיעוריה?',pOpts([2,1.5],[[[-2,-1.5],'זה שיקוף ביחס לציר x.'],[[2,-1.5],'שיקוף ביחס לציר y משאיר את y כמו שהוא.'],[[-2,1.5],'זו הנקודה A עצמה.']],'שיקוף ביחס לציר y: y נשאר, ו־x מחליף סימן:<br>'+mxM(pt(2,1.5))),f1);
+ mxAdd(T,'q1d','מסמנים את הנקודה הנגדית ל־C '+mxM(pt(2.5,0.5))+'ביחס לציר y. מהם שיעוריה?',pOpts([-2.5,0.5],[[[2.5,-0.5],'זה שיקוף ביחס לציר x.'],[[-2.5,-0.5],'שיקוף ביחס לציר y משנה רק את הסימן של x.']],'שיקוף ביחס לציר y מחליף את הסימן של x:<br>'+mxM(pt(-2.5,0.5))),f1);
+ // Q2 rectangle A(-2,3) B(3,3) C(3,-2)
+ const f2=rect([-2,3],[3,3],[3,-2],[-2,-2],[-4,5],[-4,5]);
+ mxAdd(T,'q2a','נתון מלבן ABCD במערכת הצירים: '+mxM('A '+pt(-2,3)+' , B '+pt(3,3)+' , C '+pt(3,-2))+'מהם שיעורי הקודקוד D?',pOpts([-2,-2],[[[2,-3],'D נמצא מתחת ל־A, ולכן x שלו כמו של A, ו־y כמו של C.'],[[-3,2],''],[[-2,3],'זו הנקודה A.']],'D נמצא מתחת ל־A (אותו x) ומשמאל ל־C (אותו y):<br>'+mxM('D '+pt(-2,-2))),f2);
+ mxAdd(T,'q2b','במלבן ABCD: '+mxM('A '+pt(-2,3)+' , B '+pt(3,3))+'מה אורך הצלע AB?',mxNumOpts({v:5,calc:'3 − (−2) = 5'},[{v:1,calc:'3 + (−2) = 1',why:'אורך הוא המרחק בין שיעורי x, כלומר מחסרים.'},{v:6,why:'סופרים את היחידות מ־(−2) עד 3: יש 5.'}]),'AB אופקי, ולכן האורך הוא ההפרש בין שיעורי x:<br>'+mxM('3 − (−2) = 5'),f2);
+ mxAdd(T,'q2c','במלבן ABCD: '+mxM('A '+pt(-2,3)+' , B '+pt(3,3)+' , C '+pt(3,-2))+'מה היקף המלבן?',mxNumOpts({v:20,calc:'4 · 5 = 20'},[{v:25,calc:'5 · 5 = 25',why:'זה השטח. היקף הוא סכום כל הצלעות.'},{v:10,calc:'5 + 5',why:'במלבן יש 4 צלעות.'}]),'הצלע AB היא 5, וגם BC:<br>'+mxM('3 − (−2) = 5')+'<br>המלבן הוא ריבוע, וההיקף:<br>'+mxM('4 · 5 = 20'),f2);
+ mxAdd(T,'q2d','במלבן ABCD: '+mxM('A '+pt(-2,3)+' , B '+pt(3,3)+' , C '+pt(3,-2))+'מה שטח המלבן?',mxNumOpts({v:25,calc:'5 · 5 = 25'},[{v:20,calc:'4 · 5 = 20',why:'זה ההיקף. שטח הוא מכפלת הצלעות.'},{v:10,why:'שטח = אורך × רוחב.'}]),'אורך 5 ורוחב 5:<br>'+mxM('5 · 5 = 25'),f2);
+ // Q3 triangle A(-5,-2) B(3,-2) C(-5,3)
+ const f3=MXS.plane({xr:[-7,5],yr:[-4,5],poly:[{p:[[-5,-2],[3,-2],[-5,3]],c:'#dcfce7',s:'#16a34a'}],pts:[{x:-5,y:-2,l:'A',dx:-16,dy:16},{x:3,y:-2,l:'B',dy:16},{x:-5,y:3,l:'C',dx:-16}]});
+ mxAdd(T,'q3a','נתון משולש ישר זווית ABC. מהם שיעורי הנקודה B?',pOpts([3,-2],[[[-2,3],'החלפתם בין x ל־y.'],[[3,2],'B נמצאת מתחת לציר x.'],[[-3,-2],'B מימין לציר y.']],'B נמצאת 3 יחידות מימין לראשית ו־2 יחידות מתחת לציר x:<br>'+mxM('B '+pt(3,-2))),f3);
+ mxAdd(T,'q3b','במשולש ABC: '+mxM('A '+pt(-5,-2)+' , B '+pt(3,-2)+' , C '+pt(-5,3))+'מה אורך הצלע AB?',mxNumOpts({v:8,calc:'3 − (−5) = 8'},[{v:2,calc:'3 + (−5)',why:'מרחק הוא הפרש, ומחסרים מספר שלילי.'},{v:5,calc:'3 − (−2)',why:'AB אופקי, ולכן משווים את שיעורי x בלבד.'}]),'AB אופקי (אותו y):<br>'+mxM('AB = 3 − (−5) = 8'),f3);
+ mxAdd(T,'q3c','במשולש ABC: '+mxM('A '+pt(-5,-2)+' , B '+pt(3,-2)+' , C '+pt(-5,3))+'מה אורך הצלע AC?',mxNumOpts({v:5,calc:'3 − (−2) = 5'},[{v:1,calc:'3 + (−2)',why:'מחסרים את שיעורי y.'},{v:8,why:'זה אורך AB.'}]),'AC אנכי (אותו x):<br>'+mxM('AC = 3 − (−2) = 5'),f3);
+ mxAdd(T,'q3d','במשולש ישר הזווית ABC: '+mxM('AB = 8 , AC = 5')+'מה שטח המשולש?',mxNumOpts({v:20,calc:mxF('8 · 5','2')+' = 20'},[{v:40,calc:'8 · 5 = 40',why:'זה שטח המלבן. שטח משולש הוא חצי מזה.'},{v:13,calc:'8 + 5',why:'שטח הוא מכפלה, לא סכום.'}]),'שטח משולש ישר זווית = חצי מכפלת הניצבים:<br>'+mxM('S = ')+mxF('8 · 5','2')+' = 20',f3);
+ // Q4 A(-3,-2) B(5,-2) area 28
+ const f4=MXS.plane({xr:[-5,7],yr:[-7,4],segs:[[[-3,-2],[5,-2]]],pts:[{x:-3,y:-2,l:'A',dy:16},{x:5,y:-2,l:'B',dy:16}]});
+ mxAdd(T,'q4a','נתון מלבן ABCD ששטחו 28. '+mxM('A '+pt(-3,-2)+' , B '+pt(5,-2))+'מה אורך הצלע BC?',mxNumOpts({v:3.5,calc:mxF('28','8')+' = 3.5'},[{v:8,why:'זה אורך AB.'},{v:20,calc:'28 − 8',why:'צלע = שטח חלקי הצלע השנייה.'},{v:7,why:''}]),'קודם AB:<br>'+mxM('AB = 5 − (−3) = 8')+'<br>ואז:<br>'+mxM('BC = ')+mxF('28','8')+' = 3.5',f4);
+ mxAdd(T,'q4b','מלבן ABCD ששטחו 28, '+mxM('A '+pt(-3,-2)+' , B '+pt(5,-2))+'ולכן '+mxM('BC = 3.5')+'אילו שיעורים יכולים להיות ל־C ול־D?',
+  mxTxtOpts(mxM('C (5 , 1.5) , D (−3 , 1.5)')+'<br>או<br>'+mxM('C (5 , −5.5) , D (−3 , −5.5)'),'C ו־D יכולים להיות 3.5 יחידות מעל AB או 3.5 יחידות מתחתיה.',
+   [[mxM('C (5 , 1.5) , D (−3 , 1.5)')+' בלבד','יש אפשרות נוספת: המלבן יכול להיות מתחת ל־AB.'],[mxM('C (5 , 26) , D (−3 , 26)'),'26 זה 28 − 2, ולא קשור לגובה 3.5.'],[mxM('C (8.5 , −2) , D (−6.5 , −2)'),'C ו־D נמצאים מעל או מתחת ל־AB, לא על אותו קו אופקי.']]),
+  'מעל AB:<br>'+mxM('−2 + 3.5 = 1.5')+'<br>מתחת ל־AB:<br>'+mxM('−2 − 3.5 = −5.5'),f4);
+ mxAdd(T,'q4c','מלבן ABCD ששטחו 28 על הצלע AB. למה יש יותר מאפשרות אחת לקודקודים C ו־D?',
+  mxTxtOpts('כי C ו־D יכולים להיות מעל הצלע AB או מתחתיה','הגובה 3.5 יכול להימדד כלפי מעלה או כלפי מטה, ולכן יש שני מלבנים אפשריים.',
+   [['כי השטח 28 הוא מספר זוגי','הזוגיות לא קובעת. הסיבה היא שיש שני כיוונים לבנות את הגובה.'],['כי אפשר להחליף בין A ל־B','החלפה בין A ל־B לא משנה את המלבן.']]),'לכל צלע AB יש שני מלבנים עם אותו שטח: אחד מעליה ואחד מתחתיה.',f4);
+ mxAdd(T,'q4d','מלבן ABCD ששטחו 28, '+mxM('AB = 8 , BC = 3.5')+'מה היקף המלבן?',mxNumOpts({v:23,calc:'2 · (8 + 3.5) = 23'},[{v:11.5,calc:'8 + 3.5',why:'זה חצי היקף.'},{v:28,why:'זה השטח.'}]),'היקף מלבן:<br>'+mxM('P = 2 · (8 + 3.5) = 2 · 11.5 = 23'));
+ // Q5 A(7,1) C(-6,-4)
+ const f5=rect([7,1],[7,-4],[-6,-4],[-6,1],[-8,9],[-6,3]);
+ mxAdd(T,'q5a','מלבן ABCD שצלעותיו מקבילות לצירים. '+mxM('A '+pt(7,1)+' , C '+pt(-6,-4))+'A ו־C קודקודים נגדיים. מהם שיעורי B (מימין למטה)?',pOpts([7,-4],[[[-6,1],'זו הנקודה D, משמאל למעלה.'],[[-4,7],'החלפתם בין x ל־y.'],[[7,4],'B נמצא מתחת ל־A.']],'B נמצא מתחת ל־A (אותו x = 7) ובגובה של C (אותו y = −4):<br>'+mxM('B '+pt(7,-4))),f5);
+ mxAdd(T,'q5b','מלבן ABCD: '+mxM('A '+pt(7,1)+' , C '+pt(-6,-4))+'מהם שיעורי D (משמאל למעלה)?',pOpts([-6,1],[[[7,-4],'זו הנקודה B.'],[[-6,-4],'זו הנקודה C.'],[[1,-6],'']],'D נמצא משמאל ל־A (אותו y = 1) ומעל C (אותו x = −6):<br>'+mxM('D '+pt(-6,1))),f5);
+ mxAdd(T,'q5c','מלבן ABCD: '+mxM('A '+pt(7,1)+' , B '+pt(7,-4)+' , D '+pt(-6,1))+'מה אורך הצלע AD?',mxNumOpts({v:13,calc:'7 − (−6) = 13'},[{v:1,calc:'7 + (−6)',why:'מרחק: מחסרים, וחיסור של שלילי הוא חיבור.'},{v:5,why:'זה אורך AB.'}]),'AD אופקי:<br>'+mxM('AD = 7 − (−6) = 13'),f5);
+ mxAdd(T,'q5d','מלבן ABCD: '+mxM('A '+pt(7,1)+' , B '+pt(7,-4))+'מה אורך הצלע AB?',mxNumOpts({v:5,calc:'1 − (−4) = 5'},[{v:3,calc:'1 + (−4)',why:'מחסרים את שיעורי y.'},{v:13,why:'זה אורך AD.'}]),'AB אנכי:<br>'+mxM('AB = 1 − (−4) = 5'),f5);
+ mxAdd(T,'q5e','מלבן ABCD שבו '+mxM('AB = 5 , AD = 13')+'מה היקף המלבן?',mxNumOpts({v:36,calc:'2 · (5 + 13) = 36'},[{v:18,calc:'5 + 13',why:'זה חצי היקף.'},{v:65,why:'זה השטח.'}]),mxM('P = 2 · (5 + 13) = 36'),f5);
+ mxAdd(T,'q5f','מלבן ABCD שבו '+mxM('AB = 5 , AD = 13')+'מה שטח המלבן?',mxNumOpts({v:65,calc:'5 · 13 = 65'},[{v:36,why:'זה ההיקף.'},{v:18,why:'שטח הוא מכפלה.'}]),mxM('S = 5 · 13 = 65'),f5);
+ mxAdd(T,'q5g','מלבן ABCD ששטחו 65. מה שטח המשולש ABC?',mxNumOpts({v:32.5,calc:mxF('65','2')+' = 32.5'},[{v:65,why:'האלכסון AC מחלק את המלבן לשני משולשים שווים.'},{v:130,why:'המשולש קטן מהמלבן.'}]),'האלכסון מחלק את המלבן לשני משולשים שווי שטח:<br>'+mxM('S = ')+mxF('65','2')+' = 32.5',f5);
+ // Q6 A(2,-3) B(-6,-3)
+ const f6=MXS.plane({xr:[-8,4],yr:[-10,5],segs:[[[-6,-3],[2,-3]]],pts:[{x:2,y:-3,l:'A',dy:16},{x:-6,y:-3,l:'B',dy:16}]});
+ mxAdd(T,'q6a','נתונות הנקודות '+mxM('A '+pt(2,-3)+' , B '+pt(-6,-3))+'מה אורך הקטע AB?',mxNumOpts({v:8,calc:'2 − (−6) = 8'},[{v:4,calc:'2 + (−6)',why:'מרחק הוא הפרש: 2 − (−6) = 8.'},{v:-8,why:'אורך הוא תמיד חיובי.'}]),'AB אופקי, ובלי לספור משבצות – לפי ההפרש:<br>'+mxM('AB = 2 − (−6) = 8'),f6);
+ mxAdd(T,'q6b','ABCD מלבן ששטחו 48, '+mxM('A '+pt(2,-3)+' , B '+pt(-6,-3))+'אילו שיעורים יכולים להיות ל־C ול־D?',
+  mxTxtOpts(mxM('C (2 , 3) , D (−6 , 3)')+'<br>או<br>'+mxM('C (2 , −9) , D (−6 , −9)'),'הגובה הוא '+mxM(mxF('48','8')+' = 6')+', ולכן מוסיפים או מחסרים 6 מ־(−3).',
+   [[mxM('C (2 , 45) , D (−6 , 45)'),'הגובה הוא 48 : 8 = 6, לא 48.'],[mxM('C (2 , 3) , D (−6 , 3)')+' בלבד','יש גם אפשרות מתחת ל־AB.'],[mxM('C (8 , −3) , D (0 , −3)'),'C ו־D נמצאים מעל או מתחת ל־A ו־B.']]),
+  mxM('AB = 8')+'<br>'+mxM('h = ')+mxF('48','8')+' = 6<br>למעלה: '+mxM('−3 + 6 = 3')+'<br>למטה: '+mxM('−3 − 6 = −9'),f6);
+ mxAdd(T,'q6c','מלבן ABCD שבו '+mxM('AB = 8')+'והגובה 6. מה היקף המלבן?',mxNumOpts({v:28,calc:'2 · (8 + 6) = 28'},[{v:14,calc:'8 + 6',why:'זה חצי היקף.'},{v:48,why:'זה השטח.'}]),mxM('P = 2 · (8 + 6) = 28'));
+ // Q7 open-ended -> multiple choice
+ mxAdd(T,'q7','מלבן שהיקפו 18. אילו אורכי צלעות אפשריים, ומה השטח של מלבן כזה?',
+  mxTxtOpts('צלעות 4 ו־5, שטח 20','חצי ההיקף הוא 9, ו־4 + 5 = 9. השטח: 4 · 5 = 20.',
+   [['צלעות 4 ו־5, שטח 18','18 הוא ההיקף. השטח הוא 4 · 5 = 20.'],['צלעות 6 ו־6, שטח 36','6 + 6 = 12, ולכן ההיקף 24, לא 18.'],['צלעות 3 ו־6, שטח 9','3 + 6 = 9, זה נכון, אבל השטח הוא 3 · 6 = 18, לא 9.']]),
+  'סכום האורך והרוחב הוא חצי ההיקף:<br>'+mxM('18 : 2 = 9')+'<br>למשל 4 + 5 = 9, והשטח:<br>'+mxM('4 · 5 = 20'));
+ // distance without grid (Moodle 5) – similar variants, no grid
+ const nog=(pts,xr,yr)=>MXS.plane({xr,yr,grid:false,pts,ticks:pts.flatMap(p=>[{x:p.x},{y:p.y}])});
+ const dl=(id,ax,ay,bx,by,extra)=>{const horiz=ay===by,d=horiz?Math.abs(bx-ax):Math.abs(by-ay),e=horiz?mxN(Math.max(ax,bx))+' − '+mxP(Math.min(ax,bx)):mxN(Math.max(ay,by))+' − '+mxP(Math.min(ay,by));
+  const f=nog([{x:ax,y:ay,l:'A',dy:ay>=0?-8:18},{x:bx,y:by,l:'B',dy:by>=0?-8:18}],[Math.min(-2,ax,bx)-1,Math.max(2,ax,bx)+1],[Math.min(-2,ay,by)-1,Math.max(2,ay,by)+1]);
+  mxAdd(T,'dl'+id,'במערכת הצירים (ללא סריג) נתונות הנקודות '+mxM('A '+pt(ax,ay)+' , B '+pt(bx,by))+'מה המרחק בין A ל־B?',
+   mxNumOpts({v:d,calc:e+' = '+d},[{v:horiz?bx+ax:by+ay,calc:'',why:'מרחק הוא הפרש בין השיעורים, לא סכום.'},{v:-d,why:'מרחק תמיד חיובי.'},{v:d+1,why:'בדקו את החישוב.'}]),
+   (horiz?'לשתי הנקודות אותו שיעור y, ולכן מחסרים את שיעורי x':'לשתי הנקודות אותו שיעור x, ולכן מחסרים את שיעורי y')+', מהגדול לקטן:<br>'+mxM(e+' = '+d)+(extra||''),f);};
+ dl('1',-4,3,5,3);dl('2',2,-7,2,4);dl('3',-6,-2,-6,-9);dl('4',-8,5,3,5);dl('5',7,-5,7,6);dl('6',-3,-4,6,-4);
+ // rectangle + triangle (Moodle 4) – similar variant
+ const f7=MXS.plane({xr:[-6,6],yr:[-4,6],poly:[{p:[[-4,-2],[4,-2],[4,3],[-4,3]]},{p:[[-4,-2],[4,-2],[-4,3]],c:'#fef3c7',s:'#d97706'}],pts:[{x:-4,y:-2,l:'A',dy:16,dx:-14},{x:4,y:-2,l:'B',dy:16},{x:4,y:3,l:'C'},{x:-4,y:3,l:'D',dx:-14}]});
+ mxAdd(T,'rt1','נתון מלבן ABCD: '+mxM('A '+pt(-4,-2)+' , B '+pt(4,-2)+' , C '+pt(4,3)+' , D '+pt(-4,3))+'מעבירים את האלכסון AC. מה שטח המשולש ABC?',
+  mxNumOpts({v:20,calc:mxF('8 · 5','2')+' = 20'},[{v:40,calc:'8 · 5 = 40',why:'זה שטח המלבן. האלכסון מחלק אותו לשני משולשים שווים.'},{v:26,calc:'2 · (8 + 5)',why:'זה ההיקף.'}]),
+  'צלעות המלבן:<br>'+mxM('AB = 4 − (−4) = 8')+'<br>'+mxM('BC = 3 − (−2) = 5')+'<br>שטח המלבן 40, והמשולש הוא חצי ממנו:<br>'+mxM('S = ')+mxF('8 · 5','2')+' = 20',f7);
+})();
+/* ======================= נושא 5: זוויות – צמודות, קודקודיות, חוצה זווית ======================= */
+(function(){const T=5;
+ const ADJ='זוויות צמודות',VER='זוויות קודקודיות',OTH='סוג אחר';
+ const clsWhy={};clsWhy[ADJ]='הן צמודות: יש להן קודקוד משותף ושוק משותפת, ושתי השוקיים האחרות נמצאות על ישר אחד (ולכן הסכום שלהן 180°).';
+ clsWhy[VER]='הן קודקודיות: הן נוצרות בין שני ישרים נחתכים, ונמצאות זו מול זו.';
+ clsWhy[OTH]='זה סוג אחר: הן לא נמצאות זו מול זו, והשוקיים החיצוניות שלהן לא נמצאות על ישר אחד.';
+ const cls=(id,fig,ans,note)=>mxAdd(T,id,'ציינו לגבי הזוויות α ו־β: האם הן זוויות צמודות, זוויות קודקודיות, או סוג אחר?',
+  mxSh([ADJ,VER,OTH].map(t=>({h:t,ok:t===ans,why:t===ans?'':clsWhy[ans]}))),clsWhy[ans]+(note?'<br>'+note:''),fig,'sheet');
+ cls('q1a',mxAngFig([25,155],{25:'α',155:'β'}),VER,'α מימין ו־β משמאל, זו מול זו.');
+ cls('q1b',mxAngFig([60,120],{60:'α',240:'β'}),VER,'α למעלה ו־β למטה, זו מול זו.');
+ cls('q1c',mxAngFig([],{'0':'α','60':'β'},[{ray:true,a:0},{ray:true,a:60},{ray:true,a:120}]),OTH,'הן צמודות זו לזו, אבל השוק המשותפת לא ממשיכה לצד השני, ולכן הן לא צמודות ולא קודקודיות.');
+ cls('q1d',mxAngFig([65,115],{25:'α',205:'β'}),VER,'α למעלה מימין ו־β למטה משמאל, זו מול זו.');
+ cls('q1e',mxAngFig([0,100],{10:'β',190:'α'}),VER,'הישרים מאונכים, ו־α ו־β זו מול זו.');
+ cls('q1f',mxAngFig([0,90],{45:'β',135:'α'}),ADJ,'α ו־β נמצאות זו ליד זו על ישר אחד, ולכן הסכום שלהן 180°.');
+ // Q2 two lines AE, BK crossing at O: A upper-left, B upper, E lower-right, K lower
+ const f2=mxAngFig([125,85],{125:'A',85:'B',305:'E',265:'K'},[]).replace(/font-style="italic"/g,'');
+ const lab2=mxAngFig([125,85],{105:'∠AOB',285:'∠KOE',65:'∠BOE',245:'∠AOK'},[{end:'A',a:125},{end:'B',a:85},{end:'E',a:305},{end:'K',a:265}]);
+ const ang=s=>'∠'+s;
+ const pick=(id,q,ok,wrong,why,fig)=>mxAdd(T,id,q,mxTxtOpts(ang(ok),'',wrong.map(w=>[ang(w[0]),w[1]])),why,fig,'sheet');
+ pick('q2a','שני ישרים, AE ו־BK, נחתכים בנקודה O. איזו זווית קודקודית לזווית '+mxM('∠AOB')+'?', 'KOE',[['BOE','∠BOE נמצאת ליד ∠AOB, ולכן היא צמודה לה ולא קודקודית.'],['AOK','∠AOK נמצאת ליד ∠AOB, ולכן היא צמודה לה.']],
+  'זוויות קודקודיות נמצאות זו מול זו. מול ∠AOB נמצאת הזווית שבין ההמשכים של OA ושל OB, כלומר בין OK ו־OE:<br>'+mxM('∠KOE'),lab2);
+ pick('q2b','שני ישרים, AE ו־BK, נחתכים בנקודה O. איזו זווית צמודה לזווית '+mxM('∠AOB')+'?', 'BOE',[['KOE','∠KOE נמצאת מול ∠AOB, ולכן היא קודקודית לה.'],['AOB','זו אותה זווית.']],'זווית צמודה נמצאת ליד הזווית, על אותו ישר. ליד ∠AOB נמצאות ∠BOE ו־∠AOK.',lab2);
+ pick('q2c','שני ישרים, AE ו־BK, נחתכים בנקודה O. איזו זווית קודקודית לזווית '+mxM('∠AOK')+'?', 'BOE',[['AOB','∠AOB צמודה ל־∠AOK.'],['KOE','∠KOE צמודה ל־∠AOK.']],'מול ∠AOK נמצאת ∠BOE.',lab2);
+ pick('q2d','שני ישרים, AE ו־BK, נחתכים בנקודה O. איזו זווית צמודה לזווית '+mxM('∠AOK')+'?', 'KOE',[['BOE','∠BOE נמצאת מול ∠AOK, ולכן היא קודקודית לה.']], 'ליד ∠AOK נמצאות ∠AOB ו־∠KOE.',lab2);
+ // Q3
+ const deg=n=>n+'°';
+ const f3a=mxAngFig([70,110],{70:'40°',110:'γ',250:'β',290:'α'});
+ mxAdd(T,'q3a','שני ישרים נחתכים. בציור 40° למעלה. חשבו את β.',
+  mxNumOpts({v:40,calc:'β = 40°'},[{v:140,calc:'180° − 40° = 140°',why:'140° היא זווית צמודה ל־40°. β נמצאת מולה, ולכן היא קודקודית ושווה לה.'},{v:50,why:''}]),
+  'β נמצאת מול 40°, כלומר הן זוויות קודקודיות, וזוויות קודקודיות שוות:<br>'+mxM('β = 40°'),f3a,'sheet');
+ mxAdd(T,'q3b','שני ישרים נחתכים. בציור 40° למעלה, ו־α ו־γ לידה. חשבו את α.',
+  mxNumOpts({v:140,calc:'180° − 40° = 140°'},[{v:40,why:'40° נמצאת מול β, אבל α צמודה ל־40°.'},{v:320,why:''}]),
+  'α צמודה ל־40°, וזוויות צמודות משלימות ל־180°:<br>'+mxM('α = 180° − 40° = 140°')+'<br>וגם γ = 140°.',f3a,'sheet');
+ const f3b=mxAngFig([30,150],{30:'α',150:'β',210:'γ',330:'100°'});
+ mxAdd(T,'q3c','שני ישרים נחתכים. בציור 100° מימין, β משמאל, α למעלה ו־γ למטה. חשבו את β.',
+  mxNumOpts({v:100,calc:'β = 100°'},[{v:80,calc:'180° − 100° = 80°',why:'80° היא הזווית הצמודה ל־100°. β נמצאת מול 100°, ולכן היא קודקודית ושווה לה.'}]),
+  'β קודקודית ל־100°:<br>'+mxM('β = 100°'),f3b,'sheet');
+ mxAdd(T,'q3d','שני ישרים נחתכים. בציור 100° מימין, α למעלה. חשבו את α.',
+  mxNumOpts({v:80,calc:'180° − 100° = 80°'},[{v:100,why:'α צמודה ל־100°, לא קודקודית לה.'},{v:280,why:''}]),
+  'α צמודה ל־100°:<br>'+mxM('α = γ = 180° − 100° = 80°'),f3b,'sheet');
+ const f3c=mxAngFig([45,135],{45:'90°',135:'α',225:'β',315:'γ'});
+ mxAdd(T,'q3e','שני ישרים נחתכים. בציור זווית של 90° מימין, α למעלה, β משמאל ו־γ למטה. חשבו את α ואת β.',
+  mxTxtOpts(mxM('α = 90° , β = 90°'),'כל הזוויות סביב נקודת החיתוך שוות ל־90°, כי הצמודות משלימות ל־180° והקודקודיות שוות.',
+   [[mxM('α = 90° , β = 180°'),'β קודקודית ל־90°, ולכן גם היא 90°.'],[mxM('α = 45° , β = 90°'),'α צמודה ל־90°: 180° − 90° = 90°.'],[mxM('α = 180° , β = 90°'),'α לא יכולה להיות 180°, כי היא צמודה לזווית של 90°.']]),
+  mxM('α = 180° − 90° = 90°')+'<br>'+mxM('β = 90°')+' (קודקודית ל־90°)',f3c,'sheet');
+ // Q4
+ const f4a=mxAngFig([75,105,0],{75:'α',105:'β',180:'γ',255:'δ',285:'70°'});
+ mxAdd(T,'q4a','שני ישרים נחתכים עם ישר אופקי. בציור: 70° למטה מימין, α למעלה מימין, β למעלה משמאל, γ משמאל, δ למטה. חשבו את β.',
+  mxNumOpts({v:70,calc:'β = 70°'},[{v:110,calc:'180° − 70° = 110°',why:'110° היא זווית צמודה ל־70°. β נמצאת מול 70°, ולכן היא קודקודית.'}]),
+  'β קודקודית ל־70°:<br>'+mxM('β = 70°')+'<br>ואילו α, γ ו־δ צמודות ל־70° ולכן כל אחת מהן:<br>'+mxM('180° − 70° = 110°'),f4a,'sheet');
+ const f4b=mxAngFig([0,90,30],{0:'α',30:'62°',90:'',180:'δ',210:'γ',270:'β'},[{right:90}]);
+ mxAdd(T,'q4b','ישר אנכי, ישר אופקי וישר נוסף נחתכים בנקודה אחת. בציור: 62° בין הישר הנוסף לישר האופקי, α מימין, β למטה, γ ו־δ משמאל, ויש סימן של זווית ישרה. חשבו את β.',
+  mxNumOpts({v:62,calc:'β = 62°'},[{v:28,calc:'90° − 62° = 28°',why:'28° היא הזווית שבין הישר הנוסף לישר האנכי. β קודקודית ל־62°.'},{v:118,calc:'180° − 62° = 118°',why:'β לא צמודה ל־62°, היא מולה.'}]),
+  'β נמצאת מול 62°, ולכן הן קודקודיות:<br>'+mxM('β = 62°')+'<br>והזווית γ, שבין הישר הנוסף לאנכי, היא:<br>'+mxM('γ = 90° − 62° = 28°'),f4b,'sheet');
+ const f4c=mxAngFig([0,60,120],{0:'α',60:'',120:'β',180:'35°',240:'γ',300:'70°'});
+ mxAdd(T,'q4c','שלושה ישרים נחתכים בנקודה אחת. בציור: 35° משמאל, β למעלה משמאל, α למעלה מימין, 70° למטה מימין, γ למטה. חשבו את β ואת γ.',
+  mxTxtOpts(mxM('β = 70° , γ = 75°'),'β קודקודית ל־70°, ו־γ נמצאת בין 35° ל־70° ומשלימה איתן ל־180°.',
+   [[mxM('β = 110° , γ = 75°'),'β מול 70°, ולכן שווה לה: 70°.'],[mxM('β = 70° , γ = 105°'),'γ משלימה את 35° ו־70° לקו ישר: 180° − 35° − 70° = 75°.'],[mxM('β = 35° , γ = 70°'),'β מול 70°, לא מול 35°.']]),
+  mxM('β = 70°')+'<br>'+mxM('γ = 180° − 35° − 70° = 75°'),f4c,'sheet');
+ // Q5 bisector
+ const f5=mxAngFig([],{'0':'C','50':'E','100':'D','160':'A'},[{ray:true,a:0},{ray:true,a:50},{ray:true,a:100},{ray:true,a:160}]).replace('</svg>','<text x="150" y="140" font-size="15" font-style="italic" text-anchor="middle">B</text></svg>');
+ mxAdd(T,'q5a','נתון '+mxM('∠ABC = 114°')+'הקרן BD חוצה את ∠ABC, והקרן BE חוצה את ∠DBC. חשבו את ∠DBC.',
+  mxNumOpts({v:57,calc:'114° : 2 = 57°'},[{v:114,why:'חוצה זווית מחלק את הזווית לשתי זוויות שוות, ולכן מחלקים ב־2.'},{v:28.5,calc:'114° : 4',why:'זה ∠EBC. קודם חוצים פעם אחת.'},{v:66,why:''}]),
+  'חוצה זווית מחלק את הזווית לשני חלקים שווים:<br>'+mxM('∠DBC = 114° : 2 = 57°'),f5,'sheet');
+ mxAdd(T,'q5b','נתון '+mxM('∠ABC = 114°')+'הקרן BD חוצה את ∠ABC, והקרן BE חוצה את ∠DBC. חשבו את ∠EBC.',
+  mxNumOpts({v:28.5,calc:'57° : 2 = 28.5°'},[{v:57,why:'זה ∠DBC. חוצים אותו שוב.'},{v:38,calc:'114° : 3',why:'חוצים פעמיים, כלומר מחלקים ב־2 ואחר כך שוב ב־2.'}]),
+  mxM('∠DBC = 114° : 2 = 57°')+'<br>'+mxM('∠EBC = 57° : 2 = 28.5°'),f5,'sheet');
+ // Q6
+ const f6=mxAngFig([0],{0:'30°'},[{ray:true,a:110},{end:'D',a:110},{dash:true,a:150},{end:'C',a:150},{end:'A',a:180},{end:'E',a:0}]);
+ mxAdd(T,'q6','הנקודה B נמצאת על הקטע AE. הקרן BC חוצה את ∠DBA, ונתון '+mxM('∠CBA = 30°')+'חשבו את גודל הזווית ∠DBE.',
+  mxNumOpts({v:120,calc:'180° − 60° = 120°'},[{v:150,calc:'180° − 30° = 150°',why:'30° הוא רק חצי מ־∠DBA. החוצה מחלק אותה לשני חלקים שווים, ולכן ∠DBA = 60°.'},{v:60,why:'זה ∠DBA. ∠DBE צמודה לה על הישר AE.'},{v:30,why:'זו הזווית הנתונה בלבד.'}]),
+  'BC חוצה את ∠DBA, ולכן:<br>'+mxM('∠DBA = 2 · 30° = 60°')+'<br>הנקודות A, B, E על ישר אחד, ולכן ∠DBA ו־∠DBE צמודות:<br>'+mxM('∠DBE = 180° − 60° = 120°'),f6,'sheet');
+ // Q7
+ const f7a=mxAngFig([10,110],{10:'α',110:'δ',190:'γ',290:'β'});
+ mxAdd(T,'q7a','ישר וקרן היוצאת ממנו. נתון '+mxM('α + γ = 86°')+'חשבו את α, β, γ ו־δ.',
+  mxTxtOpts(mxM('α = γ = 43° , β = δ = 137°'),'α ו־γ קודקודיות ולכן שוות, וכל אחת מהן צמודה ל־β ול־δ.',
+   [[mxM('α = γ = 86° , β = δ = 94°'),'α ו־γ שוות, ולכן כל אחת היא 86° : 2 = 43°.'],[mxM('α = γ = 43° , β = δ = 43°'),'β צמודה ל־α: 180° − 43° = 137°.'],[mxM('α = 86° , γ = 0°'),'הסכום מתחלק שווה בשווה בין שתי זוויות קודקודיות.']]),
+  'α ו־γ קודקודיות, ולכן שוות:<br>'+mxM('α = γ = 86° : 2 = 43°')+'<br>'+mxM('β = δ = 180° − 43° = 137°'),f7a,'sheet');
+ const f7b=mxAngFig([20,160],{20:'β',90:'α',160:'δ',200:'',270:'γ'});
+ mxAdd(T,'q7b','שני ישרים נחתכים. α למעלה, β מימין, γ למטה, δ משמאל. נתון '+mxM('β + δ = 86°')+'חשבו את α, β, γ ו־δ.',
+  mxTxtOpts(mxM('β = δ = 43° , α = γ = 137°'),'β ו־δ קודקודיות ולכן שוות.',
+   [[mxM('β = δ = 86° , α = γ = 94°'),'כל אחת מ־β ו־δ היא חצי מ־86°.'],[mxM('β = δ = 43° , α = γ = 43°'),'α צמודה ל־β: 180° − 43° = 137°.'],[mxM('β = δ = 137° , α = γ = 43°'),'החלפתם: הסכום הנתון הוא של β ו־δ, שהן הקטנות.']]),
+  mxM('β = δ = 86° : 2 = 43°')+'<br>'+mxM('α = γ = 180° − 43° = 137°'),f7b,'sheet');
+ // Q8
+ const f8=mxAngFig([60,120,0],{60:'γ',120:'85°',180:'α',240:'β',300:'70°'});
+ mxAdd(T,'q8a','שלושה ישרים נחתכים. בציור: 85° משמאל, γ למעלה, 70° מימין, α למטה משמאל, β למטה. איזו זווית קודקודית לזווית של 70°?',
+  mxTxtOpts('α','α נמצאת מול 70°, ולכן היא קודקודית לה ושווה לה.',[[ 'β','β נמצאת מתחת ל־γ, מול γ.'],['γ','γ נמצאת למעלה.'],['85°','85° צמודה לאזור של γ, לא מול 70°.']]),'זווית קודקודית נמצאת מול הזווית:<br>'+mxM('α = 70°'),f8,'sheet');
+ mxAdd(T,'q8b','באותו ציור: איזו זווית קודקודית ל־β?',mxTxtOpts('γ','γ נמצאת מול β.',[['α','α נמצאת ליד β.'],['70°','70° נמצאת ליד β.'],['85°','']]),'β ו־γ נמצאות זו מול זו.',f8,'sheet');
+ mxAdd(T,'q8c','באותו ציור: חשבו את γ ואת β.',
+  mxTxtOpts(mxM('γ = 25° , β = 25°'),'85°, γ ו־70° נמצאות יחד בצד אחד של הישר, ולכן סכומן 180°.',
+   [[mxM('γ = 155° , β = 25°'),'γ נמצאת בין 85° ל־70°, ולכן היא הקטנה.'],[mxM('γ = 25° , β = 155°'),'β קודקודית ל־γ, ולכן שווה לה.'],[mxM('γ = 15° , β = 15°'),'בדקו: 180° − 85° − 70° = 25°.']]),
+  mxM('γ = 180° − 85° − 70° = 25°')+'<br>'+mxM('β = γ = 25°'),f8,'sheet');
+ // Moodle: properties of adjacent angles – variants
+ mxAdd(T,'v1','שתי זוויות צמודות. אחת מהן בת 65°. מה גודל הזווית השנייה?',mxNumOpts({v:115,calc:'180° − 65° = 115°'},[{v:65,why:'זוויות צמודות לא שוות, אלא אם כל אחת 90°. שוות רק קודקודיות.'},{v:295,calc:'360° − 65°',why:'צמודות משלימות לקו ישר, כלומר ל־180°.'}]),'תכונת הזוויות הצמודות: סכומן 180°.<br>'+mxM('180° − 65° = 115°'));
+ mxAdd(T,'v2','שתי זוויות קודקודיות. אחת מהן בת 123°. מה גודל הזווית השנייה?',mxNumOpts({v:123,calc:''},[{v:57,calc:'180° − 123° = 57°',why:'57° היא הזווית הצמודה. קודקודיות שוות זו לזו.'},{v:237,why:''}]),'זוויות קודקודיות שוות זו לזו:<br>'+mxM('123°'));
+ mxAdd(T,'v3','זווית בת 96°. הקרן שבתוכה חוצה אותה. מה גודל כל אחת משתי הזוויות שנוצרו?',mxNumOpts({v:48,calc:'96° : 2 = 48°'},[{v:96,why:'חוצה מחלק לשני חלקים שווים.'},{v:84,calc:'180° − 96°',why:'זה קשור לזווית צמודה, לא לחוצה זווית.'}]),'חוצה זווית מחלק את הזווית לשתי זוויות שוות:<br>'+mxM('96° : 2 = 48°'));
+})();
+/* ======================= נושא 6: מיון משולשים לפי צלעות ולפי זוויות ======================= */
+(function(){const T=6;
+ const tri=(pts,sides,angs,extra)=>MXS.tri(pts,sides.concat(angs),extra);
+ const C=(id,q,fig,sides,angs)=>{
+  const okS=sides[0],okA=angs[0];
+  const opts=[[okS,okA,true]];
+  const allS=['שווה צלעות','שווה שוקיים','שונה צלעות'],allA=['חד זוויות','ישר זווית','קהה זווית'];
+  allS.forEach(s=>allA.forEach(a=>{if((s!==okS||a!==okA)&&opts.length<4&&!(s===okS&&false)){if(opts.length<4&&(s===okS||a===okA||opts.length<3))opts.push([s,a,false]);}}));
+  const why='לפי צלעות: '+okS+' – '+(sides[1]||'')+'. לפי זוויות: '+okA+' – '+(angs[1]||'')+'.';
+  mxAdd(T,id,q,mxSh(opts.slice(0,4)).map(o=>({h:'לפי צלעות: <b>'+o[0]+'</b><br>לפי זוויות: <b>'+o[1]+'</b>',ok:o[2],why:o[2]?'':(o[0]!==okS?'לפי הצלעות הוא '+okS+'. ':'')+(o[1]!==okA?'לפי הזוויות הוא '+okA+'.':'')})),why,fig,'sheet');};
+ C('q1a1','מיינו את המשולש לפי צלעות ולפי זוויות.',tri([[40,160],[260,160],[120,40]],[{x:70,y:100,t:'|'},{x:195,y:95,t:'|'}],[]),
+  ['שווה שוקיים','על שתי צלעות יש סימון שווה'],['חד זוויות','כל הזוויות קטנות מ־90°']);
+ C('q1a2','מיינו את המשולש לפי צלעות ולפי זוויות.',tri([[30,150],[270,150],[80,95]],[],[]),
+  ['שונה צלעות','כל הצלעות באורכים שונים'],['קהה זווית','אחת הזוויות גדולה מ־90°']);
+ C('q1a3','מיינו את המשולש לפי צלעות ולפי זוויות.',tri([[120,180],[180,180],[150,20]],[{x:122,y:100,t:'7'},{x:180,y:100,t:'7'}],[]),
+  ['שווה שוקיים','שתי צלעות באורך 7'],['חד זוויות','כל הזוויות חדות']);
+ C('q1a4','מיינו את המשולש לפי צלעות ולפי זוויות.',tri([[50,170],[250,170],[130,40]],[{x:80,y:100,t:'4'},{x:200,y:100,t:'6'},{x:150,y:188,t:'5'}],[]),
+  ['שונה צלעות','הצלעות 4, 6 ו־5 שונות זו מזו'],['חד זוויות','כל הזוויות חדות']);
+ C('q1a5','מיינו את המשולש לפי צלעות ולפי זוויות.',tri([[60,170],[230,170],[60,30]],[{x:42,y:100,t:'5'},{x:150,y:188,t:'5'}],[],'<polyline points="60,155 75,155 75,170" fill="none" stroke="#111"/>'),
+  ['שווה שוקיים','שני הניצבים באורך 5'],['ישר זווית','יש בו זווית של 90°']);
+ C('q1b1','מיינו את המשולש לפי צלעות ולפי זוויות.',tri([[40,150],[260,60],[110,175]],[{x:130,y:95,t:'16.4'},{x:195,y:125,t:'14'},{x:70,y:175,t:'5'}],[{x:100,y:150,t:'110°'}]),
+  ['שונה צלעות','הצלעות 16.4, 14 ו־5 שונות'],['קהה זווית','יש בו זווית של 110°']);
+ C('q1b2','מיינו את המשולש לפי צלעות ולפי זוויות.',tri([[80,40],[80,160],[240,160]],[{x:60,y:100,t:'3'},{x:160,y:178,t:'5'},{x:170,y:95,t:'4'}],[],'<polyline points="80,145 95,145 95,160" fill="none" stroke="#111"/>'),
+  ['שונה צלעות','הצלעות 3, 4 ו־5 שונות'],['ישר זווית','יש בו זווית ישרה']);
+ C('q1b3','מיינו את המשולש לפי צלעות ולפי זוויות.',tri([[60,40],[80,180],[250,150]],[{x:55,y:110,t:'17'},{x:165,y:185,t:'17'},{x:165,y:85,t:'16'}],[{x:75,y:65,t:'62°'},{x:95,y:165,t:'56°'},{x:225,y:150,t:'62°'}]),
+  ['שווה שוקיים','שתי צלעות באורך 17, ושתי זוויות בסיס של 62°'],['חד זוויות','62°, 62° ו־56° – כולן חדות']);
+ C('q1b4','מיינו את המשולש לפי צלעות ולפי זוויות.',tri([[150,25],[50,180],[250,180]],[{x:90,y:100,t:'5'},{x:210,y:100,t:'5'},{x:150,y:198,t:'5'}],[{x:150,y:55,t:'60°'},{x:75,y:168,t:'60°'},{x:225,y:168,t:'60°'}]),
+  ['שווה צלעות','כל הצלעות 5 וכל הזוויות 60°'],['חד זוויות','כל הזוויות 60°, כלומר חדות']);
+ // Q2 place C
+ const f2=MXS.plane({xr:[0,11],yr:[0,9],segs:[[[3,2],[3,7],'#db2777']],pts:[{x:3,y:2,l:'A',dx:6,dy:16},{x:3,y:7,l:'B',dx:6}]});
+ const pq=(id,q,ok,wrong,why)=>mxAdd(T,id,'במערכת הצירים מסורטט הקטע AB, '+mxM('A (3 , 2) , B (3 , 7)')+'<br>'+q,mxTxtOpts(ok,why,wrong),why,f2,'sheet');
+ pq('q2a','בחרו נקודה C כך ש־△ABC יהיה משולש ישר זווית ושווה שוקיים.',mxM('C (8 , 2)'),
+  [[mxM('C (8 , 4.5)'),'בנקודה זו AC ו־BC שווים, אבל הזווית ב־C היא לא 90°, והמשולש לא ישר זווית ב־A.'],[mxM('C (6 , 7)'),'AB = 5, אבל BC = 3, ולכן השוקיים לא שוות.'],[mxM('C (3 , 9)'),'C על אותו ישר כמו A ו־B, ולא נוצר משולש.']],
+  'AB אנכי ואורכו 5. כדי שהזווית ב־A תהיה 90° והשוקיים שוות, C צריכה להיות 5 יחידות ימינה (או שמאלה) מ־A, על קו אופקי:<br>'+mxM('AC = 8 − 3 = 5 = AB')+'<br>למשל '+mxM('C (8 , 2)')+' או '+mxM('C (−2 , 2)'));
+ pq('q2b','בחרו נקודה C כך ש־△ABC יהיה משולש קהה זווית ושווה שוקיים.',mxM('C (6 , 11)'),
+  [[mxM('C (8 , 2)'),'זה משולש ישר זווית ושווה שוקיים, לא קהה זווית.'],[mxM('C (3 , 10)'),'C נמצאת על המשך הקטע AB, ולכן לא נוצר משולש.'],[mxM('C (7 , 7)'),'BC = 4, ו־AB = 5, ולכן הוא לא שווה שוקיים עם השוקיים AB ו־BC.']],
+  'AB = 5. בוחרים C כך ש־BC = 5 ושהזווית ב־B קהה, כלומר C מעל B:<br>'+mxM('BC: (6 − 3) = 3 , (11 − 7) = 4')+'<br>'+mxM('BC = ')  +mxM('√(3² + 4²) = 5')+' כלומר '+mxM('BC = 5 = AB')+'<br>והזווית ב־B גדולה מ־90°, כי BC עולה מעל הקו האופקי דרך B.');
+ pq('q2c','בחרו נקודה C כך ש־△ABC יהיה משולש חד זוויות, שווה שוקיים ושווה צלעות.',mxM('C (3 + 4.33 , 4.5) ≈ (7.33 , 4.5)'),
+  [[mxM('C (8 , 2)'),'זה משולש ישר זווית.'],[mxM('C (6 , 4.5)'),'המרחק מ־C ל־A ול־B קטן מ־5, ולכן הצלעות לא שוות.'],[mxM('C (3 , 9)'),'C על המשך AB, ולא נוצר משולש.']],
+  'באמצע AB נמצאת הנקודה (3 , 4.5). משולש שווה צלעות עם צלע 5: הגובה הוא בערך 4.33.<br>'+mxM('h ≈ 4.33')+'<br>לכן '+mxM('C ≈ (7.33 , 4.5)')+' או '+mxM('C ≈ (−1.33 , 4.5)'));
+})();
+/* ======================= נושא 7: סכום זוויות במשולש, זווית חיצונית ======================= */
+(function(){const T=7;
+ const f1=MXS.tri([[150,25],[40,175],[265,175]],[{x:150,y:62,t:'40°'},{x:72,y:165,t:'55°'},{x:238,y:165,t:'?'},{x:150,y:12,t:'A',i:1},{x:25,y:185,t:'B',i:1},{x:280,y:185,t:'C',i:1}]);
+ mxAdd(T,'q1','במשולש ABC נתון '+mxM('∠A = 40° , ∠B = 55°')+'חשבו את ∠C.',
+  mxNumOpts({v:85,calc:'180° − 40° − 55° = 85°'},[{v:95,calc:'40° + 55° = 95°',why:'זה הסכום של שתי הזוויות. את הזווית השלישית מוצאים על ידי חיסור הסכום מ־180°.'},{v:125,why:''}]),
+  'סכום הזוויות במשולש הוא 180°:<br>'+mxM('∠C = 180° − 40° − 55° = 85°'),f1,'sheet');
+ const fa=MXS.tri([[50,170],[250,170],[50,40]],[{x:70,y:60,t:'57°'},{x:225,y:162,t:'α'},{x:70,y:160,t:''}],'<polyline points="50,155 65,155 65,170" fill="none" stroke="#111"/>');
+ mxAdd(T,'q2a','במשולש ישר זווית נתונה זווית של 57°. חשבו את α.',
+  mxNumOpts({v:33,calc:'180° − 90° − 57° = 33°'},[{v:123,calc:'180° − 57° = 123°',why:'שכחתם את הזווית הישרה, 90°.'},{v:57,why:'α לא שווה ל־57°, כי המשולש לא שווה שוקיים.'},{v:43,why:''}]),
+  mxM('α = 180° − 90° − 57° = 33°'),fa,'sheet');
+ const fb=MXS.tri([[150,30],[35,175],[265,175]],[{x:150,y:68,t:'43°'},{x:68,y:166,t:'32°'},{x:238,y:166,t:'α'}]);
+ mxAdd(T,'q2b','במשולש נתונות זוויות של 43° ו־32°. חשבו את α.',
+  mxNumOpts({v:105,calc:'180° − 43° − 32° = 105°'},[{v:75,calc:'43° + 32° = 75°',why:'זה הסכום של שתי הזוויות, לא הזווית השלישית.'},{v:115,why:''}]),
+  mxM('α = 180° − 43° − 32° = 105°'),fb,'sheet');
+ const fc=MXS.tri([[150,25],[45,180],[255,180]],[{x:150,y:62,t:'33°'},{x:75,y:170,t:'α'},{x:225,y:170,t:'α'}]);
+ mxAdd(T,'q2c','במשולש שווה שוקיים זווית הראש היא 33°, וזוויות הבסיס שוות, כל אחת α. חשבו את α.',
+  mxNumOpts({v:73.5,calc:'(180° − 33°) : 2 = 73.5°'},[{v:147,calc:'180° − 33° = 147°',why:'147° הוא הסכום של שתי זוויות הבסיס יחד. צריך לחלק ב־2.'},{v:33,why:'זו זווית הראש.'},{v:57,why:''}]),
+  mxM('α + α = 180° − 33° = 147°')+'<br>'+mxM('α = 147° : 2 = 73.5°'),fc,'sheet');
+ const f3=MXS.tri([[170,30],[230,170],[90,170]],[{x:170,y:65,t:'75°'},{x:58,y:162,t:'D',i:1},{x:77,y:185,t:''}],'<line x1="90" y1="170" x2="25" y2="170" stroke="#111" stroke-width="2"/><text x="50" y="150" font-size="15">150°</text><text x="240" y="185" font-size="15" font-style="italic">B</text><text x="95" y="190" font-size="15" font-style="italic">C</text><text x="170" y="18" font-size="15" font-style="italic">A</text>');
+ mxAdd(T,'q3a','במשולש ABC האריכו את הצלע BC עד לנקודה D. נתון '+mxM('∠ACD = 150° , ∠CAB = 75°')+'חשבו את ∠ACB.',
+  mxNumOpts({v:30,calc:'180° − 150° = 30°'},[{v:150,why:'זו הזווית החיצונית.'},{v:75,why:'זו ∠CAB.'},{v:105,why:''}]),
+  '∠ACB ו־∠ACD צמודות, כי B, C, D על ישר אחד:<br>'+mxM('∠ACB = 180° − 150° = 30°'),f3,'sheet');
+ mxAdd(T,'q3b','במשולש ABC האריכו את הצלע BC עד לנקודה D. נתון '+mxM('∠ACD = 150° , ∠CAB = 75°')+'חשבו את ∠ABC.',
+  mxNumOpts({v:75,calc:'180° − 30° − 75° = 75°'},[{v:30,why:'זה ∠ACB.'},{v:105,calc:'180° − 75°',why:'צריך לחסר גם את ∠ACB = 30°.'}]),
+  mxM('∠ACB = 30°')+'<br>'+mxM('∠ABC = 180° − 30° − 75° = 75°')+'<br>שימו לב: ∠CAB = ∠ABC = 75°, ולכן המשולש שווה שוקיים.',f3,'sheet');
+ // Q4
+ const f4='<svg class="mxsvg" viewBox="0 0 320 200" width="320" height="200" direction="ltr"><line x1="10" y1="160" x2="310" y2="160" stroke="#111" stroke-width="2"/><polygon points="160,25 80,160 265,160" fill="#eff6ff" stroke="#111" stroke-width="2"/><line x1="160" y1="25" x2="160" y2="160" stroke="#111" stroke-width="2"/><polyline points="160,148 172,148 172,160" fill="none" stroke="#111"/><text x="25" y="152" font-size="15">128°</text><text x="270" y="152" font-size="15">146°</text><text x="145" y="55" font-size="14">1</text><text x="168" y="55" font-size="14">2</text><text x="158" y="18" font-size="15" font-style="italic">A</text><text x="72" y="180" font-size="15" font-style="italic">B</text><text x="158" y="180" font-size="15" font-style="italic">C</text><text x="262" y="180" font-size="15" font-style="italic">D</text></svg>';
+ mxAdd(T,'q4a','הנקודות B, C, D נמצאות על ישר אחד. נתון '+mxM('∠ABD = 128°')+'(זווית חיצונית ליד B) ו־'+mxM('146°')+'זווית חיצונית ליד D. AC מאונך לישר. חשבו את ∠1.',
+  mxNumOpts({v:38,calc:'180° − 90° − 52° = 38°'},[{v:52,why:'זה ∠ABC, הזווית הפנימית במשולש ABC ליד B.'},{v:128,why:'זו הזווית החיצונית.'},{v:56,why:'זה ∠2.'}]),
+  'הזווית הפנימית ליד B צמודה ל־128°:<br>'+mxM('∠ABC = 180° − 128° = 52°')+'<br>במשולש ABC, הזווית ב־C היא 90°:<br>'+mxM('∠1 = 180° − 90° − 52° = 38°'),f4,'sheet');
+ mxAdd(T,'q4b','באותו ציור: חשבו את ∠2.',
+  mxNumOpts({v:56,calc:'180° − 90° − 34° = 56°'},[{v:34,why:'זה ∠ADC, הזווית הפנימית ליד D.'},{v:38,why:'זה ∠1.'},{v:146,why:'זו הזווית החיצונית.'}]),
+  mxM('∠ADC = 180° − 146° = 34°')+'<br>'+mxM('∠2 = 180° − 90° − 34° = 56°'),f4,'sheet');
+ mxAdd(T,'q4c','באותו ציור: האם הקטע AC חוצה את זווית A?',
+  mxTxtOpts('לא, כי ∠1 = 38° ו־∠2 = 56°','חוצה זווית מחלק את הזווית לשתי זוויות שוות, וכאן הן שונות.',
+   [['כן, כי AC מאונך ל־BD','אנך לא אומר שהזווית ב־A מתחלקת לשני חלקים שווים.'],['כן, כי ∠1 = ∠2 = 47°','החישוב נותן 38° ו־56°, לא 47°.']]),'חוצה זווית רק אם שני החלקים שווים:<br>'+mxM('∠1 = 38° ≠ 56° = ∠2')+'<br>לכן AC לא חוצה את זווית A.',f4,'sheet');
+ // exterior angle exercises from topic 5 Q9 (sheet) – belong here
+ const f9a=MXS.tri([[40,170],[200,40],[120,170]],[{x:75,y:158,t:'110°'},{x:150,y:62,t:'20°'},{x:222,y:50,t:'y'},{x:135,y:188,t:'x'}],'<line x1="120" y1="170" x2="175" y2="170" stroke="#111" stroke-width="2"/><line x1="200" y1="40" x2="255" y2="18" stroke="#111" stroke-width="2"/>');
+ mxAdd(T,'q9a','בתרגיל שלפניכם מופיעים המשכי צלעות של משולש. מצאו את x.',
+  mxNumOpts({v:70,calc:'180° − 110° = 70°'},[{v:110,why:'x צמודה ל־110° על הקו הישר.'},{v:90,why:''},{v:20,why:'זו הזווית החיצונית שלמעלה.'}]),
+  'x והזווית 110° צמודות על ישר אחד:<br>'+mxM('x = 180° − 110° = 70°')+'<br>וגם '+mxM('y = 180° − 20° = 160°'),f9a,'sheet');
+ const f9b=MXS.tri([[70,60],[230,60],[150,160]],[{x:40,y:52,t:'145°'},{x:90,y:75,t:'y'},{x:215,y:75,t:'40°'},{x:255,y:52,t:'x'}],'<line x1="20" y1="60" x2="280" y2="60" stroke="#111" stroke-width="2"/>');
+ mxAdd(T,'q9b','בתרגיל שלפניכם מופיעים המשכי צלעות של משולש. מצאו את x.',
+  mxNumOpts({v:140,calc:'180° − 40° = 140°'},[{v:40,why:'x צמודה ל־40°.'},{v:35,calc:'180° − 145°',why:'זה y.'},{v:145,why:''}]),
+  'x צמודה ל־40°:<br>'+mxM('x = 180° − 40° = 140°')+'<br>ו־'+mxM('y = 180° − 145° = 35°'),f9b,'sheet');
+ // basic variants (Moodle 11)
+ mxAdd(T,'v1','במשולש שתי זוויות בנות 50° ו־60°. מה גודל הזווית השלישית?',mxNumOpts({v:70,calc:'180° − 50° − 60° = 70°'},[{v:110,calc:'50° + 60°',why:'זה הסכום של השתיים. מחסרים אותו מ־180°.'},{v:80,why:''}]),mxM('180° − 50° − 60° = 70°'));
+ mxAdd(T,'v2','במשולש ישר זווית אחת הזוויות החדות היא 25°. מה גודל הזווית החדה השנייה?',mxNumOpts({v:65,calc:'90° − 25° = 65°'},[{v:155,calc:'180° − 25°',why:'צריך לחסר גם את 90°.'},{v:25,why:''}]),'שתי הזוויות החדות במשולש ישר זווית משלימות ל־90°:<br>'+mxM('90° − 25° = 65°'));
+ mxAdd(T,'v3','במשולש שווה צלעות, מה גודל כל זווית?',mxNumOpts({v:60,calc:'180° : 3 = 60°'},[{v:90,why:'רק במשולש ישר זווית יש 90°.'},{v:45,why:''}]),'שלוש זוויות שוות שסכומן 180°:<br>'+mxM('180° : 3 = 60°'));
+})();
+/* ======================= Moodle tasks from the teacher ======================= */
+const MX_MOODLE='https://moodlemoe.lms.education.gov.il/mod/quiz/view.php?id=';
+const MX_TASKS=[
+ {n:1,t:'חוצה זווית',id:510456,top:5},
+ {n:2,t:'זיהוי זוויות צמודות',id:510460,top:5},
+ {n:3,t:'תכונות זוויות צמודות',id:510461,top:5},
+ {n:4,t:'מלבן ומשולש במערכת הצירים',id:510386,top:4},
+ {n:5,t:'חישוב מרחק בין נקודות במערכת צירים ללא סריג (שליטה)',id:510377,top:4},
+ {n:6,t:'מלבן במערכת הצירים',id:510393,top:4},
+ {n:7,t:'חישובי אורכים ושטחים במערכת צירים',id:510375,top:4},
+ {n:8,t:'זיהוי זוויות צמודות וקודקודיות',id:510464,top:5},
+ {n:9,t:'חישוב זוויות צמודות וקודקודיות',id:510463,top:5},
+ {n:10,t:'מיון משולשים לפי צלעות וזוויות',id:510467,top:6},
+ {n:11,t:'חישוב זוויות במשולש בסיסי',id:510467,top:7,warn:'ייתכן שהקישור שגוי'},
+ {n:12,t:'תשבץ מספרים, כפל',id:510398,top:2},
+ {n:13,t:'סדר פעולות חשבון עם מספרים מכוונים',id:510420,top:2},
+ {n:14,t:'סדר פעולות חשבון עם מספרים מכוונים (שליטה)',id:510422,top:2}];
+const MX_TOPICS=[
+ {t:1,n:'מספרים מכוונים, סדר על ציר המספרים, מספרים נגדיים, ערך מוחלט',e:'🔢'},
+ {t:2,n:'4 פעולות במספרים מכוונים, סדר פעולות, האפס בכפל ובחילוק',e:'✖️'},
+ {t:3,n:'שאלות מילוליות',e:'💬'},
+ {t:4,n:'מערכת צירים מלאה, צורות, שיעורי נקודות, שטח והיקף',e:'📐'},
+ {t:5,n:'זוויות: סכום והפרש, חוצה זווית, צמודות, קודקודיות',e:'📏'},
+ {t:6,n:'מיון משולשים לפי צלעות ולפי זוויות',e:'🔺'},
+ {t:7,n:'סכום זוויות במשולש',e:'🔻'}];
+const mxLink=k=>`<a class="mxlink" href="${MX_MOODLE}${k.id}" target="_blank" rel="noopener">${k.n}. ${k.t} ↗</a>${k.warn?` <small class="mxwarn">(${k.warn})</small>`:''}`;
+function mxTaskList(top){const L=MX_TASKS.filter(k=>!top||k.top===top);if(!L.length)return '';
+ return `<div class="mxtasks"><b>🔗 משימות במודל מהמורה${top?'':''}</b><ol class="mxtl" style="list-style:none;padding:0">${L.map(k=>`<li>${mxLink(k)}${!top?` <small class="mxsub">· נושא ${k.top}</small>`:''}</li>`).join('')}</ol></div>`;}
+/* ======================= state ======================= */
+function mxState(){let s=null;try{s=JSON.parse(localStorage.getItem(MX_KEY)||'null');}catch(e){}
+ if(!s||typeof s!=='object')s={v:1,it:{},parts:{},miss:{}};s.it=s.it||{};s.parts=s.parts||{};s.miss=s.miss||{};
+ try{if(typeof SAVE!=='undefined'&&SAVE&&JSON.stringify(SAVE.mx40||null)!==JSON.stringify(s)&&SAVE.mx40&&!localStorage.getItem(MX_KEY)){s=SAVE.mx40;}}catch(e){}
+ return s;}
+function mxSave(s){s._ts=Date.now();try{localStorage.setItem(MX_KEY,JSON.stringify(s));}catch(e){}
+ try{if(typeof SAVE!=='undefined'&&SAVE){SAVE.mx40=s;persist();}}catch(e){}}
+const mxItems=t=>MXQ.filter(q=>q.t===t);
+function mxPartsOf(t){const it=mxItems(t),n=it.length,k=Math.max(1,Math.round(n/10)),size=Math.ceil(n/k),P=[];for(let i=0;i<n;i+=size)P.push(it.slice(i,i+size));return P;}
+const mxCnt=(s,id)=>Math.min(3,+s.it[id]||0);
+const mxPartDone=(s,P)=>P.every(q=>mxCnt(s,q.id)>=3);
+function mxAllParts(){const A=[];MX_TOPICS.forEach(T=>mxPartsOf(T.t).forEach((P,i)=>A.push({t:T.t,p:i+1,P})));return A;}
+function mxProgress(){const s=mxState(),A=mxAllParts();return {done:A.filter(x=>mxPartDone(s,x.P)).length,total:A.length};}
+/* ======================= screens ======================= */
+let MXS_=null; // session
+function mxEnsureDom(){if(document.getElementById('mathexam'))return;
+ const sec=document.createElement('section');sec.id='mathexam';sec.className='screen';sec.innerHTML='<div class="home mxwrap" id="mxBody"></div>';document.body.appendChild(sec);
+ const q=document.createElement('section');q.id='mxquiz';q.className='screen';q.innerHTML='<div class="home mxwrap"><div class="mxtop"><button class="btn ghost small" id="mxBack">→ חזרה</button><span id="mxQnum" class="qnum"></span></div><div class="mxlayout"><div class="mxmain" id="mxMain"></div><aside class="mxside" id="mxSide"></aside></div></div>';document.body.appendChild(q);
+ document.getElementById('mxBack').onclick=()=>{if(MXS_)mxOpenTopic(MXS_.t);else mxOpenHome();};}
+function mxShow(id){document.querySelectorAll('section.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0);}
+function mxDots(c){return '<span class="mxdots">'+[0,1,2].map(i=>`<i class="${i<c?'on':''}"></i>`).join('')+'</span>';}
+function mxOpenHome(){mxEnsureDom();MXS_=null;const s=mxState(),pr=mxProgress();
+ let h=`<div class="sphead"><button class="btn ghost small" id="mxHub">→ למסך הראשי</button></div><div class="hero"><div class="heroTxt"><h1>🧮 הכנה למבחן במתמטיקה – רבעון ב׳</h1><p>כיתה ז׳4 · המבחן ב־22–23.12.2026 · לפי דף ההכנה של המורה. בכל שאלה מנסים פעם אחת. שאלה שטעית בה חוזרת אחרי 2–3 שאלות, וכל שאלה צריך לענות נכון 3 פעמים כדי לשלוט בה. חלק מושלם רק ב־100%.</p></div></div>
+ <div class="mxoverall ${pr.done===pr.total?'all':''}">${pr.done===pr.total?'🏆 ':''}הושלמו ${pr.done} מתוך ${pr.total} חלקים</div><div class="mxtopics">`;
+ MX_TOPICS.forEach(T=>{const Ps=mxPartsOf(T.t),d=Ps.filter(P=>mxPartDone(s,P)).length,n=mxItems(T.t).length;
+  h+=`<div class="mxtopic ${d===Ps.length?'fin':''}"><div class="mxth"><span class="mxte">${T.e}</span><h3>נושא ${T.t}: ${T.n}</h3></div>
+   <div class="mxmeta">${n} שאלות · ${Ps.length} ${Ps.length===1?'חלק':'חלקים'} · ${d===Ps.length?'🏆 ':''}הושלמו ${d} מתוך ${Ps.length} חלקים</div>
+   <div class="mxparts">${Ps.map((P,i)=>`<button class="btn ${mxPartDone(s,P)?'green':'ghost'} small mxpb" data-t="${T.t}" data-p="${i+1}">${mxPartDone(s,P)?'✓ ':''}חלק ${i+1} (${P.length})</button>`).join('')}
+   <button class="btn small mxob" data-t="${T.t}">📂 לנושא</button></div></div>`;});
+ h+='</div>'+mxTaskList(0);
+ document.getElementById('mxBody').innerHTML=h;mxShow('mathexam');
+ document.getElementById('mxHub').onclick=()=>show('hub');
+ document.querySelectorAll('#mxBody .mxpb').forEach(b=>b.onclick=()=>mxStartPart(+b.dataset.t,+b.dataset.p));
+ document.querySelectorAll('#mxBody .mxob').forEach(b=>b.onclick=()=>mxOpenTopic(+b.dataset.t));}
+function mxOpenTopic(t){mxEnsureDom();MXS_=null;const s=mxState(),T=MX_TOPICS.find(x=>x.t===t);if(!T)return mxOpenHome();const Ps=mxPartsOf(t),d=Ps.filter(P=>mxPartDone(s,P)).length;
+ let h=`<div class="sphead"><button class="btn ghost small" id="mxToAll">→ לכל הנושאים</button></div><h1>${T.e} נושא ${t}: ${T.n}</h1>
+ <div class="mxoverall ${d===Ps.length?'all':''}">${d===Ps.length?'🏆 ':''}הושלמו ${d} מתוך ${Ps.length} חלקים</div>`;
+ Ps.forEach((P,i)=>{const m=P.filter(q=>mxCnt(s,q.id)>=3).length,done=mxPartDone(s,P);
+  h+=`<div class="mxpart ${done?'fin':''}"><h3>${done?'🏆 ':''}חלק ${i+1} ${done?'· הושלם':''}</h3><div class="mxmeta">בשליטה: ${m} מתוך ${P.length} שאלות</div>
+   <div class="mxitems">${P.map(q=>`<span class="mxit ${mxCnt(s,q.id)>=3?'m':''}">${mxDots(mxCnt(s,q.id))}</span>`).join('')}</div>
+   <button class="btn green mxpb" data-t="${t}" data-p="${i+1}">▶ ${done?'לתרגל שוב':'לתרגל'}</button></div>`;});
+ h+=mxTaskList(t);
+ document.getElementById('mxBody').innerHTML=h;mxShow('mathexam');
+ document.getElementById('mxToAll').onclick=()=>mxOpenHome();
+ document.querySelectorAll('#mxBody .mxpb').forEach(b=>b.onclick=()=>mxStartPart(+b.dataset.t,+b.dataset.p));}
+/* ---------- session ---------- */
+function mxStartPart(t,p){mxEnsureDom();const Ps=mxPartsOf(t);if(!Ps[p-1])return mxOpenTopic(t);
+ const s=mxState();const ids=Ps[p-1].map(q=>q.id);
+ // reset mastery for this practice round? No: mastery persists; a completed part can be practised again by resetting its counts for the round only if already done
+ MXS_={t,p,ids,queue:[],cur:null,answered:false,asked:0,first:{},round:{},done:false};
+ ids.forEach(id=>{MXS_.round[id]=0;});
+ MXS_.queue=mxSh(ids.slice());
+ mxNext();}
+function mxNext(){const S=MXS_;if(!S.queue.length){S.done=true;return mxFinish();}
+ S.cur=S.queue.shift();S.answered=false;S.asked++;mxDraw();}
+function mxQ(id){return MXQ.find(q=>q.id===id);}
+function mxDraw(){const S=MXS_,q=mxQ(S.cur),s=mxState();
+ const opts=mxSh(q.opts.map((o,i)=>i));S.order=opts;
+ document.getElementById('mxQnum').textContent=`נושא ${S.t} · חלק ${S.p} · שאלה ${S.asked}`;
+ document.getElementById('mxMain').innerHTML=`<div class="mxcard"><div class="mxprog">${S.ids.map(id=>`<span class="mxit">${mxDots(S.round[id])}</span>`).join('')}</div>
+  <div class="mxq">${q.q}</div>${q.fig?`<div class="mxfig">${q.fig}</div>`:''}
+  <div class="mxopts">${opts.map((oi,k)=>`<button class="mxopt" data-i="${oi}"><span class="mxol">${['א','ב','ג','ד','ה','ו'][k]}</span><span class="mxot">${q.opts[oi].h}</span></button>`).join('')}</div>
+  <div id="mxFb" class="mxfb"></div></div>`;
+ document.querySelectorAll('#mxMain .mxopt').forEach(b=>b.onclick=()=>mxAnswer(+b.dataset.i));
+ mxSide();mxShow('mxquiz');}
+function mxAnswer(i){const S=MXS_;if(S.answered)return;S.answered=true;const q=mxQ(S.cur),s=mxState(),o=q.opts[i],ok=!!o.ok;
+ const btns=document.querySelectorAll('#mxMain .mxopt');btns.forEach(b=>{b.disabled=true;const oi=+b.dataset.i;if(q.opts[oi].ok)b.classList.add('good');else if(oi===i)b.classList.add('bad');});
+ const id=S.cur;
+ if(ok){S.round[id]=Math.min(3,S.round[id]+1);s.it[id]=Math.max(mxCnt(s,id),S.round[id]);
+  if(S.round[id]>=3)delete S.missRun;}
+ else{S.round[id]=0;s.it[id]=0;s.miss[id]=1;S.missRun=S.missRun||{};S.missRun[id]=1;}
+ if(ok&&S.round[id]>=3&&s.miss[id]){/* keep in missed list until mastered: mastered now -> remove */delete s.miss[id];}
+ mxSave(s);
+ if(S.round[id]<3){const gap=2+Math.floor(Math.random()*2);const pos=Math.min(S.queue.length,gap);S.queue.splice(pos,0,id);}
+ const left=S.ids.filter(x=>S.round[x]<3).length;
+ let fb=ok?`<div class="mxok">✅ נכון! ${S.round[id]>=3?'השאלה הזו בשליטה ⭐':`עוד ${3-S.round[id]} ${3-S.round[id]===1?'תשובה נכונה':'תשובות נכונות'} לשליטה`}</div>`
+  :`<div class="mxbad">❌ לא נכון.</div><div class="mxwhy"><b>למה התשובה שבחרת לא נכונה:</b> ${o.why||'בדקו שוב את החישוב.'}</div><div class="mxwhy"><b>התשובה הנכונה:</b> ${q.opts.find(x=>x.ok).h}</div>`;
+ fb+=`<div class="mxwhy expl"><b>הסבר:</b><br>${q.why}</div>`;
+ if(!ok)fb+=`<div class="mxagain">🔁 השאלה תחזור אחרי 2–3 שאלות, והספירה שלה מתחילה מחדש.</div>`;
+ fb+=`<button class="btn green" id="mxNext">${left?'השאלה הבאה ←':'לסיום החלק ←'}</button>`;
+ document.getElementById('mxFb').innerHTML=fb;document.getElementById('mxNext').onclick=()=>mxNext();
+ document.getElementById('mxNext').scrollIntoView({block:'nearest'});mxSide();}
+function mxSide(){const S=MXS_,s=mxState();if(!S)return;
+ const missed=S.ids.filter(id=>s.miss[id]&&S.round[id]<3);
+ const mast=S.ids.filter(id=>S.round[id]>=3).length;
+ document.getElementById('mxSide').innerHTML=`<details class="mxmiss" open><summary>❌ שאלות שטעיתי בהן (${missed.length})</summary>
+  <div class="mxmeta">בשליטה בסבב: ${mast} מתוך ${S.ids.length}</div>
+  ${missed.length?`<ul>${missed.map(id=>`<li>${mxShort(mxQ(id))} ${mxDots(S.round[id])}</li>`).join('')}</ul>`:'<p class="mxmeta">אין כרגע שאלות פתוחות שטעית בהן 👍</p>'}</details>
+  <div class="mxall"><b>כל השאלות בחלק</b><ul>${S.ids.map((id,k)=>`<li>${k+1}. ${mxShort(mxQ(id))} ${mxDots(S.round[id])}</li>`).join('')}</ul></div>`;}
+function mxShort(q){const d=document.createElement('div');d.innerHTML=q.q;let t=(d.textContent||'').replace(/\s+/g,' ').trim();return mxEsc(t.length>48?t.slice(0,48)+'…':t);}
+function mxFinish(){const S=MXS_,s=mxState(),P=mxPartsOf(S.t)[S.p-1],done=mxPartDone(s,P),pr=mxProgress();
+ const Ps=mxPartsOf(S.t),nx=S.p<Ps.length?S.p+1:0;
+ document.getElementById('mxQnum').textContent=`נושא ${S.t} · חלק ${S.p}`;
+ document.getElementById('mxMain').innerHTML=`<div class="mxcard mxfin"><h2>${done?'🏆 ':'🎉 '}סיימת את חלק ${S.p}!</h2>
+  <p>${done?'כל השאלות בחלק נענו נכון 3 פעמים – החלק הושלם ב־100%.':'החלק עוד לא הושלם.'}</p>
+  <div class="mxoverall ${pr.done===pr.total?'all':''}">${pr.done===pr.total?'🏆 ':''}הושלמו ${pr.done} מתוך ${pr.total} חלקים</div>
+  <div class="navrow">${nx?`<button class="btn green" id="mxNx">לחלק ${nx} ←</button>`:''}<button class="btn ghost" id="mxTp">לנושא</button><button class="btn ghost" id="mxAllT">לכל הנושאים</button></div></div>`;
+ mxSide();mxShow('mxquiz');
+ const g=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f;};g('mxNx',()=>mxStartPart(S.t,nx));g('mxTp',()=>mxOpenTopic(S.t));g('mxAllT',()=>mxOpenHome());}
+window.mxOpenHome=mxOpenHome;window.mxOpenTopic=mxOpenTopic;
+/* ======================= v40 wiring: menus, deep links, cloud merge ======================= */
+(function(){
+ // 1) math subject page: only the new exam prep
+ const mathItems=function(){const pr=mxProgress();return [
+  {added:'15.12.26',type:'הכנה למבחן',title:'🧮 הכנה למבחן במתמטיקה – רבעון ב׳ (22–23.12.2026)',sub:'7 נושאים לפי דף ההכנה של המורה + 14 משימות במודל',
+   prog:(pr.done===pr.total?'🏆 ':'')+`הושלמו ${pr.done} מתוך ${pr.total} חלקים`,act:['▶ להתחיל',()=>mxOpenHome()],newest:true}];};
+ try{const orig=itemsOf;itemsOf=function(k){if(k==='math')return mathItems();return orig(k);};window.itemsOf=itemsOf;}catch(e){console.warn('mx itemsOf',e);}
+ // 2) subject tab "חשבון" opens the new section; old math screens redirect
+ try{const ps=setSubject;setSubject=function(s){if(s==='math'){try{SAVE.subj='math';persist();}catch(e){}return mxOpenHome();}return ps(s);};window.setSubject=setSubject;}catch(e){}
+ SUBJ_FULL.math='mathexam';
+ const OLD=['home','unit','lesson','sandbox','quiz','progress','exams','summary'];
+ const pshow=show;show=function(id){if(OLD.includes(id)){let kid='adam';try{kid=kidNow();}catch(e){}if(kid!=='tom'&&id!=='progress')return mxOpenHome();}return pshow(id);};window.show=show;
+ // progress screen for old math units is math; keep progress for other subjects (called with 'en','ar'...) – handled above only when id!==progress
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.spfull');if(b&&SUBJ_CUR==='math'){e.stopPropagation();e.preventDefault();mxOpenHome();}},true);
+ // 3) review tab: remove the old math reviews (r2 math, r3 mixed math+science) from the list, keep data
+ try{for(let i=REV_STAGES.length-1;i>=0;i--)if(REV_STAGES[i].id==='r2'||REV_STAGES[i].id==='r3')REV_STAGES.splice(i,1);}catch(e){}
+ // 4) cloud merge: keep the best mastery per item, union of missed lists resolved by mastery
+ try{const pm=mergeSaves;mergeSaves=function(A,B){const M=pm(A,B);try{const a=(A||{}).mx40,b=(B||{}).mx40;if(a||b){const R={v:1,it:{},parts:{},miss:{}};
+   [a,b].forEach(s=>{if(!s)return;Object.keys(s.it||{}).forEach(k=>{R.it[k]=Math.max(+R.it[k]||0,+s.it[k]||0);});Object.assign(R.parts,s.parts||{});});
+   const newer=((+((b||{})._ts)||0)>(+((a||{})._ts)||0))?b:a;R.miss=Object.assign({},(newer||{}).miss||{});Object.keys(R.miss).forEach(k=>{if((+R.it[k]||0)>=3)delete R.miss[k];});
+   R._ts=Math.max(+((a||{})._ts)||0,+((b||{})._ts)||0);M.mx40=R;}}catch(e){}return M;};window.mergeSaves=mergeSaves;
+  // adopt cloud copy into the local key when it has more progress
+  const adopt=()=>{try{const c=SAVE&&SAVE.mx40;if(!c)return;const l=JSON.parse(localStorage.getItem(MX_KEY)||'null');if(!l){localStorage.setItem(MX_KEY,JSON.stringify(c));return;}
+    let ch=false;Object.keys(c.it||{}).forEach(k=>{if((+c.it[k]||0)>(+l.it[k]||0)){l.it[k]=c.it[k];ch=true;}});if(ch)localStorage.setItem(MX_KEY,JSON.stringify(l));}catch(e){}};
+  setInterval(adopt,4000);setTimeout(adopt,1500);
+ }catch(e){}
+ // 5) deep links #math-exam, #math-exam-t1..t7, #math-exam-t1-p2
+ const parse=h=>{h=String(h||'').replace(/^#/,'').split('?')[0].toLowerCase();const m=h.match(/^math-exam(?:-t([1-7])(?:-p(\d+))?)?$/);return m?{t:m[1]?+m[1]:0,p:m[2]?+m[2]:0}:null;};
+ const prevName=deepHashName,prevApply=applyDeepHash;
+ const dn=function(){const x=parse(location.hash);if(x)return 'math-exam'+(x.t?'-t'+x.t:'')+(x.p?'-p'+x.p:'');return prevName();};deepHashName=dn;window.deepHashName=dn;
+ const run=x=>{try{localStorage.setItem(KID_KEY,'adam');}catch(e){}if(x.p)mxStartPart(x.t,x.p);else if(x.t)mxOpenTopic(x.t);else mxOpenHome();};
+ const ap=function(){let pending='';try{pending=localStorage.getItem('adamHash')||'';}catch(e){}
+  const x=parse(pending)||parse(location.hash);if(!x)return prevApply();
+  try{localStorage.removeItem('adamHash');localStorage.setItem('adamLoginAsked','1');}catch(e){}
+  run(x);return true;};
+ applyDeepHash=ap;window.applyDeepHash=ap;window.arApplyHash=ap;
+ window.addEventListener('hashchange',()=>{const x=parse(location.hash);if(x)run(x);});
+ window.__app.MX={MXQ,mxState,mxOpenHome,mxOpenTopic,mxStartPart,mxPartsOf,mxProgress,get S(){return MXS_;}};
+})();
+try{if(/^#math-exam/.test(location.hash))window.arApplyHash();}catch(e){}
 
 </script>
 </body>
