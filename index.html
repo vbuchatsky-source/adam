@@ -829,6 +829,28 @@ details.whatis{margin-top:6px}details.whatis summary{cursor:pointer;color:#5b5bd
 .mxtbl th,.mxtbl td{border:1px solid #94a3b8;padding:3px 10px}
 .mxtbl th{background:#e2e8f0}
 @media (max-width:800px){.mxlayout{grid-template-columns:1fr}.mxside{order:2}.mxopts{grid-template-columns:1fr}.mxq{font-size:17px}}
+/* v41 Tom test */
+.ttwrap{max-width:820px;margin:0 auto;padding:10px}
+.ttinfo{background:#eff6ff;border:2px solid #bfdbfe;border-radius:14px;padding:10px 14px;margin:8px 0 12px;line-height:1.6}
+.ttcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ttcard{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:14px}
+.ttcard.retest{border-color:#fbbf24;background:#fffbeb}
+.ttcard h3{margin:0 0 6px}
+.tthist{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:12px;margin-top:14px}
+.tthr{display:flex;gap:12px;flex-wrap:wrap;border-bottom:1px solid #e2e8f0;padding:6px 0}
+.ttbar{height:8px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin:6px 0 10px;direction:ltr}
+.ttbar i{display:block;height:100%;background:#22c55e}
+.ttq{text-align:center;padding:14px}
+.ttopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ttopts .ttsel{background:#dbeafe;border-color:#2563eb;box-shadow:0 0 0 2px #93c5fd inset}
+.ttnav{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:12px}
+.ttnav button:disabled{opacity:.45}
+.ttdots{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px;direction:ltr;justify-content:center}
+.ttdots span{min-width:24px;height:24px;border-radius:6px;border:1px solid #cbd5e1;font-size:12px;display:grid;place-items:center;background:#fff}
+.ttdots span.a{background:#dbeafe}.ttdots span.s{background:#fee2e2}.ttdots span.c{outline:2px solid #2563eb}
+.ttresult{text-align:center;margin:10px 0}
+.ttxy{font-size:20px}
+@media (max-width:600px){.ttcards{grid-template-columns:1fr}.ttopts{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -6254,6 +6276,84 @@ window.mxOpenHome=mxOpenHome;window.mxOpenTopic=mxOpenTopic;
  window.__app.MX={MXQ,mxState,mxOpenHome,mxOpenTopic,mxStartPart,mxPartsOf,mxProgress,get S(){return MXS_;}};
 })();
 try{if(/^#math-exam/.test(location.hash))window.arApplyHash();}catch(e){}
+
+/* ============ v41: טום – מבחן עם ציון על מילים Unit 1; המילים שלא ידע נשמרות למבחן הבא ============ */
+let TT=null;
+function ttState(){const s=tuState();let t=s.test;if(!t||typeof t!=='object'||Array.isArray(t))t=s.test={};if(!Array.isArray(t.pending))t.pending=[];if(!Array.isArray(t.hist))t.hist=[];
+  t.pending=t.pending.filter(id=>TUW[id]);return t;}
+const ttDate=ts=>{try{return new Date(ts).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});}catch(e){return '';}};
+function ttEnsure(){if(document.getElementById('tomtest'))return;const s=document.createElement('section');s.id='tomtest';s.className='screen';s.innerHTML='<div class="home ttwrap" id="ttBody"></div>';document.body.appendChild(s);}
+function ttShow(){document.querySelectorAll('section.screen').forEach(x=>x.classList.remove('on'));document.getElementById('tomtest').classList.add('on');window.scrollTo(0,0);}
+function ttHome(){try{localStorage.setItem(KID_KEY,'tom');}catch(e){}openSubjPage('en');}
+function ttLobby(){ttEnsure();closeModal();TT=null;try{localStorage.setItem(KID_KEY,'tom');}catch(e){}
+  const t=ttState(),pend=t.pending.length,hist=t.hist.slice().reverse().slice(0,8);
+  document.getElementById('ttBody').innerHTML=`<div class="sphead"><button class="btn ghost small" id="ttBack">→ לאנגלית של טום</button></div>
+  <h1>📝 מבחן מילים – Unit 1 · טום</h1>
+  <div class="ttinfo">במבחן כל מילה נשאלת <b>פעם אחת</b>, ויש <b>6 תשובות</b> לבחירה. אי אפשר לדעת אם צדקת עד סוף המבחן. בסוף תקבל ציון, ורשימה של המילים שלא ידעת.</div>
+  <div class="ttcards">
+   ${pend?`<div class="ttcard retest"><h3>🔁 מבחן חוזר – המילים שלא ידעת</h3><p>${pend} מילים מהמבחן הקודם</p><button class="btn green" id="ttRe">▶ להתחיל מבחן חוזר (${pend})</button></div>`
+    :`<div class="ttcard"><h3>🔁 מבחן חוזר</h3><p>${t.hist.length?'כל הכבוד! אין כרגע מילים שלא ידעת 🙂':'אחרי המבחן הראשון, המילים שלא ידעת יופיעו כאן.'}</p></div>`}
+   <div class="ttcard"><h3>📋 מבחן על כל המילים</h3><p>${TU_WORDS.length} מילים · כל המילים של Unit 1</p><button class="btn ${pend?'ghost':'green'}" id="ttFull">▶ להתחיל מבחן מלא</button></div>
+  </div>
+  ${hist.length?`<div class="tthist"><h3>📊 ציונים קודמים</h3>${hist.map(h=>`<div class="tthr"><span>📅 ${ttDate(h.t)}</span><span>${h.kind==='retest'?'🔁 מבחן חוזר':'📋 מבחן מלא'}</span><b>${h.score}</b><span>${h.c} מתוך ${h.n}</span></div>`).join('')}</div>`:''}`;
+  ttShow();
+  document.getElementById('ttBack').onclick=ttHome;
+  const r=document.getElementById('ttRe');if(r)r.onclick=()=>ttStart('retest');
+  document.getElementById('ttFull').onclick=()=>ttStart('full');}
+function ttStart(kind){ttEnsure();const t=ttState();
+  let ids=kind==='retest'?t.pending.slice():TU_WORDS.map(w=>w.id);
+  if(!ids.length){kind='full';ids=TU_WORDS.map(w=>w.id);}
+  const qs=shuffle(ids.map(id=>TUW[id])).map(w=>tuQuestion(w,Math.random()<.5?'eh':'he',TU_WORDS));
+  TT={kind,qs,idx:0,ans:qs.map(()=>null),done:false};ttDraw();}
+function ttDraw(){const q=TT.qs[TT.idx],w=q.w,n=TT.qs.length,sel=TT.ans[TT.idx];
+  document.getElementById('ttBody').innerHTML=`<div class="sphead"><button class="btn ghost small" id="ttQuit">✕ יציאה מהמבחן</button><span class="qnum">🧒 טום · ${TT.kind==='retest'?'🔁 מבחן חוזר':'📝 מבחן'} · שאלה ${TT.idx+1} מתוך ${n}</span></div>
+   <div class="ttbar"><i style="width:${Math.round(TT.idx/n*100)}%"></i></div>
+   <div class="card ttq">${q.dir==='eh'?`<div class="enask">מה הפירוש של</div><div class="enword" dir="ltr">${escH2(w.en)}</div>`:`<div class="enask">איך אומרים באנגלית</div><div class="enword">${escH2(w.he)}</div>`}</div>
+   <div class="opts enopts ttopts" id="ttOpts">${q.opts.map((o,k)=>`<button class="opt enopt ${sel===k?'ttsel':''}" data-k="${k}" ${q.dir==='he'?'dir="ltr"':''}>${escH2(o.t)}</button>`).join('')}</div>
+   <div class="ttnav"><button class="btn ghost" id="ttPrev" ${TT.idx?'':'disabled'}>→ הקודמת</button>
+    <button class="btn ghost" id="ttSkip">לא יודע – לדלג ⏭</button>
+    <button class="btn green" id="ttNext" ${sel==null?'disabled':''}>${TT.idx===n-1?'לסיום המבחן 🏁':'השאלה הבאה ←'}</button></div>
+   <div class="ttdots">${TT.qs.map((_,k)=>`<span class="${TT.ans[k]!=null&&TT.ans[k]!=='skip'?'a':TT.ans[k]==='skip'?'s':''} ${k===TT.idx?'c':''}">${k+1}</span>`).join('')}</div>`;
+  ttShow();
+  document.querySelectorAll('#ttOpts .enopt').forEach(b=>b.onclick=()=>{TT.ans[TT.idx]=+b.dataset.k;document.querySelectorAll('#ttOpts .enopt').forEach(x=>x.classList.remove('ttsel'));b.classList.add('ttsel');document.getElementById('ttNext').disabled=false;});
+  document.getElementById('ttPrev').onclick=()=>{if(TT.idx){TT.idx--;ttDraw();}};
+  document.getElementById('ttSkip').onclick=()=>{if(TT.ans[TT.idx]==null)TT.ans[TT.idx]='skip';ttAdvance();};
+  document.getElementById('ttNext').onclick=()=>{if(TT.ans[TT.idx]!=null)ttAdvance();};
+  document.getElementById('ttQuit').onclick=()=>{if(confirm('לצאת מהמבחן? התשובות של המבחן הזה לא יישמרו.'))ttLobby();};}
+function ttAdvance(){if(TT.idx<TT.qs.length-1){TT.idx++;ttDraw();}else ttFinish();}
+function ttFinish(){const n=TT.qs.length;let c=0;const wrong=[];
+  TT.qs.forEach((q,k)=>{const a=TT.ans[k];const ok=a!=null&&a!=='skip'&&q.opts[a]&&q.opts[a].ok;if(ok)c++;else wrong.push({w:q.w,skip:a==null||a==='skip',chose:(a!=null&&a!=='skip')?q.opts[a].t:'',dir:q.dir});});
+  const score=Math.round(c/n*100);const t=ttState();
+  t.pending=wrong.map(x=>x.w.id);
+  t.hist.push({t:Date.now(),kind:TT.kind,score,c,n,wrong:t.pending.slice()});if(t.hist.length>30)t.hist.splice(0,t.hist.length-30);
+  tuPersist();TT.done=true;
+  const msg=score===100?'100! מושלם! 🏆':score>=85?'מצוין! 🌟':score>=70?'יפה מאוד! 💪':'ממשיכים ללמוד – כל תשובה מקרבת! 🌱';
+  document.getElementById('ttBody').innerHTML=`<div class="qnum" style="font-size:18px">🧒 טום · ${TT.kind==='retest'?'🔁 מבחן חוזר':'📝 מבחן מילים Unit 1'} · 📅 ${ttDate(Date.now())}</div>
+   <div class="ttresult"><div class="sumscore" id="ttScore">${score}<small>/100</small></div><div class="summsg">${msg}</div><div class="ttxy">נכון: <b>${c} מתוך ${n}</b></div></div>
+   ${wrong.length?`<div class="exreview"><h3 class="ph3">📕 מילים שלא ידעת – ${wrong.length}</h3><p class="mxmeta">המילים האלה נשמרו למבחן הבא.</p>${wrong.map(x=>`<div class="ptopic"><span class="pn" dir="ltr">${escH2(x.w.en)}</span><span class="pt"><b>${escH2(x.w.he)}</b>${x.skip?'<br><small>⏭ דילגת / לא ענית</small>':`<br><small>בחרת: <span ${x.dir==='he'?'dir="ltr"':''}>${escH2(x.chose)}</span></small>`}</span></div>`).join('')}</div>`:'<div class="chempty">🎉 אין טעויות בכלל!</div>'}
+   <div class="ttnav" style="justify-content:center">${wrong.length?`<button class="btn green" id="ttAgainRe">🔁 מבחן חוזר – המילים שלא ידעת (${wrong.length})</button>`:''}<button class="btn orange" id="ttAgainFull">📋 מבחן על כל המילים</button><button class="btn" id="ttToLobby">📝 לדף המבחנים</button><button class="btn ghost" id="ttToHome">🔤 לאנגלית של טום</button></div>`;
+  ttShow();
+  const g=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f;};
+  g('ttAgainRe',()=>ttStart('retest'));g('ttAgainFull',()=>ttStart('full'));g('ttToLobby',ttLobby);g('ttToHome',ttHome);
+  if(score>=85){try{sfx('win');confetti(3000,180);}catch(e){}}else{try{sfx('good');}catch(e){}}}
+/* menu entry next to Tom's practice */
+(function(){try{const orig=tuItems;tuItems=function(){const its=orig();const t=ttState();const last=t.hist[t.hist.length-1];
+  its.push({added:'15.12.26',type:'מבחן',title:'📝 מבחן עם ציון – מילים Unit 1',sub:'כל מילה פעם אחת · 6 תשובות · המילים שלא ידעת נשמרות למבחן הבא',
+   prog:(last?`ציון אחרון: ${last.score} (${last.c} מתוך ${last.n})`:'עוד לא נבחנת')+(t.pending.length?` · 🔁 ${t.pending.length} מילים למבחן חוזר`:''),act:['📝 למבחן',()=>ttLobby()],newest:true});
+  return its;};window.tuItems=tuItems;}catch(e){console.warn(e);}})();
+/* deep link #tom-u1-test */
+(function(){const prevName=deepHashName,prevApply=applyDeepHash;
+  const is=h=>['tom-u1-test','tomu1test'].includes(String(h||'').replace(/^#/,'').split('?')[0].toLowerCase());
+  const dn=function(){if(is(location.hash))return 'tom-u1-test';return prevName();};deepHashName=dn;window.deepHashName=dn;
+  const ap=function(){let pending='';try{pending=localStorage.getItem('adamHash')||'';}catch(e){}
+    if(!(is(pending)||is(location.hash)))return prevApply();
+    try{localStorage.removeItem('adamHash');localStorage.setItem('adamLoginAsked','1');localStorage.setItem(KID_KEY,'tom');}catch(e){}
+    ttLobby();return true;};
+  applyDeepHash=ap;window.applyDeepHash=ap;window.arApplyHash=ap;
+  window.addEventListener('hashchange',()=>{if(is(location.hash))ttLobby();});
+  try{if(is(location.hash))ttLobby();}catch(e){}
+})();
+window.ttLobby=ttLobby;window.__app.TT={ttState,ttLobby,ttStart,get TT(){return TT;}};
 
 </script>
 </body>
