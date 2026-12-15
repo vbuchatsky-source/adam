@@ -851,6 +851,24 @@ details.whatis{margin-top:6px}details.whatis summary{cursor:pointer;color:#5b5bd
 .ttresult{text-align:center;margin:10px 0}
 .ttxy{font-size:20px}
 @media (max-width:600px){.ttcards{grid-template-columns:1fr}.ttopts{grid-template-columns:1fr}}
+/* v42 clearer result */
+.ttgrade{font-size:52px;font-weight:900;color:#2563eb;line-height:1.1}
+.ttsent{font-size:22px;margin-top:8px}
+.ttsent2{font-size:18px;color:#b45309;margin-top:4px}
+.ttvbar{display:flex;direction:ltr;height:22px;border-radius:12px;overflow:hidden;background:#e5e7eb;margin:12px auto 6px;max-width:420px}
+.ttvbar i{display:block;height:100%}.ttvbar i.ok{background:#22c55e}.ttvbar i.no{background:#ef4444}
+.ttlegend{display:flex;gap:18px;justify-content:center;font-size:16px}
+.ttlegend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-left:6px;vertical-align:-2px}
+.ttlegend i.ok{background:#22c55e}.ttlegend i.no{background:#ef4444}
+.ttacts{display:flex;flex-direction:column;gap:10px;align-items:stretch;max-width:420px;margin:14px auto}
+.ttacts .btn{font-size:19px;padding:12px}
+.ttlist{text-align:right}
+.ttrow{background:#fff;border:2px solid #e6ebf5;border-radius:14px;padding:10px 12px;margin:8px 0}
+.ttw{font-size:19px;line-height:1.5;overflow-wrap:anywhere;word-break:break-word}
+.tten{font-weight:800;color:#1d4ed8}
+.ttarrow{color:#64748b}
+.ttch{font-size:15px;color:#475569;margin-top:2px;overflow-wrap:anywhere}
+.tthr{display:block}
 
 </style>
 </head>
@@ -6281,6 +6299,7 @@ try{if(/^#math-exam/.test(location.hash))window.arApplyHash();}catch(e){}
 let TT=null;
 function ttState(){const s=tuState();let t=s.test;if(!t||typeof t!=='object'||Array.isArray(t))t=s.test={};if(!Array.isArray(t.pending))t.pending=[];if(!Array.isArray(t.hist))t.hist=[];
   t.pending=t.pending.filter(id=>TUW[id]);return t;}
+const ttShort=ts=>{try{const d=new Date(ts);const f=(o)=>new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:'Asia/Jerusalem'},o)).format(d);return f({day:'2-digit',month:'2-digit'}).replace('/','.')+' '+f({hour:'2-digit',minute:'2-digit',hour12:false});}catch(e){return '';}};
 const ttDate=ts=>{try{return new Date(ts).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});}catch(e){return '';}};
 function ttEnsure(){if(document.getElementById('tomtest'))return;const s=document.createElement('section');s.id='tomtest';s.className='screen';s.innerHTML='<div class="home ttwrap" id="ttBody"></div>';document.body.appendChild(s);}
 function ttShow(){document.querySelectorAll('section.screen').forEach(x=>x.classList.remove('on'));document.getElementById('tomtest').classList.add('on');window.scrollTo(0,0);}
@@ -6295,7 +6314,7 @@ function ttLobby(){ttEnsure();closeModal();TT=null;try{localStorage.setItem(KID_
     :`<div class="ttcard"><h3>🔁 מבחן חוזר</h3><p>${t.hist.length?'כל הכבוד! אין כרגע מילים שלא ידעת 🙂':'אחרי המבחן הראשון, המילים שלא ידעת יופיעו כאן.'}</p></div>`}
    <div class="ttcard"><h3>📋 מבחן על כל המילים</h3><p>${TU_WORDS.length} מילים · כל המילים של Unit 1</p><button class="btn ${pend?'ghost':'green'}" id="ttFull">▶ להתחיל מבחן מלא</button></div>
   </div>
-  ${hist.length?`<div class="tthist"><h3>📊 ציונים קודמים</h3>${hist.map(h=>`<div class="tthr"><span>📅 ${ttDate(h.t)}</span><span>${h.kind==='retest'?'🔁 מבחן חוזר':'📋 מבחן מלא'}</span><b>${h.score}</b><span>${h.c} מתוך ${h.n}</span></div>`).join('')}</div>`:''}`;
+  ${hist.length?`<div class="tthist"><h3>📊 ציונים קודמים</h3>${hist.map(h=>`<div class="tthr">📅 ${ttShort(h.t)} · <b>ציון ${h.score}</b> · ${h.c} מתוך ${h.n} · <span>${h.kind==='retest'?'🔁 מבחן חוזר':'📋 מבחן מלא'}</span></div></div>`).join('')}</div>`:''}`;
   ttShow();
   document.getElementById('ttBack').onclick=ttHome;
   const r=document.getElementById('ttRe');if(r)r.onclick=()=>ttStart('retest');
@@ -6328,10 +6347,16 @@ function ttFinish(){const n=TT.qs.length;let c=0;const wrong=[];
   t.hist.push({t:Date.now(),kind:TT.kind,score,c,n,wrong:t.pending.slice()});if(t.hist.length>30)t.hist.splice(0,t.hist.length-30);
   tuPersist();TT.done=true;
   const msg=score===100?'100! מושלם! 🏆':score>=85?'מצוין! 🌟':score>=70?'יפה מאוד! 💪':'ממשיכים ללמוד – כל תשובה מקרבת! 🌱';
-  document.getElementById('ttBody').innerHTML=`<div class="qnum" style="font-size:18px">🧒 טום · ${TT.kind==='retest'?'🔁 מבחן חוזר':'📝 מבחן מילים Unit 1'} · 📅 ${ttDate(Date.now())}</div>
-   <div class="ttresult"><div class="sumscore" id="ttScore">${score}<small>/100</small></div><div class="summsg">${msg}</div><div class="ttxy">נכון: <b>${c} מתוך ${n}</b></div></div>
-   ${wrong.length?`<div class="exreview"><h3 class="ph3">📕 מילים שלא ידעת – ${wrong.length}</h3><p class="mxmeta">המילים האלה נשמרו למבחן הבא.</p>${wrong.map(x=>`<div class="ptopic"><span class="pn" dir="ltr">${escH2(x.w.en)}</span><span class="pt"><b>${escH2(x.w.he)}</b>${x.skip?'<br><small>⏭ דילגת / לא ענית</small>':`<br><small>בחרת: <span ${x.dir==='he'?'dir="ltr"':''}>${escH2(x.chose)}</span></small>`}</span></div>`).join('')}</div>`:'<div class="chempty">🎉 אין טעויות בכלל!</div>'}
-   <div class="ttnav" style="justify-content:center">${wrong.length?`<button class="btn green" id="ttAgainRe">🔁 מבחן חוזר – המילים שלא ידעת (${wrong.length})</button>`:''}<button class="btn orange" id="ttAgainFull">📋 מבחן על כל המילים</button><button class="btn" id="ttToLobby">📝 לדף המבחנים</button><button class="btn ghost" id="ttToHome">🔤 לאנגלית של טום</button></div>`;
+  const wn=wrong.length,pct=n?Math.round(c/n*100):0;
+  document.getElementById('ttBody').innerHTML=`<div class="qnum" style="font-size:17px">🧒 טום · ${TT.kind==='retest'?'🔁 מבחן חוזר':'📝 מבחן מילים Unit 1'} · 📅 ${ttShort(Date.now())}</div>
+   <div class="ttresult"><div class="ttgrade" id="ttScore">ציון: ${score}</div><div class="summsg">${msg}</div>
+    <div class="ttsent">ענית נכון על <b>${c}</b> מילים מתוך <b>${n}</b></div>
+    ${wn?`<div class="ttsent2">${wn} מילים עוד לא ידעת – הן נשמרו למבחן הבא</div>`:'<div class="ttsent2">🎉 ידעת את כל המילים!</div>'}
+    <div class="ttvbar" role="img" aria-label="${c} נכונות, ${wn} לא ידעת"><i class="ok" style="width:${c/n*100}%"></i><i class="no" style="width:${wn/n*100}%"></i></div>
+    <div class="ttlegend"><span><i class="ok"></i>נכון: ${c}</span><span><i class="no"></i>לא ידעת: ${wn}</span></div></div>
+   <div class="ttacts">${wn?`<button class="btn green big" id="ttAgainRe">🔁 מבחן חוזר על ${wn} המילים</button>`:''}<button class="btn orange" id="ttAgainFull">📋 מבחן מלא מחדש</button></div>
+   ${wn?`<div class="exreview ttlist"><h3 class="ph3">📕 המילים שלא ידעת – ${wn}</h3>${wrong.map(x=>`<div class="ttrow"><div class="ttw"><bdi dir="ltr" class="tten">${escH2(x.w.en)}</bdi> <span class="ttarrow">←</span> <b class="tthe">${escH2(x.w.he)}</b></div>${x.skip?'<div class="ttch">⏭ דילגת</div>':`<div class="ttch">בחרת: <span ${x.dir==='he'?'dir="ltr"':''}>${escH2(x.chose)}</span></div>`}</div>`).join('')}</div>`:'<div class="chempty">🎉 אין טעויות בכלל!</div>'}
+   <div class="ttnav" style="justify-content:center"><button class="btn" id="ttToLobby">📝 לדף המבחנים</button><button class="btn ghost" id="ttToHome">🔤 לאנגלית של טום</button></div>`;
   ttShow();
   const g=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f;};
   g('ttAgainRe',()=>ttStart('retest'));g('ttAgainFull',()=>ttStart('full'));g('ttToLobby',ttLobby);g('ttToHome',ttHome);
@@ -6339,7 +6364,7 @@ function ttFinish(){const n=TT.qs.length;let c=0;const wrong=[];
 /* menu entry next to Tom's practice */
 (function(){try{const orig=tuItems;tuItems=function(){const its=orig();const t=ttState();const last=t.hist[t.hist.length-1];
   its.push({added:'15.12.26',type:'מבחן',title:'📝 מבחן עם ציון – מילים Unit 1',sub:'כל מילה פעם אחת · 6 תשובות · המילים שלא ידעת נשמרות למבחן הבא',
-   prog:(last?`ציון אחרון: ${last.score} (${last.c} מתוך ${last.n})`:'עוד לא נבחנת')+(t.pending.length?` · 🔁 ${t.pending.length} מילים למבחן חוזר`:''),act:['📝 למבחן',()=>ttLobby()],newest:true});
+   prog:(last?`ציון אחרון: ${last.score} · ${last.c} מתוך ${last.n}`:'עוד לא נבחנת')+(t.pending.length?` · 🔁 ${t.pending.length} מילים למבחן חוזר`:''),act:['📝 למבחן',()=>ttLobby()],newest:true});
   return its;};window.tuItems=tuItems;}catch(e){console.warn(e);}})();
 /* deep link #tom-u1-test */
 (function(){const prevName=deepHashName,prevApply=applyDeepHash;
