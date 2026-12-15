@@ -5329,6 +5329,27 @@ wpRenderPicker=function(){const k=WPS.k,A=WPX[k];msState(k);wpRenderPickerV37();
   const os=show;const sw=function(id){if(MSS){const R=MSR[MSS.k];const scr=MSS.kind==='practice'?R.pracScreen:R.examScreen;if(id!==scr&&id!=='summary')MSS=null;}return os(id);};show=sw;window.show=sw;
 })();
 window.__app.MS={MSR,msStartPart,msStartPractice,msStartReview,msCheckTyped,msCount,msMastered,get MSS(){return MSS;}};
+/* ============ v39: #en-2012-exam covers ALL pool words (86), in fixed parts of 10 distinct words, ordered by book page ============
+   Page order (best available mapping): the 6.12 set (31 words) → p.54 (22) → the 14.12 set (34). Stored once (wp.fixed='v39') so parts stay the same between visits.
+   wp.ms mastery counts are untouched; a part is complete when all its words are mastered. */
+function msE20OrderedIds(){const pool=e20Pool();const rank={e12:0,p54:1,e14:2};
+  return pool.map((o,i)=>({o,i})).sort((a,b)=>((rank[a.o.src]??9)-(rank[b.o.src]??9))||(a.i-b.i)).map(x=>x.o.uid);}
+function msE20FixedRound(){const w=wpState('e20');const ids=msE20OrderedIds();
+  const r=w.rev[w.rev.length-1];
+  const cur=r&&r.fixed==='v39'?[].concat(...r.parts).map(x=>x[0]):null;
+  const same=cur&&cur.length===ids.length&&ids.every(id=>cur.includes(id));
+  if(same)return;
+  const parts=[];for(let i=0;i<ids.length;i+=10){const g=ids.slice(i,i+10);const qs=[];g.forEach(id=>{qs.push([id,'eh']);qs.push([id,'he']);});parts.push(qs);}
+  const nr={t:Date.now(),res:{},parts,msv:38,fixed:'v39'};
+  w.rev.push(nr);if(w.rev.length>2)w.rev.splice(0,w.rev.length-2);
+  MSR.e20.persist();}
+const wpRoundV38=wpRound;
+wpRound=function(k){if(k==='e20'){try{msE20FixedRound();}catch(e){console.warn(e);}}return wpRoundV38(k);};
+const wpNewRoundV38=wpNewRound;
+wpNewRound=function(k){if(k==='e20'){msE20FixedRound();const R=wpRoundV38('e20');return R?null:null;}return wpNewRoundV38(k);};
+/* hide "shuffle" for the fixed 20.12 exam */
+const wpRenderPickerV38=wpRenderPicker;
+wpRenderPicker=function(){wpRenderPickerV38();if(WPS&&WPS.k==='e20'){const b=$('#wpNewRound');if(b)b.remove();}};
 
 /* ============ v8: exams (25 questions, medium+ difficulty, no hints, review at the end) ============ */
 const EXAM_N=25,EXAM_FROM=40;   /* ranks 41-100 of each topic's ranked bank = top 60% (medium & hard) */
