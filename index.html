@@ -2964,7 +2964,8 @@ function renderProgress(){const u=PV.u;const all=SAVE.att.slice().sort((a,b)=>a.
   $('#progBody').innerHTML=html+`<div class="navrow" style="margin-top:18px"><button class="btn ghost" id="progBack">→ למסלול</button></div>`;
   const B=$('#progBody');
   B.querySelectorAll('.ptab,.ptopic').forEach(b=>b.onclick=()=>{PV={u:b.dataset.u===''?null:b.dataset.u,shown:30};renderProgress();window.scrollTo(0,0);});
-  $('#progBack').onclick=()=>show('home');
+  /* v43: on a subject progress view, "back" returns to that subject (not the old math track, which now redirects to the math exam prep) */
+  (()=>{const pb=$('#progBack');const sb=$('#pEn')||$('#pSubj');if(sb){pb.textContent='→ '+sb.textContent.replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}️\s]*(ל)/u,'$1');pb.onclick=()=>sb.click();}else pb.onclick=()=>show('home');})();
   const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f;};
   on('pSubj',()=>show($('#pSubj').dataset.s));on('pEn',()=>show('english'));on('pExams',()=>openExams());on('pMore',()=>{PV.shown+=30;renderProgress();});on('pPlay',()=>openStages(parseU(u)));on('pChal',()=>startChallenge(parseU(u)));
   if(u!=null){const L=PV.list||[];bindDiag(B,i=>L[+i]);}
@@ -6265,7 +6266,14 @@ window.mxOpenHome=mxOpenHome;window.mxOpenTopic=mxOpenTopic;
  try{const ps=setSubject;setSubject=function(s){if(s==='math'){try{SAVE.subj='math';persist();}catch(e){}return mxOpenHome();}return ps(s);};window.setSubject=setSubject;}catch(e){}
  SUBJ_FULL.math='mathexam';
  const OLD=['home','unit','lesson','sandbox','quiz','progress','exams','summary'];
- const pshow=show;show=function(id){if(OLD.includes(id)){let kid='adam';try{kid=kidNow();}catch(e){}if(kid!=='tom'&&id!=='progress')return mxOpenHome();}return pshow(id);};window.show=show;
+ /* v43: 'summary' is shared – English/Arabic/Hebrew-vocab/physics/computers/review end screens and the
+    English word-exam parts picker draw on it. Redirect it to math only when coming from an old math screen. */
+ const MATHSCR=['home','unit','lesson','sandbox','quiz','exams','progress'];
+ const pshow=show;show=function(id){if(OLD.includes(id)){let kid='adam';try{kid=kidNow();}catch(e){}
+   if(kid!=='tom'&&id!=='progress'){
+    if(id!=='summary')return mxOpenHome();
+    const cur=(document.querySelector('.screen.on')||{}).id;if(MATHSCR.includes(cur))return mxOpenHome();}}
+  return pshow(id);};window.show=show;
  // progress screen for old math units is math; keep progress for other subjects (called with 'en','ar'...) – handled above only when id!==progress
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.spfull');if(b&&SUBJ_CUR==='math'){e.stopPropagation();e.preventDefault();mxOpenHome();}},true);
  // 3) review tab: remove the old math reviews (r2 math, r3 mixed math+science) from the list, keep data
