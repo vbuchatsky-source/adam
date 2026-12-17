@@ -6521,7 +6521,7 @@ function tbExplainA(q,k,chosen){const ans=tbArr(q.a)[k],s=tbArr(q.s)[k],g=tbArr(
     if(tbFam(chosen)!==f){w='בחרת <b dir="ltr">'+chosen+'</b>: '+tbFamTxt(tbFam(chosen))+' אבל במשפט הזה '+(f==='be'?'מתארים מה או מי הנושא הוא':'מדברים על מה שיש לנושא')+'.';}
     else{w='בחרת <b dir="ltr">'+chosen+'</b>: '+tbWhyForm(chosen)+' אבל כאן הנושא הוא <b dir="ltr">'+escH2(s)+'</b>.';}
     h+='<div class="tbwhy">❌ '+w+'</div>';}
-  h+='<div class="tbrule">📌 <span dir="ltr">I → am / have</span> · <span dir="ltr">he, she, it</span>, אחד → <span dir="ltr">is / has</span> · <span dir="ltr">you, we, they</span>, רבים → <span dir="ltr">are / have</span></div>';
+  h+='<div class="tbrule">📌 <b>I</b> (אני) ← am / have<br>📌 <b>he, she, it</b>, אדם אחד או דבר אחד ← is / has<br>📌 <b>you, we, they</b>, רבים ← are / have</div>';
   return h;}
 function tbFill(t,words){const p=t.split('___');let out=escH2(p[0]);words.forEach((w,i)=>{out+='<b class="tbfill">'+escH2(w)+'</b>'+escH2(p[i+1]||'');});return out;}
 function tbExplainB(q,chosen){const a=q.a;
