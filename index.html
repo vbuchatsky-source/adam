@@ -870,6 +870,50 @@ details.whatis{margin-top:6px}details.whatis summary{cursor:pointer;color:#5b5bd
 .ttch{font-size:15px;color:#475569;margin-top:2px;overflow-wrap:anywhere}
 .tthr{display:block}
 
+/* v44 Tom quick practice */
+.tbwrap{max-width:980px;margin:0 auto;padding:10px}
+.tbinfo{background:#eff6ff;border:2px solid #bfdbfe;border-radius:14px;padding:10px 14px;margin:8px 0 12px;line-height:1.7}
+.tbparts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tbpart{background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:12px}
+.tbpart.fin{border-color:#86efac;background:#f0fdf4}
+.tbpt{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tbpt span{color:#64748b;font-size:14px}
+.tbpp{font-size:15px;margin:4px 0 8px}
+.tbbar{height:8px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin:6px 0;direction:ltr}
+.tbbar i{display:block;height:100%;background:#22c55e}
+.tbprog{font-size:16px;margin-top:6px}
+.tblayout{display:grid;grid-template-columns:1fr 250px;gap:12px;align-items:start}
+.tbq{text-align:center;padding:14px}
+.tbask{color:#475569;margin-bottom:6px}
+.tbsent{font-size:24px;font-weight:700;line-height:1.6}
+.tbblank{display:inline-block;min-width:60px;border-bottom:3px solid #2563eb;color:#1d4ed8;margin:0 4px;padding:0 6px}
+.tbblank.cur{background:#fef9c3}
+.tbstep{margin-top:6px;color:#b45309;font-weight:700}
+.tbopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tbopts.tbfive{grid-template-columns:repeat(5,1fr)}
+.tbopt{font-size:21px;font-weight:700;direction:ltr}
+.tbopt:disabled{opacity:.85}
+.tbopt.tbgood{background:#dcfce7!important;border-color:#16a34a!important;color:#166534}
+.tbopt.tbbad{background:#fee2e2!important;border-color:#dc2626!important;color:#991b1b}
+.tbfeed{margin-top:10px}
+.tbexpl{border-radius:14px;padding:10px 14px;line-height:1.7;text-align:right}
+.tbexpl.ok{background:#f0fdf4;border:2px solid #86efac}
+.tbexpl.no{background:#fff7ed;border:2px solid #fdba74}
+.tbexpl hr{border:0;border-top:1px solid #cbd5e1}
+.tbgoodtxt{font-weight:800;color:#166534;font-size:18px}
+.tbbadtxt{font-weight:800;color:#b91c1c;font-size:18px}
+.tbokline{font-size:19px}
+.tbwhy{margin-top:4px}
+.tbrule{margin-top:6px;font-size:14px;color:#475569}
+.tbpanel{background:#fff;border:2px solid #fecaca;border-radius:14px;padding:8px 10px;position:sticky;top:8px}
+.tbpanel summary,.tbmissbox summary{cursor:pointer;font-weight:800}
+.tbmissbox{background:#fff;border:2px solid #fecaca;border-radius:14px;padding:10px;margin-top:14px}
+.tbmissrow{border-bottom:1px solid #f1f5f9;padding:6px 0;font-size:15px}
+.tbmissrow .tbfill{color:#166534}
+.tbnone{color:#64748b;padding:6px 0}
+.tbresult{text-align:center;margin-top:20px}
+@media (max-width:760px){.tblayout{grid-template-columns:1fr}.tbparts{grid-template-columns:1fr}.tbpanel{position:static}.tbopts.tbfive{grid-template-columns:repeat(3,1fr)}.tbsent{font-size:21px}}
+
 </style>
 </head>
 <body>
@@ -6387,6 +6431,231 @@ function ttFinish(){const n=TT.qs.length;let c=0;const wrong=[];
   try{if(is(location.hash))ttLobby();}catch(e){}
 })();
 window.ttLobby=ttLobby;window.__app.TT={ttState,ttLobby,ttStart,get TT(){return TT;}};
+
+/* ============ v44: טום – תרגול מהיר am/is/are/have/has + מחסן מילים (17.12.26). Own save key TSAVE.tbe (local, tomCoords_v1); nothing else touched ============ */
+const TB_TITLE='תרגול מהיר: am/is/are/have/has + מחסן מילים';
+const TB_ADDED='17.12.26';
+const TB_NEED=3, TB_LOCK_MS=600;
+const TB_BE=['am','is','are','have','has'];
+const TB_BANK={glad:'שמח',cost:'לעלות (כסף)',raise:'להרים',team:'קבוצה',still:'עדיין',guess:'לנחש',folder:'תיקייה (פולדר)',leave:'להשאיר; לעזוב',examples:'דוגמאות',clever:'חכם, פיקח',afraid:'מפחד',famous:'מפורסם','first name':'שם פרטי'};
+/* A: s = subject word shown, f = verb family (be = מתארים מה/איך מישהו הוא, have = מה יש למישהו), g = grammar group */
+const TB_A=[
+ {id:'a01',src:'sheet',t:'You ___ my best friend.',a:'are',s:'You',f:'be',g:'you'},
+ {id:'a02',src:'sheet',t:'Mrs. Cohen ___ a doctor, she ___ a clinic.',a:['is','has'],s:['Mrs. Cohen','she'],f:['be','have'],g:['one','one']},
+ {id:'a03',src:'sheet',t:'My shoes ___ new.',a:'are',s:'My shoes',f:'be',g:'plural'},
+ {id:'a04',src:'sheet',t:'The pupils ___ an English test on Monday.',a:'have',s:'The pupils',f:'have',g:'plural'},
+ {id:'a05',src:'sheet',t:'The bike ___ three wheels.',a:'has',s:'The bike',f:'have',g:'it'},
+ {id:'a06',src:'sheet',t:'My friend Gali ___ a baby brother.',a:'has',s:'My friend Gali',f:'have',g:'one'},
+ {id:'a07',src:'sheet',t:'Dana ___ a girl. She ___ long hair.',a:['is','has'],s:['Dana','She'],f:['be','have'],g:['one','one']},
+ {id:'a08',src:'sheet',t:'I ___ a bus driver.',a:'am',s:'I',f:'be',g:'I'},
+ /* new */
+ {id:'a09',src:'new',t:'We ___ happy today.',a:'are',s:'We',f:'be',g:'we'},
+ {id:'a10',src:'new',t:'He ___ two dogs.',a:'has',s:'He',f:'have',g:'one'},
+ {id:'a11',src:'new',t:'They ___ in the garden.',a:'are',s:'They',f:'be',g:'they'},
+ {id:'a12',src:'new',t:'It ___ a small cat.',a:'is',s:'It',f:'be',g:'it'},
+ {id:'a13',src:'new',t:'I ___ a new bike.',a:'have',s:'I',f:'have',g:'I'},
+ {id:'a14',src:'new',t:'The children ___ many toys.',a:'have',s:'The children',f:'have',g:'plural'},
+ {id:'a15',src:'new',t:'Tom ___ my friend.',a:'is',s:'Tom',f:'be',g:'one'},
+ {id:'a16',src:'new',t:'You ___ a red bag.',a:'have',s:'You',f:'have',g:'you'},
+ {id:'a17',src:'new',t:'My sister ___ ten years old.',a:'is',s:'My sister',f:'be',g:'one'},
+ {id:'a18',src:'new',t:'The dog ___ four legs.',a:'has',s:'The dog',f:'have',g:'it'},
+ {id:'a19',src:'new',t:'We ___ a big house.',a:'have',s:'We',f:'have',g:'we'},
+ {id:'a20',src:'new',t:'They ___ good students.',a:'are',s:'They',f:'be',g:'they'}
+];
+const TB_B=[
+ {id:'b01',src:'sheet',t:'You need to ___ your hand in class.',a:'raise'},
+ {id:'b02',src:'sheet',t:'Can you ___ what I have in my hand?',a:'guess'},
+ {id:'b03',src:'sheet',t:'Please put your homework in the ___.',a:'folder'},
+ {id:'b04',src:'sheet',t:'Macabi Tel Aviv is a basketball ___.',a:'team'},
+ {id:'b05',src:'sheet',t:'My sister is ___ of lions.',a:'afraid'},
+ {id:'b06',src:'sheet',t:'I am so ___ to see you when you come visit.',a:'glad'},
+ {id:'b07',src:'sheet',t:'Please ___ your shoes outside, they are wet.',a:'leave'},
+ {id:'b08',src:'sheet',t:'The monkeys are very ___.',a:'clever'},
+ {id:'b09',src:'sheet',t:'I am ___ waiting for the bus to come.',a:'still'},
+ {id:'b10',src:'sheet',t:"Mr. Levy's ___ is Avi.",a:'first name'},
+ /* new: the 3 bank words not used in the sheet */
+ {id:'b11',src:'new',t:'How much does this book ___?',a:'cost'},
+ {id:'b12',src:'new',t:'The teacher wrote three ___ on the board.',a:'examples'},
+ {id:'b13',src:'new',t:'Messi is a ___ football player.',a:'famous'},
+ /* new: reuse */
+ {id:'b14',src:'new',t:'I am ___ to help you.',a:'glad'},
+ {id:'b15',src:'new',t:'The little girl is ___ of the dark.',a:'afraid'},
+ {id:'b16',src:'new',t:'Please ___ your bag in the classroom.',a:'leave'},
+ {id:'b17',src:'new',t:'Can you ___ my age? I am ten.',a:'guess'}
+];
+const tbArr=x=>Array.isArray(x)?x:[x];
+const TB_ITEMS={};TB_A.forEach(q=>{q.part='A';TB_ITEMS[q.id]=q;});TB_B.forEach(q=>{q.part='B';TB_ITEMS[q.id]=q;});
+const TB_PARTS=[
+ {id:'A1',sec:'A',t:'חלק א׳1 · am/is/are/have/has – המשפטים מהדף',ids:TB_A.filter(q=>q.src==='sheet').map(q=>q.id)},
+ {id:'A2',sec:'A',t:'חלק א׳2 · am/is/are/have/has – משפטים חדשים',ids:TB_A.filter(q=>q.src==='new').map(q=>q.id)},
+ {id:'B1',sec:'B',t:'חלק ב׳1 · מחסן מילים – המשפטים מהדף',ids:TB_B.filter(q=>q.src==='sheet').map(q=>q.id)},
+ {id:'B2',sec:'B',t:'חלק ב׳2 · מחסן מילים – משפטים חדשים',ids:TB_B.filter(q=>q.src==='new').map(q=>q.id)}
+];
+const tbPart=id=>TB_PARTS.find(p=>p.id===id);
+const tbPL=id=>id.replace('A','א׳').replace('B','ב׳');
+/* ---------- state ---------- */
+function tbState(){let s=TSAVE.tbe;if(!s||typeof s!=='object'||Array.isArray(s))s=TSAVE.tbe={};
+  if(!s.it||typeof s.it!=='object'||Array.isArray(s.it))s.it={};
+  if(!s.done||typeof s.done!=='object'||Array.isArray(s.done))s.done={};
+  if(!s.miss||typeof s.miss!=='object'||Array.isArray(s.miss))s.miss={};return s;}
+function tbRec(id){const s=tbState();let r=s.it[id];if(!r||typeof r!=='object')r=s.it[id]={c:0,w:0};r.c=Math.max(0,Math.min(TB_NEED,+r.c||0));return r;}
+const tbMastered=id=>tbRec(id).c>=TB_NEED;
+const tbPartDone=p=>!!tbState().done[p.id]||p.ids.every(tbMastered);
+const tbPartMasteredN=p=>p.ids.filter(tbMastered).length;
+const tbDots=c=>'<span class="msdots" aria-label="'+c+' מתוך 3">'+[0,1,2].map(i=>'<i class="'+(i<c?'on':'')+'"></i>').join('')+'</span>';
+/* ---------- explanations ---------- */
+const TB_G={I:'אני',you:'אתה / את / אתם',we:'אנחנו',they:'הם / הן',one:'אדם אחד / he / she',it:'it / דבר אחד',plural:'רבים'};
+function tbWhyForm(ans){
+  if(ans==='am')return 'am בא רק עם I (אני).';
+  if(ans==='is')return 'is בא עם he / she / it, עם אדם אחד או דבר אחד.';
+  if(ans==='are')return 'are בא עם you, we, they ועם רבים.';
+  if(ans==='has')return 'has בא עם he / she / it, עם אדם אחד או דבר אחד.';
+  return 'have בא עם I, you, we, they ועם רבים.';}
+const tbFam=ans=>(ans==='have'||ans==='has')?'have':'be';
+const tbFamTxt=kind=>kind==='be'?'am / is / are מתארים <b>מה מישהו הוא</b> או <b>איך הוא</b>.':'have / has מתארים <b>מה יש למישהו</b>.';
+function tbExplainA(q,k,chosen){const ans=tbArr(q.a)[k],s=tbArr(q.s)[k],g=tbArr(q.g)[k],f=tbArr(q.f)[k];
+  const full=q.t.split('___');let sent=escH2(full[0]);tbArr(q.a).forEach((x,i)=>{sent+='<b>'+x+'</b>'+escH2(full[i+1]||'');});
+  let h='<div class="tbokline">✅ <span dir="ltr">'+sent+'</span></div>';
+  h+='<div>הנושא במשפט הוא <b dir="ltr">'+escH2(s)+'</b> ('+(TB_G[g]||g)+'). '+tbFamTxt(f)+' לכן כאן: <b dir="ltr">'+ans+'</b>. '+tbWhyForm(ans)+'</div>';
+  if(chosen&&chosen!==ans){let w='';
+    if(tbFam(chosen)!==f){w='בחרת <b dir="ltr">'+chosen+'</b>: '+tbFamTxt(tbFam(chosen))+' אבל במשפט הזה '+(f==='be'?'מתארים מה או מי הנושא הוא':'מדברים על מה שיש לנושא')+'.';}
+    else{w='בחרת <b dir="ltr">'+chosen+'</b>: '+tbWhyForm(chosen)+' אבל כאן הנושא הוא <b dir="ltr">'+escH2(s)+'</b>.';}
+    h+='<div class="tbwhy">❌ '+w+'</div>';}
+  h+='<div class="tbrule">📌 <span dir="ltr">I → am / have</span> · <span dir="ltr">he, she, it</span>, אחד → <span dir="ltr">is / has</span> · <span dir="ltr">you, we, they</span>, רבים → <span dir="ltr">are / have</span></div>';
+  return h;}
+function tbFill(t,words){const p=t.split('___');let out=escH2(p[0]);words.forEach((w,i)=>{out+='<b class="tbfill">'+escH2(w)+'</b>'+escH2(p[i+1]||'');});return out;}
+function tbExplainB(q,chosen){const a=q.a;
+  let h='<div class="tbokline">✅ <span dir="ltr">'+tbFill(q.t,[a])+'</span></div>';
+  h+='<div><b dir="ltr">'+escH2(a)+'</b> = <b>'+escH2(TB_BANK[a])+'</b></div>';
+  if(chosen&&chosen!==a)h+='<div class="tbwhy">❌ בחרת <b dir="ltr">'+escH2(chosen)+'</b> = '+escH2(TB_BANK[chosen]||'')+' – זה לא מתאים למשפט.</div>';
+  return h;}
+/* ---------- screens ---------- */
+let TBS=null;
+function tbEnsure(){if(document.getElementById('tombe'))return;const s=document.createElement('section');s.id='tombe';s.className='screen';s.innerHTML='<div class="home tbwrap" id="tbBody"></div>';document.body.appendChild(s);}
+function tbShow(){closeModal();document.querySelectorAll('section.screen').forEach(x=>x.classList.remove('on'));document.getElementById('tombe').classList.add('on');window.scrollTo(0,0);}
+function tbHome(){TBS=null;try{localStorage.setItem(KID_KEY,'tom');}catch(e){}openSubjPage('en');}
+function tbLobby(){tbEnsure();TBS=null;try{localStorage.setItem(KID_KEY,'tom');}catch(e){}
+  const s=tbState();const dn=TB_PARTS.filter(tbPartDone).length;
+  const card=p=>{const m=tbPartMasteredN(p),d=tbPartDone(p);
+    return '<div class="tbpart '+(d?'fin':'')+'"><div class="tbpt"><b>'+p.t+'</b><span>'+p.ids.length+' משפטים</span></div>'
+     +'<div class="tbbar"><i style="width:'+Math.round(m/p.ids.length*100)+'%"></i></div>'
+     +'<div class="tbpp">'+(d?'✅ הושלם (100%)':'שלטת ב־'+m+' מתוך '+p.ids.length)+'</div>'
+     +'<button class="btn '+(d?'ghost':'green')+' small" data-p="'+p.id+'">'+(d?'🔁 לתרגל שוב':m?'▶ להמשיך':'▶ להתחיל')+'</button></div>';};
+  const miss=Object.keys(s.miss).filter(id=>TB_ITEMS[id]);
+  document.getElementById('tbBody').innerHTML='<div class="sphead"><button class="btn ghost small" id="tbBack">→ לאנגלית של טום</button></div>'
+   +'<h1>⚡ '+TB_TITLE+'</h1>'
+   +'<div class="tbinfo">🧒 טום · <b>חלק א׳</b>: בוחרים am / is / are / have / has. &nbsp; <b>חלק ב׳</b>: משלימים מילה ממחסן המילים (6 אפשרויות).<br>'
+   +'📌 כל משפט צריך לענות נכון <b>3 פעמים</b>. משפט שטעית בו חוזר אחרי 2–3 שאלות. חלק נחשב <b>הושלם רק ב־100%</b>.<br>הושלמו <b>'+dn+'</b> מתוך '+TB_PARTS.length+' חלקים.</div>'
+   +'<div class="tbparts">'+TB_PARTS.map(card).join('')+'</div>'
+   +(miss.length?'<details class="tbmissbox"><summary>📕 משפטים שטעיתי בהם ('+miss.length+')</summary>'+miss.map(id=>{const q=TB_ITEMS[id];return '<div class="tbmissrow"><span dir="ltr">'+tbFill(q.t,tbArr(q.a))+'</span> '+(tbMastered(id)?'<small>✅ כבר שולט</small>':tbDots(tbRec(id).c))+'</div>';}).join('')+'</details>':'');
+  tbShow();
+  document.getElementById('tbBack').onclick=tbHome;
+  document.querySelectorAll('#tbBody [data-p]').forEach(b=>b.onclick=()=>tbStart(b.dataset.p));}
+function tbStart(pid){tbEnsure();const p=tbPart(pid);if(!p)return tbLobby();
+  if(tbPartDone(p)){p.ids.forEach(id=>{tbRec(id).c=0;});delete tbState().done[p.id];tuPersist();}
+  const ids=shuffle(p.ids.filter(id=>!tbMastered(id)));
+  TBS={p,queue:ids.map(id=>({id})),cur:null,answered:false,n:0,ok:0,bad:0,missed:{},lockUntil:0};tbNext();}
+function tbMkOpts(q){if(q.part==='A')return shuffle(TB_BE.slice());
+  const all=Object.keys(TB_BANK).filter(w=>w!==q.a);return shuffle([q.a].concat(shuffle(all).slice(0,5)));}
+function tbNext(){const S=TBS;if(!S)return;
+  if(!S.queue.length){const rem=S.p.ids.filter(id=>!tbMastered(id));if(!rem.length)return tbFinish();S.queue=shuffle(rem).map(id=>({id}));}
+  S.cur=S.queue.shift();const q=TB_ITEMS[S.cur.id];S.cur.q=q;S.cur.opts=tbMkOpts(q);S.cur.k=0;S.cur.got=[];S.answered=false;S.n++;tbDraw();}
+function tbSentenceHtml(q,got,curK){const p=q.t.split('___');const ans=tbArr(q.a);let out=escH2(p[0]);
+  ans.forEach((a,i)=>{const g=got[i];out+='<span class="tbblank '+(g?'filled':'')+' '+(i===curK&&!g?'cur':'')+'">'+(g?escH2(g):'___')+'</span>'+escH2(p[i+1]||'');});
+  return out;}
+function tbMissPanel(){const S=TBS;const ids=Object.keys(S.missed);
+  return '<aside class="tbpanel"><details '+(ids.length?'open':'')+'><summary>📕 טעיתי בחלק הזה ('+ids.length+')</summary>'
+   +(ids.length?ids.map(id=>{const q=TB_ITEMS[id];return '<div class="tbmissrow"><span dir="ltr">'+tbFill(q.t,tbArr(q.a))+'</span> '+(tbMastered(id)?'<small>✅</small>':tbDots(tbRec(id).c))+'</div>';}).join(''):'<div class="tbnone">עוד אין טעויות 🙂</div>')+'</details></aside>';}
+function tbDraw(){const S=TBS,q=S.cur.q,p=S.p;const two=tbArr(q.a).length>1;
+  const m=tbPartMasteredN(p);
+  document.getElementById('tbBody').innerHTML='<div class="sphead"><button class="btn ghost small" id="tbQuit">→ לחלקים</button><span class="qnum">🧒 טום · '+p.t+' · שאלה '+S.n+'</span></div>'
+   +'<div class="tbprog" id="tbProg">שלטת ב־<b>'+m+'</b> מתוך <b>'+p.ids.length+'</b> משפטים '+tbDots(tbRec(q.id).c)+'</div>'
+   +'<div class="tbbar"><i style="width:'+Math.round(m/p.ids.length*100)+'%"></i></div>'
+   +'<div class="tblayout"><div class="tbmain">'
+   +'<div class="card tbq"><div class="tbask">'+(q.part==='A'?(two?'בוחרים am / is / are / have / has – יש כאן שני חסרים':'בוחרים am / is / are / have / has'):'משלימים מילה ממחסן המילים')+'</div>'
+   +'<div class="tbsent" dir="ltr" id="tbSent">'+tbSentenceHtml(q,S.cur.got,0)+'</div>'
+   +(two?'<div class="tbstep" id="tbStep">בוחרים את החסר הראשון</div>':'')+'</div>'
+   +'<div class="opts tbopts '+(q.part==='A'?'tbfive':'')+'" id="tbOpts" dir="ltr">'+S.cur.opts.map((o,k)=>'<button class="opt tbopt" data-k="'+k+'">'+escH2(o)+'</button>').join('')+'</div>'
+   +'<div class="tbfeed" id="tbFeed"></div>'
+   +'<div class="ttnav"><span></span><button class="btn green" id="tbNext" style="display:none">השאלה הבאה ←</button></div>'
+   +'</div>'+tbMissPanel()+'</div>';
+  tbShow();
+  S.lockUntil=Date.now()+TB_LOCK_MS;
+  document.getElementById('tbQuit').onclick=tbLobby;
+  document.querySelectorAll('#tbOpts .tbopt').forEach(b=>b.onclick=()=>tbAnswer(+b.dataset.k,b));}
+function tbAnswer(k,btn){const S=TBS;if(!S||S.answered)return;if(Date.now()<S.lockUntil)return;
+  const q=S.cur.q,chosen=S.cur.opts[k],kk=S.cur.k,ans=tbArr(q.a)[kk],two=tbArr(q.a).length>1;
+  const ok=chosen===ans;const feed=document.getElementById('tbFeed');
+  if(ok){
+    S.cur.got[kk]=ans;btn.classList.add('tbgood');
+    document.getElementById('tbSent').innerHTML=tbSentenceHtml(q,S.cur.got,kk+1);
+    if(two&&kk===0){S.cur.k=1;
+      const st=document.getElementById('tbStep');if(st)st.textContent='מצוין! עכשיו בוחרים את החסר השני';
+      feed.innerHTML='<div class="tbgoodtxt">✅ נכון: <b dir="ltr">'+ans+'</b></div>';
+      S.cur.opts=tbMkOpts(q);const box=document.getElementById('tbOpts');
+      box.innerHTML=S.cur.opts.map((o,j)=>'<button class="opt tbopt" data-k="'+j+'">'+escH2(o)+'</button>').join('');
+      box.querySelectorAll('.tbopt').forEach(b=>b.onclick=()=>tbAnswer(+b.dataset.k,b));
+      S.lockUntil=Date.now()+TB_LOCK_MS;try{sfx('good');}catch(e){}return;}
+    tbResult(true,null);return;}
+  btn.classList.add('tbbad');
+  document.querySelectorAll('#tbOpts .tbopt').forEach(b=>{if(S.cur.opts[+b.dataset.k]===ans)b.classList.add('tbgood');});
+  tbResult(false,chosen);}
+function tbResult(ok,chosen){const S=TBS,q=S.cur.q,id=q.id,r=tbRec(id),s=tbState();S.answered=true;
+  document.querySelectorAll('#tbOpts .tbopt').forEach(b=>b.disabled=true);
+  let html='';
+  if(ok){r.c=Math.min(TB_NEED,r.c+1);S.ok++;
+    if(q.part==='A'){html=tbExplainA(q,0,null);if(tbArr(q.a).length>1)html+='<hr>'+tbExplainA(q,1,null);}else html=tbExplainB(q,null);
+    html='<div class="tbgoodtxt">'+(r.c>=TB_NEED?'🌟 מצוין! שלטת במשפט הזה (3/3)':'✅ נכון! ('+r.c+'/3)')+'</div>'+html;
+    if(r.c<TB_NEED)tbInsert({id},3+Math.floor(Math.random()*3));
+    try{sfx('good');}catch(e){}
+  }else{r.c=0;r.w=(+r.w||0)+1;S.bad++;S.missed[id]=1;s.miss[id]=(+s.miss[id]||0)+1;
+    const kk=S.cur.k;
+    html=q.part==='A'?tbExplainA(q,kk,chosen):tbExplainB(q,chosen);
+    html='<div class="tbbadtxt">❌ לא נכון – המשפט הזה יחזור בקרוב, והספירה שלו מתחילה מחדש.</div>'+html;
+    const got=S.cur.got.slice();got[kk]=tbArr(q.a)[kk];if(tbArr(q.a).length>1){for(let i=0;i<tbArr(q.a).length;i++)got[i]=tbArr(q.a)[i];}
+    document.getElementById('tbSent').innerHTML=tbSentenceHtml(q,got,-1);
+    tbInsert({id},2+Math.floor(Math.random()*2));
+    try{sfx('bad');}catch(e){}}
+  if(S.p.ids.every(tbMastered))s.done[S.p.id]=Date.now();
+  tuPersist();
+  document.getElementById('tbFeed').innerHTML='<div class="tbexpl '+(ok?'ok':'no')+'">'+html+'</div>';
+  const m=tbPartMasteredN(S.p);const pr=document.getElementById('tbProg');if(pr)pr.innerHTML='שלטת ב־<b>'+m+'</b> מתוך <b>'+S.p.ids.length+'</b> משפטים '+tbDots(r.c);
+  const lay=document.querySelector('#tbBody .tblayout');if(lay){const old=lay.querySelector('.tbpanel');if(old)old.outerHTML=tbMissPanel();}
+  const nx=document.getElementById('tbNext');nx.style.display='';nx.disabled=true;setTimeout(()=>{nx.disabled=false;},TB_LOCK_MS);
+  nx.onclick=()=>{if(nx.disabled)return;tbNext();};
+  try{document.getElementById('tbFeed').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}
+function tbInsert(item,delay){const S=TBS;S.queue=S.queue.filter(x=>x.id!==item.id);const pos=Math.min(S.queue.length,Math.max(0,delay));S.queue.splice(pos,0,item);}
+function tbFinish(){const S=TBS,p=S.p;const s=tbState();s.done[p.id]=Date.now();tuPersist();
+  const next=TB_PARTS.find(x=>!tbPartDone(x));const miss=Object.keys(S.missed);
+  document.getElementById('tbBody').innerHTML='<div class="tbresult"><div class="ttgrade">🏆 100%</div><h2>'+p.t+' – הושלם!</h2>'
+   +'<div>ענית על <b>'+S.n+'</b> שאלות · טעויות: <b>'+S.bad+'</b></div>'
+   +(miss.length?'<div class="exreview"><h3 class="ph3">📕 משפטים שטעית בהם בחלק הזה</h3>'+miss.map(id=>{const q=TB_ITEMS[id];return '<div class="tbmissrow"><span dir="ltr">'+tbFill(q.t,tbArr(q.a))+'</span></div>';}).join('')+'</div>':'')
+   +'<div class="ttacts">'+(next?'<button class="btn green big" id="tbNextPart">▶ '+next.t+'</button>':'<div class="summsg">🎉 סיימת את כל החלקים!</div>')+'<button class="btn" id="tbToLobby">📋 לכל החלקים</button><button class="btn ghost" id="tbToHome">🔤 לאנגלית של טום</button></div></div>';
+  tbShow();TBS=null;
+  const g=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f;};
+  if(next)g('tbNextPart',()=>tbStart(next.id));g('tbToLobby',tbLobby);g('tbToHome',tbHome);
+  try{sfx('win');confetti(3000,180);}catch(e){}}
+/* ---------- card at the TOP of Tom's English page ---------- */
+(function(){try{const orig=tuItems;tuItems=function(){const its=orig();
+  const dn=TB_PARTS.filter(tbPartDone).length;const nm=TB_PARTS.reduce((a,p)=>a+tbPartMasteredN(p),0),tot=TB_PARTS.reduce((a,p)=>a+p.ids.length,0);
+  its.unshift({added:TB_ADDED,type:'תרגול',newest:true,title:'⚡ '+TB_TITLE,sub:'לפי דף המבחן · חלק א׳: am / is / are / have / has · חלק ב׳: השלמה ממחסן המילים · 4 חלקים',
+   prog:'✅ '+dn+'/'+TB_PARTS.length+' חלקים הושלמו · 🌟 '+nm+'/'+tot+' משפטים',act:['▶ לתרגול המהיר',tbLobby],
+   more:TB_PARTS.map(p=>[(tbPartDone(p)?'✅ ':'')+'חלק '+tbPL(p.id),()=>tbStart(p.id)])});
+  return its;};window.tuItems=tuItems;}catch(e){console.warn(e);}})();
+/* ---------- deep links #tom-en-be , #tom-en-be-a1 ... ---------- */
+(function(){const prevName=deepHashName,prevApply=applyDeepHash;
+  const parse=h=>{const m=String(h||'').replace(/^#/,'').split('?')[0].toLowerCase().match(/^tom-?en-?be(?:-(a1|a2|b1|b2))?$/);return m?{p:m[1]?m[1].toUpperCase():''}:null;};
+  const dn=function(){const x=parse(location.hash);if(x)return 'tom-en-be'+(x.p?'-'+x.p.toLowerCase():'');return prevName();};deepHashName=dn;window.deepHashName=dn;
+  const run=x=>{if(x.p)tbStart(x.p);else tbLobby();};
+  const ap=function(){let pending='';try{pending=localStorage.getItem('adamHash')||'';}catch(e){}
+    const x=parse(pending)||parse(location.hash);if(!x)return prevApply();
+    try{localStorage.removeItem('adamHash');localStorage.setItem('adamLoginAsked','1');localStorage.setItem(KID_KEY,'tom');}catch(e){}
+    run(x);return true;};
+  applyDeepHash=ap;window.applyDeepHash=ap;window.arApplyHash=ap;
+  window.addEventListener('hashchange',()=>{const x=parse(location.hash);if(x)run(x);});
+  try{const x=parse(location.hash);if(x)setTimeout(()=>run(x),0);}catch(e){}
+})();
+window.tbLobby=tbLobby;window.__app.TB={TB_A,TB_B,TB_PARTS,tbState,tbLobby,tbStart,get TBS(){return TBS;}};
 
 </script>
 </body>
