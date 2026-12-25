@@ -914,6 +914,23 @@ details.whatis{margin-top:6px}details.whatis summary{cursor:pointer;color:#5b5bd
 .tbresult{text-align:center;margin-top:20px}
 @media (max-width:760px){.tblayout{grid-template-columns:1fr}.tbparts{grid-template-columns:1fr}.tbpanel{position:static}.tbopts.tbfive{grid-template-columns:repeat(3,1fr)}.tbsent{font-size:21px}}
 
+/* v45 Adam angles practice */
+.agwrap h1{font-size:24px}
+.agq{padding:10px}
+.agask{font-size:20px;font-weight:700;margin-bottom:6px;line-height:1.5}
+.agfig{display:flex;justify-content:center}
+.agsvg{width:100%;max-width:440px;height:auto;display:block;background:#fff;border-radius:12px}
+.agopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.agopt{font-size:18px;font-weight:700;min-height:52px;line-height:1.35}
+.agopt .agmath{font-size:19px;unicode-bidi:isolate}
+.agcalc{direction:ltr;text-align:center;font-weight:800;font-size:19px;margin:6px 0;background:#f8fafc;border-radius:10px;padding:4px 8px}
+.agexpbox{background:#fff;border:2px solid #bfdbfe;border-radius:14px;padding:10px;margin-top:14px}
+.agexpbox summary{cursor:pointer;font-weight:800;font-size:18px}
+.agexp{border-top:1px solid #e2e8f0;padding:8px 0}
+.agexp b{font-size:18px}
+.agexpd{color:#475569;margin:2px 0}
+@media (max-width:520px){.agopts{grid-template-columns:1fr}.agask{font-size:18px}}
+
 </style>
 </head>
 <body>
@@ -6656,6 +6673,374 @@ function tbFinish(){const S=TBS,p=S.p;const s=tbState();s.done[p.id]=Date.now();
   try{const x=parse(location.hash);if(x)setTimeout(()=>run(x),0);}catch(e){}
 })();
 window.tbLobby=tbLobby;window.__app.TB={TB_A,TB_B,TB_PARTS,tbState,tbLobby,tbStart,get TBS(){return TBS;}};
+
+/* ============ v45: אדם – תרגול זוויות: צמודות, קודקודיות וחוצה זווית (25.12.26). Own save: SAVE.ang45 + localStorage adamAngles45_v1. Nothing else touched. ============ */
+const AG_TITLE='תרגול זוויות: צמודות, קודקודיות וחוצה זווית';
+const AG_ADDED='25.12.26';
+const AG_NEED=3, AG_LOCK=600, AG_KEY='adamAngles45_v1';
+const AGC={B:'#1677d2',O:'#e06a00',G:'#138a5e',K:'#1f2a4d',P:'#7c3aed'};
+/* ---------- SVG helpers (ported from the explanation picture generator) ---------- */
+const agP=(o,a,r)=>[o[0]+r*Math.cos(a*Math.PI/180), o[1]-r*Math.sin(a*Math.PI/180)];
+const agF=n=>(Math.round(n*10)/10);
+function agSeg(a,b,c,d,w){return '<line x1="'+agF(a[0])+'" y1="'+agF(a[1])+'" x2="'+agF(b[0])+'" y2="'+agF(b[1])+'" stroke="'+(c||AGC.K)+'" stroke-width="'+(w||4)+'" stroke-linecap="round" '+(d||'')+'/>';}
+function agArc(o,a,b,r,c){const p=agP(o,a,r),q=agP(o,b,r);const big=(b-a)>180?1:0;
+  return '<path d="M'+agF(o[0])+' '+agF(o[1])+' L'+agF(p[0])+' '+agF(p[1])+' A'+r+' '+r+' 0 '+big+' 0 '+agF(q[0])+' '+agF(q[1])+' Z" fill="'+c+'" fill-opacity=".28" stroke="'+c+'" stroke-width="3"/>';}
+function agTxt(o,a,r,t,c,fs){const p=agP(o,a,r);fs=fs||24;
+  return '<text x="'+agF(p[0])+'" y="'+agF(p[1]+fs*0.35)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="'+(c||AGC.K)+'" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">'+t+'</text>';}
+function agDot(o){return '<circle cx="'+agF(o[0])+'" cy="'+agF(o[1])+'" r="6" fill="'+AGC.K+'"/>';}
+function agSvg(w,h,inner){return '<svg class="agsvg" viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg" direction="ltr">'+inner+'</svg>';}
+const agCol=t=>/[xαβγδ]/.test(String(t))?AGC.P:null;
+/* straight line through o at direction d, length L each way */
+function agLine(o,d,L){return agSeg(agP(o,d,L),agP(o,d+180,L));}
+/* label radius: push out for small sectors */
+const agLR=(span,base)=>span<32?base+34:span<45?base+16:base;
+/* adjacent: horizontal line, ray at angle a (deg). lab=[right,left] texts */
+function agAdj(a,lab,opt){opt=opt||{};const W=440,H=250,o=[220,190],L=200,RL=175;
+  let s=agSeg([o[0]-L,o[1]],[o[0]+L,o[1]]);
+  s+=agArc(o,0,a,62,AGC.B)+agArc(o,a,180,50,AGC.O);
+  s+=agSeg(o,agP(o,a,RL));
+  if(opt.bis){const m=a+(180-a)/2;s+=agSeg(o,agP(o,m,RL),AGC.G,'stroke-dasharray="12 9"');
+    s+=agArc(o,a,m,40,AGC.G)+agArc(o,m,180,40,AGC.G);}
+  s+=agDot(o);
+  if(lab[0]!=null)s+=agTxt(o,a/2,agLR(a,100),lab[0],agCol(lab[0])||AGC.B);
+  if(lab[1]!=null){if(!opt.bis)s+=agTxt(o,(a+180)/2,agLR(180-a,92),lab[1],agCol(lab[1])||AGC.O);
+    else{const m=a+(180-a)/2;s+=agTxt(o,(a+m)/2,agLR(m-a,80),lab[1],agCol(lab[1])||AGC.G);if(lab[2]!=null)s+=agTxt(o,(m+180)/2,agLR(180-m,80),lab[2],agCol(lab[2])||AGC.G);}}
+  return agSvg(W,H,s);}
+/* two rays from o: angle a..b (deg), not a straight line. lab text in the angle */
+function agTwo(a,b,lab,extra){const W=440,H=260,o=[150,215],RL=190;let s='';
+  s+=agArc(o,a,b,60,AGC.B);
+  s+=agSeg(o,agP(o,a,RL))+agSeg(o,agP(o,b,RL));
+  if(extra){s+=agSeg(o,agP(o,extra,RL));}
+  s+=agDot(o);
+  if(lab!=null)s+=agTxt(o,(a+b)/2,agLR(b-a,100),lab,agCol(lab)||AGC.B);
+  return agSvg(W,H,s);}
+/* adjacent angles NOT on a straight line: rays at 0, m, e. labs [lower, upper] */
+function agBent(m,e,lab){const W=440,H=270,o=[110,235],RL=200;let s='';
+  s+=agArc(o,0,m,62,AGC.B)+agArc(o,m,e,50,AGC.O);
+  [0,m,e].forEach(d=>{s+=agSeg(o,agP(o,d,RL));});
+  s+=agDot(o);
+  s+=agTxt(o,m/2,agLR(m,100),lab[0],agCol(lab[0])||AGC.B);
+  s+=agTxt(o,(m+e)/2,agLR(e-m,92),lab[1],agCol(lab[1])||AGC.O);
+  return agSvg(W,H,s);}
+/* vertical: line1 horizontal rotated by rot, line2 at rot+a. labs=[right(0), top(a..180), left(180), bottom] relative to line1 */
+function agVert(a,lab,rot,opt){opt=opt||{};rot=rot||0;const W=440,H=300,o=[220,150],L=135;
+  let s=agLine(o,rot,L+15)+agLine(o,rot+a,L+15);
+  const secs=[[0,a],[a,180],[180,180+a],[180+a,360]];
+  const cols=[AGC.B,AGC.O,AGC.B,AGC.O];
+  secs.forEach((sc,i)=>{s+=agArc(o,rot+sc[0],rot+sc[1],i%2?46:58,cols[i]);});
+  if(opt.bis!=null){const sc=secs[opt.bis];const m=(sc[0]+sc[1])/2;s+=agSeg(o,agP(o,rot+m,L),AGC.G,'stroke-dasharray="12 9"');}
+  s+=agDot(o);
+  secs.forEach((sc,i)=>{let t=lab[i];if(t==null)return;
+    if(opt.bis===i){const m=(sc[0]+sc[1])/2;const parts=Array.isArray(t)?t:[t,t];
+      s+=agTxt(o,rot+(sc[0]+m)/2,agLR(m-sc[0],84),parts[0],agCol(parts[0])||AGC.G,22);
+      s+=agTxt(o,rot+(m+sc[1])/2,agLR(sc[1]-m,84),parts[1],agCol(parts[1])||AGC.G,22);return;}
+    s+=agTxt(o,rot+(sc[0]+sc[1])/2,agLR(sc[1]-sc[0],i%2?86:96),t,agCol(t)||cols[i]);});
+  return agSvg(W,H,s);}
+/* bisector: rays at s0 and s0+w, bisector dashed. lab=[first half, second half]; whole: label of whole angle outside */
+function agBis(w,lab,s0,opt){opt=opt||{};s0=s0==null?10:s0;const W=440,H=280,o=[90,240],RL=230;
+  let s=agArc(o,s0,s0+w/2,70,AGC.B)+agArc(o,s0+w/2,s0+w,70,AGC.O);
+  s+=agSeg(o,agP(o,s0,RL))+agSeg(o,agP(o,s0+w,RL));
+  s+=agSeg(o,agP(o,s0+w/2,RL+10),AGC.G,'stroke-dasharray="12 9"');
+  s+=agDot(o);
+  const r=agLR(w/2,112);
+  if(lab[0]!=null)s+=agTxt(o,s0+w/4,r,lab[0],agCol(lab[0])||AGC.B);
+  if(lab[1]!=null)s+=agTxt(o,s0+3*w/4,r,lab[1],agCol(lab[1])||AGC.O);
+  if(opt.whole!=null){const m0=s0+w/2;let bp=agP(o,m0,r+58);const side=(m0>90?-1:1);bp=[bp[0]+side*46,bp[1]];
+    s+='<text x="'+agF(bp[0])+'" y="'+agF(bp[1]+8)+'" text-anchor="middle" font-size="22" font-weight="700" fill="'+AGC.K+'" stroke="#fff" stroke-width="5" paint-order="stroke">'+opt.whole+'</text>';}
+  return agSvg(W,H,s);}
+/* candidate bisector: rays at s0, s0+w, inner ray at s0+k (not dashed). labels of the two parts */
+function agCand(w,k,lab,s0){s0=s0==null?10:s0;const W=440,H=280,o=[90,240],RL=230;
+  let s=agArc(o,s0,s0+k,70,AGC.B)+agArc(o,s0+k,s0+w,70,AGC.O);
+  s+=agSeg(o,agP(o,s0,RL))+agSeg(o,agP(o,s0+w,RL))+agSeg(o,agP(o,k+s0,RL),AGC.G);
+  s+=agDot(o);
+  s+=agTxt(o,s0+k/2,agLR(k,112),lab[0],AGC.B);
+  s+=agTxt(o,s0+(k+w)/2,agLR(w-k,112),lab[1],AGC.O);
+  return agSvg(W,H,s);}
+/* ---------- question helpers ---------- */
+const agD=n=>n+'°';
+const agM=(t,why)=>({t,why});
+/* numeric option: expression string shown LTR */
+const N=(t,why)=>({t,why,num:true});
+const AG_Q=[];
+function agQ(part,id,ask,svg,opts,ok,extra){AG_Q.push(Object.assign({part,id,ask,svg,opts,ok},extra||{}));}
+/* ===== חלק 1: זוויות צמודות ===== */
+agQ(1,'a1','איזה סוג זוויות הן α ו־β בציור?',agAdj(65,['α','β']),
+  [{t:'זוויות צמודות'},{t:'זוויות קודקודיות'},{t:'זווית וחוצה שלה'}],0,
+  {okx:'הן זו ליד זו, יש להן צלע משותפת, ושתי הצלעות האחרות יוצרות קו ישר. לכן אלה זוויות צמודות, והסכום שלהן 180°.',
+   wx:['','קודקודיות נוצרות רק כששני ישרים נחתכים, והן נמצאות זו מול זו. כאן יש קו ישר אחד וקרן, והזוויות זו ליד זו.','אין כאן קרן שמחלקת זווית לשני חלקים. הקרן יוצרת עם הקו הישר שתי זוויות צמודות.']});
+agQ(1,'a2','האם α ו־β בציור הן זוויות צמודות?',agBent(50,115,['α','β']),
+  [{t:'לא, כי הצלעות החיצוניות לא יוצרות קו ישר'},{t:'כן, כי הן זו ליד זו ויש להן צלע משותפת'},{t:'כן, כי הן זוויות קודקודיות'}],0,
+  {okx:'זוויות צמודות חייבות להיות זו ליד זו על קו ישר. כאן הצלעות החיצוניות לא נמצאות על קו ישר, ולכן אלה לא זוויות צמודות.',
+   wx:['','נכון שהן זו ליד זו ויש להן צלע משותפת, אבל זה לא מספיק: הצלעות החיצוניות צריכות ליצור קו ישר, וכאן הן לא.','זוויות קודקודיות נמצאות זו מול זו, וכאן הזוויות זו ליד זו. וגם: קודקודיות הן לא צמודות.']});
+agQ(1,'a3','בציור זוויות צמודות. מה גודלה של x?',agAdj(50,['50°','x']),
+  [N('180° − 50° = 130°'),N('90° − 50° = 40°','צמודות משלימות ל־180°, לא ל־90°. 90° זה סכום של זוויות משלימות לזווית ישרה.'),N('x = 50°','זוויות צמודות שוות רק כששתיהן 90°. כאן אחת 50°, ולכן השנייה גדולה יותר.'),N('180° + 50° = 230°','מחברים את הזווית הנתונה ל־180°, אבל צריך לחסר אותה מ־180°, כי הסכום של שתיהן הוא 180°.')],0,
+  {okx:'זוויות צמודות סכומן 180°, ולכן מחסרים את הזווית הנתונה מ־180°.',calc:'180° − 50° = 130°'});
+agQ(1,'a4','בציור זוויות צמודות. מה גודלה של x?',agAdj(115,['x','115°']),
+  [N('180° − 115° = 65°'),N('115° − 90° = 25°','החיסור מ־90° לא מתאים כאן. זוויות צמודות סכומן 180°.'),N('x = 115°','הזוויות צמודות, לא קודקודיות. הן שוות רק אם כל אחת 90°.'),N('180° − 65° = 115°','זה חישוב הפוך: 115° היא הזווית הנתונה, ו־x היא ההשלמה שלה ל־180°.')],0,
+  {okx:'זוויות צמודות סכומן 180°.',calc:'180° − 115° = 65°'});
+agQ(1,'a5','בציור זוויות צמודות. מה גודלה של x?',agAdj(72,['72°','x']),
+  [N('180° − 72° = 108°'),N('90° − 72° = 18°','צמודות משלימות ל־180°, לא ל־90°.'),N('x = 72°','צמודות שוות רק כששתיהן 90°. 72° קטנה מ־90°, ולכן השנייה גדולה מ־90°.'),N('360° − 72° = 288°','360° זה סכום הזוויות סביב נקודה, לא של זוג זוויות צמודות.')],0,
+  {okx:'זוויות צמודות סכומן 180°.',calc:'180° − 72° = 108°'});
+agQ(1,'a6','בציור זוויות צמודות. מה גודלה של x?',agAdj(38,['x','142°']),
+  [N('180° − 142° = 38°'),N('142° − 90° = 52°','לא מחסרים 90°. הסכום של זוויות צמודות הוא 180°.'),N('x = 142°','הזווית השנייה לא שווה לנתונה, כי צמודות שוות רק כששתיהן 90°.'),N('180° − 38° = 142°','זה נותן שוב את הזווית הנתונה. מחסרים את 142° מ־180°.')],0,
+  {okx:'זוויות צמודות סכומן 180°.',calc:'180° − 142° = 38°'});
+agQ(1,'a7','בציור זוויות צמודות. הזווית הגדולה גדולה פי 2 מהקטנה. מה גודלה של x (הקטנה)?',agAdj(60,['x','2x']),
+  [N('180° : 3 = 60°'),N('180° : 2 = 90°','חלוקה ל־2 מתאימה רק אם הזוויות שוות. כאן יש חלק אחד ועוד שני חלקים, כלומר 3 חלקים.'),N('180° : 4 = 45°','חילקת ל־4, אבל x + 2x הם 3 חלקים שווים, לא 4.'),N('x = 120°','120° היא הזווית הגדולה (2x), ו־x היא הקטנה.')],0,
+  {okx:'הקטנה היא x והגדולה 2x, ויחד 3 חלקים שסכומם 180°.',calc:'x + 2x = 3x = 180°   ⇒   x = 180° : 3 = 60°'});
+agQ(1,'a8','בציור זוויות צמודות. הזווית הגדולה גדולה פי 3 מהקטנה. מה גודלה של x (הקטנה)?',agAdj(45,['x','3x']),
+  [N('180° : 4 = 45°'),N('180° : 3 = 60°','חילקת ל־3, אבל x + 3x הם 4 חלקים שווים.'),N('180° : 2 = 90°','חלוקה ל־2 מתאימה רק לזוויות שוות.'),N('x = 135°','135° היא הזווית הגדולה (3x), לא x.')],0,
+  {okx:'הקטנה x והגדולה 3x, ויחד 4 חלקים שסכומם 180°.',calc:'x + 3x = 4x = 180°   ⇒   x = 180° : 4 = 45°'});
+agQ(1,'a9','בציור זוויות צמודות. הגדולה גדולה ב־40° מהקטנה. מה גודלה של x (הקטנה)?',agAdj(70,['x','x + 40°']),
+  [N('(180° − 40°) : 2 = 70°'),N('(180° + 40°) : 2 = 110°','הוספת 40° במקום להחסיר. 110° היא דווקא הזווית הגדולה.'),N('180° − 40° = 140°','חיסרת את ההפרש, אבל לא חילקת ל־2. אחרי שמורידים את ההפרש נשארות שתי זוויות קטנות שוות.'),N('180° : 2 = 90°','זה נכון רק אם הזוויות שוות, וכאן יש ביניהן הפרש של 40°.')],0,
+  {okx:'מורידים את ההפרש מ־180°, ומחלקים את מה שנשאר לשתי זוויות קטנות שוות.',calc:'x + (x + 40°) = 180°   ⇒   2x = 140°   ⇒   x = 70°'});
+agQ(1,'a10','בציור זוויות צמודות. הגדולה גדולה ב־30° מהקטנה. מה גודלה של x (הגדולה)?',agAdj(75,['x − 30°','x']),
+  [N('(180° + 30°) : 2 = 105°'),N('(180° − 30°) : 2 = 75°','זה גודל הזווית הקטנה. x היא הגדולה, ולכן מוסיפים את ההפרש.'),N('180° − 30° = 150°','לא חילקת ל־2.'),N('180° : 2 = 90°','זה נכון רק אם הזוויות שוות.')],0,
+  {okx:'x היא הגדולה, והקטנה היא x − 30°.',calc:'x + (x − 30°) = 180°   ⇒   2x = 210°   ⇒   x = 105°'});
+/* ===== חלק 2: זוויות קודקודיות ===== */
+agQ(2,'b1','איזה סוג זוויות הן α ו־β בציור?',agVert(50,['α',null,'β',null]),
+  [{t:'זוויות קודקודיות'},{t:'זוויות צמודות'},{t:'זווית וחוצה שלה'}],0,
+  {okx:'שני ישרים נחתכים, ו־α ו־β נמצאות זו מול זו. לכן אלה זוויות קודקודיות, והן שוות.',
+   wx:['','צמודות נמצאות זו ליד זו על קו ישר וסכומן 180°. כאן α ו־β נמצאות זו מול זו.','אין כאן קרן שמחלקת זווית.']});
+agQ(2,'b2','איזה סוג זוויות הן α ו־β בציור?',agVert(65,['α','β',null,null],10),
+  [{t:'זוויות צמודות'},{t:'זוויות קודקודיות'},{t:'שתי זוויות חדות'}],0,
+  {okx:'α ו־β זו ליד זו, והצלעות החיצוניות שלהן יוצרות קו ישר. לכן הן צמודות וסכומן 180°.',
+   wx:['','קודקודיות נמצאות זו מול זו. כאן α ו־β זו ליד זו.','אחת מהן קהה, ולכן אי אפשר ששתיהן חדות. וגם זו לא התשובה לשאלה על הסוג.']});
+agQ(2,'b3','שני ישרים נחתכים. מה גודלה של x?',agVert(48,['48°',null,'x',null]),
+  [N('x = 48°'),N('180° − 48° = 132°','132° היא הזווית הצמודה ל־48°. x נמצאת מול 48°, וזוויות קודקודיות שוות.'),N('90° − 48° = 42°','אין כאן זווית ישרה. זוויות קודקודיות פשוט שוות.'),N('48° : 2 = 24°','אין כאן חוצה זווית, ולכן לא מחלקים ל־2.')],0,
+  {okx:'x נמצאת מול 48°, ולכן הן זוויות קודקודיות ושוות.',calc:'x = 48°'});
+agQ(2,'b4','שני ישרים נחתכים. מה גודלה של x?',agVert(125,['x',null,'125°',null],0),
+  [N('x = 125°'),N('180° − 125° = 55°','55° היא הזווית הצמודה. x נמצאת מול 125°, ולכן שווה לה.'),N('125° : 2 = 62.5°','לא מחלקים זווית קודקודית ל־2.'),N('360° − 125° = 235°','זווית לא יכולה להיות 235° בציור כזה, ואין צורך ב־360°.')],0,
+  {okx:'x מול 125°, וזוויות קודקודיות שוות.',calc:'x = 125°'});
+agQ(2,'b5','שני ישרים נחתכים. מה גודלה של x?',agVert(62,['62°','x',null,null]),
+  [N('180° − 62° = 118°'),N('x = 62°','62° היא הזווית שמול הנתונה. x נמצאת לידה על קו ישר, ולכן היא צמודה לה.'),N('90° − 62° = 28°','צמודות משלימות ל־180°, לא ל־90°.'),N('62° : 2 = 31°','אין כאן חוצה זווית.')],0,
+  {okx:'x צמודה ל־62°, ולכן הסכום שלהן 180°.',calc:'180° − 62° = 118°'});
+agQ(2,'b6','שני ישרים נחתכים. אחת הזוויות היא 40°. מה הגדלים של ארבע הזוויות?',agVert(40,['40°','α','β','γ']),
+  [N('40°, 140°, 40°, 140°'),N('40°, 40°, 40°, 40°','רק הזוויות שמול זו שוות. הזוויות שליד הן צמודות ומשלימות ל־180°.'),N('40°, 50°, 40°, 50°','50° לא משלימה את 40° ל־180°.'),N('40°, 140°, 140°, 40°','בדקת את הסדר סביב הקודקוד: זוויות סמוכות צריכות להשלים ל־180°, ושתי זוויות של 140° לא יכולות להיות צמודות.')],0,
+  {okx:'הזווית שמול 40° שווה לה. כל זווית שליד היא צמודה:',calc:'180° − 40° = 140°'});
+agQ(2,'b7','שני ישרים נחתכים. אחת הזוויות היא 110°. מה הגדלים של ארבע הזוויות?',agVert(70,['α','110°','β','γ']),
+  [N('70°, 110°, 70°, 110°'),N('110°, 110°, 110°, 110°','רק זוויות קודקודיות שוות. הצמודות משלימות ל־180°.'),N('110°, 70°, 110°, 90°','90° לא משלימה את 110° ל־180°.'),N('70°, 110°, 110°, 70°','שתי זוויות של 110° לא יכולות להיות צמודות, כי הסכום שלהן 220°.')],0,
+  {okx:'מול 110° יש גם 110°. הזוויות שליד צמודות:',calc:'180° − 110° = 70°'});
+agQ(2,'b8','איזו זווית היא קודקודית ל־α?',agVert(55,['α','β','γ','δ'],15),
+  [{t:'γ'},{t:'β'},{t:'δ'},{t:'α'}],0,
+  {okx:'זווית קודקודית נמצאת מול הזווית, מעבר לקודקוד. מול α נמצאת γ.',
+   wx:['','β נמצאת ליד α, ולכן היא צמודה לה ולא קודקודית.','δ נמצאת ליד α, מהצד השני, ולכן היא צמודה לה.','α היא הזווית עצמה, לא הזווית שמולה.']});
+agQ(2,'b9','שני ישרים נחתכים. מה גודלה של x?',agVert(75,['75°',null,'x',null],-12),
+  [N('x = 75°'),N('180° − 75° = 105°','105° היא הזווית הצמודה ל־75°. x נמצאת מולה.'),N('75° : 2 = 37.5°','אין כאן חוצה זווית.'),N('90° − 75° = 15°','זוויות קודקודיות לא קשורות ל־90°.')],0,
+  {okx:'x מול 75°, וזוויות קודקודיות שוות.',calc:'x = 75°'});
+agQ(2,'b10','שני ישרים נחתכים. מה גודלה של x?',agVert(150,['150°','x',null,null]),
+  [N('180° − 150° = 30°'),N('x = 150°','150° היא הזווית שמול הנתונה. x צמודה לה.'),N('150° − 90° = 60°','צמודות משלימות ל־180°, לא ל־90°.'),N('150° : 2 = 75°','אין כאן חוצה זווית.')],0,
+  {okx:'x צמודה ל־150°, וסכום זוויות צמודות הוא 180°.',calc:'180° − 150° = 30°'});
+/* ===== חלק 3: חוצה זווית ===== */
+agQ(3,'c1','הקו המקווקו חוצה את הזווית. מה גודלה של x?',agBis(80,['x',null],10,{whole:'80°'}),
+  [N('80° : 2 = 40°'),N('x = 80°','80° היא כל הזווית. החוצה מחלק אותה לשני חצאים.'),N('80° − 2° = 78°','חוצה מחלק ל־2, לא מחסר 2°.'),N('80° × 2 = 160°','כופלים ב־2 כשמחפשים את כל הזווית מתוך חצי. כאן נתון השלם ומחפשים חצי.')],0,
+  {okx:'חוצה זווית מחלק את הזווית לשתי זוויות שוות, ולכן כל חצי הוא מחצית.',calc:'x = 80° : 2 = 40°'});
+agQ(3,'c2','הקו המקווקו חוצה את הזווית. כל הזווית היא 130°. מה גודלה של x?',agBis(130,['x',null],25,{whole:'130°'}),
+  [N('130° : 2 = 65°'),N('x = 130°','זה כל הזווית, לא החצי.'),N('180° − 130° = 50°','אין כאן זוויות צמודות. חוצה זווית מחלק ל־2.'),N('130° × 2 = 260°','כפל מתאים כשמחפשים את השלם מתוך חצי.')],0,
+  {okx:'החוצה מחלק את הזווית לשני חצאים שווים.',calc:'x = 130° : 2 = 65°'});
+agQ(3,'c3','הקו המקווקו חוצה את הזווית. מה גודלה של x?',agBis(46,['23°','x'],20),
+  [N('x = 23°'),N('23° × 2 = 46°','46° היא כל הזווית. x היא החצי השני, והוא שווה לחצי הנתון.'),N('180° − 23° = 157°','אין כאן זוויות צמודות.'),N('23° : 2 = 11.5°','לא מחלקים את החצי שוב.')],0,
+  {okx:'שני החצאים שיוצר החוצה שווים.',calc:'x = 23°'});
+agQ(3,'c4','הקו המקווקו חוצה את הזווית. מה גודלה של כל הזווית x?',agBis(72,['36°','36°'],15,{whole:'x'}),
+  [N('36° × 2 = 72°'),N('x = 36°','36° היא רק חצי מהזווית.'),N('36° : 2 = 18°','חילקת במקום להכפיל. כל הזווית גדולה מהחצי.'),N('180° − 36° = 144°','אין כאן זוויות צמודות.')],0,
+  {okx:'כל הזווית מורכבת משני חצאים שווים.',calc:'x = 36° + 36° = 36° × 2 = 72°'});
+agQ(3,'c5','הקו המקווקו חוצה את הזווית. מה גודלה של כל הזווית x?',agBis(104,['52°',null],8,{whole:'x'}),
+  [N('52° × 2 = 104°'),N('x = 52°','52° היא רק החצי המסומן.'),N('52° : 2 = 26°','חילקת במקום להכפיל.'),N('180° − 52° = 128°','אין כאן זוויות צמודות.')],0,
+  {okx:'החצי השני שווה גם הוא 52°.',calc:'x = 52° × 2 = 104°'});
+agQ(3,'c6','הקו המקווקו חוצה את הזווית. מה גודלה של כל הזווית x?',agBis(50,['25°','25°'],30,{whole:'x'}),
+  [N('25° × 2 = 50°'),N('x = 25°','זה רק חצי.'),N('180° − 25° = 155°','אין כאן זוויות צמודות.'),N('90° − 25° = 65°','אין כאן קשר ל־90°.')],0,
+  {okx:'שני החצאים שווים.',calc:'x = 25° × 2 = 50°'});
+agQ(3,'c7','האם הקרן הירוקה היא חוצה זווית?',agCand(80,40,['40°','40°']),
+  [{t:'כן, כי שני החלקים שווים'},{t:'לא, כי החוצה חייב ליצור שתי זוויות של 90°'},{t:'לא, כי 40° + 40° = 80°'}],0,
+  {okx:'חוצה זווית מחלק את הזווית לשני חלקים שווים. כאן שני החלקים 40°, ולכן הקרן היא חוצה זווית.',
+   wx:['','החוצה לא חייב ליצור זוויות של 90°. הוא רק צריך לחלק לשני חלקים שווים, וזה מה שקורה כאן.','דווקא הסכום 80° הוא כל הזווית, ושני החלקים שווים, ולכן זו כן חצייה.']});
+agQ(3,'c8','האם הקרן הירוקה היא חוצה זווית?',agCand(90,30,['30°','60°'],15),
+  [{t:'לא, כי שני החלקים לא שווים'},{t:'כן, כי 30° + 60° = 90°'},{t:'כן, כי הקרן יוצאת מהקודקוד'}],0,
+  {okx:'חוצה זווית חייב ליצור שני חלקים שווים. כאן 30° ו־60° לא שווים, ולכן הקרן אינה חוצה זווית.',
+   wx:['','הסכום הוא כל הזווית, אבל זה לא אומר שהחלקים שווים.','כל קרן של הזווית יוצאת מהקודקוד. חוצה הוא רק קרן שמחלקת לשני חלקים שווים.']});
+agQ(3,'c9','הקו המקווקו חוצה את הזווית. כל הזווית היא 160°. מה גודלה של x?',agBis(160,['x',null],5,{whole:'160°'}),
+  [N('160° : 2 = 80°'),N('x = 160°','זה כל הזווית.'),N('180° − 160° = 20°','אין כאן זוויות צמודות.'),N('160° − 2° = 158°','מחלקים ל־2, לא מחסרים 2°.')],0,
+  {okx:'כל חצי הוא מחצית מהזווית.',calc:'x = 160° : 2 = 80°'});
+agQ(3,'c10','הקו המקווקו חוצה את הזווית. מה גודלה של כל הזווית x?',agBis(88,['44°',null],12,{whole:'x'}),
+  [N('44° × 2 = 88°'),N('x = 44°','זה רק החצי.'),N('44° : 2 = 22°','חילקת במקום להכפיל.'),N('180° − 44° = 136°','אין כאן זוויות צמודות.')],0,
+  {okx:'כל הזווית היא פעמיים החצי.',calc:'x = 44° × 2 = 88°'});
+/* ===== חלק 4: מעורב ===== */
+agQ(4,'d1','הקו המקווקו חוצה את הזווית הצמודה לזווית של 40°. מה גודלה של x?',agAdj(40,['40°','x','x'],{bis:true}),
+  [N('(180° − 40°) : 2 = 70°'),N('180° − 40° = 140°','140° היא כל הזווית הצמודה. x היא רק החצי שלה.'),N('40° : 2 = 20°','חילקת את הזווית הנתונה, אבל החוצה מחלק את הזווית הצמודה לה.'),N('(180° − 40°) : 2 + 40° = 110°','הוספת את 40° בלי צורך.')],0,
+  {okx:'קודם מוצאים את הזווית הצמודה, ואחר כך מחלקים אותה ל־2.',calc:'180° − 40° = 140°\n140° : 2 = 70°'});
+agQ(4,'d2','הקו המקווקו חוצה את הזווית הצמודה לזווית של 64°. מה גודלה של x?',agAdj(64,['64°','x','x'],{bis:true}),
+  [N('(180° − 64°) : 2 = 58°'),N('180° − 64° = 116°','116° היא כל הזווית הצמודה, לא החצי.'),N('64° : 2 = 32°','חילקת את 64°, אבל החוצה נמצא בזווית הצמודה.'),N('90° − 64° = 26°','צמודות משלימות ל־180°, לא ל־90°.')],0,
+  {okx:'קודם הזווית הצמודה, אחר כך חצי ממנה.',calc:'180° − 64° = 116°\n116° : 2 = 58°'});
+agQ(4,'d3','הקו המקווקו חוצה את הזווית שמול הזווית של 80°. מה גודלה של x?',agVert(80,['80°',null,['x','x'],null],0,{bis:2}),
+  [N('80° : 2 = 40°'),N('(180° − 80°) : 2 = 50°','חילקת את הזווית הצמודה. החוצה נמצא בזווית שמול 80°, והיא שווה 80°.'),N('x = 80°','80° היא כל הזווית שמול, ו־x היא החצי שלה.'),N('180° − 80° = 100°','100° היא הזווית הצמודה, והשאלה היא על חצי מהזווית שמול.')],0,
+  {okx:'הזווית שמול 80° היא זווית קודקודית ולכן שווה 80°. החוצה מחלק אותה ל־2.',calc:'x = 80° : 2 = 40°'});
+agQ(4,'d4','שני ישרים נחתכים. מה גודלה של x?',agVert(70,['70°','x',null,null]),
+  [N('180° − 70° = 110°'),N('x = 70°','70° היא הזווית שמול הנתונה. x צמודה לה.'),N('70° : 2 = 35°','אין כאן חוצה זווית.'),N('90° − 70° = 20°','צמודות משלימות ל־180°.')],0,
+  {okx:'x צמודה ל־70°.',calc:'180° − 70° = 110°'});
+agQ(4,'d5','הקו המקווקו חוצה את הזווית. מה גודלה של כל הזווית x?',agBis(66,['33°','33°'],18,{whole:'x'}),
+  [N('33° × 2 = 66°'),N('x = 33°','זה רק חצי.'),N('180° − 33° = 147°','אין כאן זוויות צמודות.'),N('33° : 2 = 16.5°','חילקת במקום להכפיל.')],0,
+  {okx:'כל הזווית היא שני החצאים יחד.',calc:'x = 33° × 2 = 66°'});
+agQ(4,'d6','בציור זוויות צמודות. אחת גדולה פי 2 מהשנייה. מה גודלה של x (הגדולה)?',agAdj(120,['2x','x']),
+  [N('180° : 3 × 2 = 120°'),N('180° : 3 = 60°','60° היא הזווית הקטנה. x היא הגדולה, פי 2 ממנה.'),N('180° : 2 = 90°','הזוויות לא שוות.'),N('180° − 2° = 178°','פי 2 אומר כפל, לא חיסור של 2°.')],0,
+  {okx:'הקטנה היא חלק אחד והגדולה שני חלקים, יחד 3 חלקים.',calc:'2x + x = 180°   ⇒   x = 60°   ⇒   2x = 120°'});
+agQ(4,'d7','איזה סוג זוויות הן α ו־β בציור?',agVert(48,['β',null,'α',null],20),
+  [{t:'זוויות קודקודיות'},{t:'זוויות צמודות'},{t:'חוצה זווית'}],0,
+  {okx:'α ו־β נמצאות זו מול זו בין שני ישרים נחתכים, ולכן הן קודקודיות ושוות.',
+   wx:['','צמודות נמצאות זו ליד זו. כאן הן זו מול זו.','אין כאן קרן שמחלקת זווית.']});
+agQ(4,'d8','בציור זוויות צמודות. מה גודלה של x?',agAdj(85,['85°','x']),
+  [N('180° − 85° = 95°'),N('x = 85°','צמודות שוות רק כששתיהן 90°.'),N('90° − 85° = 5°','צמודות משלימות ל־180°, לא ל־90°.'),N('180° + 85° = 265°','מחסרים מ־180°, לא מחברים.')],0,
+  {okx:'זוויות צמודות סכומן 180°.',calc:'180° − 85° = 95°'});
+agQ(4,'d9','הקו המקווקו חוצה את הזווית הצמודה לזווית של 100°. מה גודלה של x?',agAdj(100,['100°','x','x'],{bis:true}),
+  [N('(180° − 100°) : 2 = 40°'),N('180° − 100° = 80°','80° היא כל הזווית הצמודה, ו־x היא החצי שלה.'),N('100° : 2 = 50°','חילקת את 100°, אבל החוצה נמצא בזווית הצמודה.'),N('(180° − 100°) × 2 = 160°','כופלים כשמחפשים שלם מתוך חצי. כאן מחפשים חצי.')],0,
+  {okx:'קודם הזווית הצמודה, אחר כך חצי ממנה.',calc:'180° − 100° = 80°\n80° : 2 = 40°'});
+agQ(4,'d10','הקו המקווקו חוצה את הזווית. מה גודלה של x?',agBis(110,['55°','x'],6),
+  [N('x = 55°'),N('55° × 2 = 110°','110° היא כל הזווית. x היא החצי השני.'),N('180° − 55° = 125°','אין כאן זוויות צמודות.'),N('55° : 2 = 27.5°','לא מחלקים את החצי שוב.')],0,
+  {okx:'שני החצאים שווים.',calc:'x = 55°'});
+
+/* ---------- state (own key) ---------- */
+let AGSTORE=(()=>{try{const o=JSON.parse(localStorage.getItem(AG_KEY)||'null');return o&&typeof o==='object'?o:null;}catch(e){return null;}})();
+function agState(){let s=AGSTORE;if(!s&&typeof SAVE!=='undefined'&&SAVE&&SAVE.ang45&&typeof SAVE.ang45==='object')s=SAVE.ang45;
+  if(!s||typeof s!=='object'||Array.isArray(s))s={};
+  if(!s.it||typeof s.it!=='object'||Array.isArray(s.it))s.it={};
+  if(!s.done||typeof s.done!=='object'||Array.isArray(s.done))s.done={};
+  if(!s.miss||typeof s.miss!=='object'||Array.isArray(s.miss))s.miss={};
+  AGSTORE=s;return s;}
+function agPersist(){const s=agState();s._ts=Date.now();try{localStorage.setItem(AG_KEY,JSON.stringify(s));}catch(e){}
+  try{if(typeof SAVE!=='undefined'&&SAVE){SAVE.ang45=JSON.parse(JSON.stringify(s));persist();}}catch(e){}}
+const AG_ITEMS={};AG_Q.forEach(q=>{AG_ITEMS[q.id]=q;});
+const AG_PARTS=[1,2,3,4].map(n=>({n,id:'p'+n,t:'חלק '+n+' · '+['זוויות צמודות','זוויות קודקודיות','חוצה זווית','מעורב: שלושת הנושאים'][n-1],ids:AG_Q.filter(q=>q.part===n).map(q=>q.id)}));
+const agPart=n=>AG_PARTS.find(p=>p.n===n);
+function agRec(id){const s=agState();let r=s.it[id];if(!r||typeof r!=='object')r=s.it[id]={c:0,w:0};r.c=Math.max(0,Math.min(AG_NEED,+r.c||0));return r;}
+const agMastered=id=>agRec(id).c>=AG_NEED;
+const agPartDone=p=>!!agState().done[p.id]||p.ids.every(agMastered);
+const agMN=p=>p.ids.filter(agMastered).length;
+const agDots=c=>'<span class="msdots" aria-label="'+c+' מתוך 3">'+[0,1,2].map(i=>'<i class="'+(i<c?'on':'')+'"></i>').join('')+'</span>';
+const agEsc=t=>escH2(t);
+function agOptHtml(o){return o.num?'<span dir="ltr" class="agmath">'+agEsc(o.t)+'</span>':'<span>'+agEsc(o.t)+'</span>';}
+function agCalc(c){return c?'<div class="agcalc" dir="ltr">'+agEsc(c).replace(/\n/g,'<br>')+'</div>':'';}
+function agExplain(q,chosenIdx){const ok=q.opts[q.ok];
+  let h='<div class="tbokline">✅ התשובה הנכונה: '+agOptHtml(ok)+'</div>';
+  h+='<div>'+q.okx+'</div>'+agCalc(q.calc);
+  if(chosenIdx!=null&&chosenIdx!==q.ok){const c=q.opts[chosenIdx];const why=q.wx?q.wx[chosenIdx]:c.why;
+    h+='<div class="tbwhy">❌ בחרת '+agOptHtml(c)+'. '+(why||'')+'</div>';}
+  return h;}
+/* ---------- screens ---------- */
+let AGS=null;
+function agEnsure(){if(document.getElementById('ang45'))return;const s=document.createElement('section');s.id='ang45';s.className='screen';s.innerHTML='<div class="home tbwrap agwrap" id="agBody"></div>';document.body.appendChild(s);}
+function agShow(){try{closeModal();}catch(e){}document.querySelectorAll('section.screen').forEach(x=>x.classList.remove('on'));document.getElementById('ang45').classList.add('on');window.scrollTo(0,0);}
+function agMathPage(){AGS=null;try{localStorage.setItem(KID_KEY,'adam');}catch(e){}openSubjPage('math');}
+function agExplainPics(){
+  const s1=agAdj(50,['50°','130°']);
+  const s2=agVert(50,['50°','130°','50°','130°']);
+  const s3=agBis(80,['40°','40°'],0);
+  const c=(n,t,d,s,f)=>'<div class="agexp"><b>'+n+'. '+t+'</b><div class="agexpd">'+d+'</div>'+s+'<div class="agcalc" dir="ltr">'+f+'</div></div>';
+  return '<details class="agexpbox" open><summary>📘 הסבר קצר: שלושת הנושאים</summary>'
+   +c(1,'זוויות צמודות','זו ליד זו על קו ישר, והסכום שלהן 180 מעלות.',s1,'50° + 130° = 180°')
+   +c(2,'זוויות קודקודיות','זו מול זו, והן שוות (אותו צבע = אותו גודל).',s2,'50° = 50° &nbsp;&nbsp; 130° = 130°')
+   +c(3,'חוצה זווית','הקו המקווקו מחלק את הזווית לשתי זוויות שוות.',s3,'80° : 2 = 40°')+'</details>';}
+function agLobby(){agEnsure();AGS=null;try{localStorage.setItem(KID_KEY,'adam');}catch(e){}
+  const s=agState();const dn=AG_PARTS.filter(agPartDone).length;
+  const card=p=>{const m=agMN(p),d=agPartDone(p);
+    return '<div class="tbpart '+(d?'fin':'')+'"><div class="tbpt"><b>'+p.t+'</b><span>'+p.ids.length+' שאלות</span></div>'
+     +'<div class="tbbar"><i style="width:'+Math.round(m/p.ids.length*100)+'%"></i></div>'
+     +'<div class="tbpp">'+(d?'✅ הושלם (100%)':'שלטת ב־'+m+' מתוך '+p.ids.length)+'</div>'
+     +'<button class="btn '+(d?'ghost':'green')+' small" data-p="'+p.n+'">'+(d?'🔁 לתרגל שוב':m?'▶ להמשיך':'▶ להתחיל')+'</button></div>';};
+  const miss=Object.keys(s.miss).filter(id=>AG_ITEMS[id]);
+  document.getElementById('agBody').innerHTML='<div class="sphead"><button class="btn ghost small" id="agBack">→ לחשבון</button></div>'
+   +'<h1>📐 '+AG_TITLE+'</h1>'
+   +'<div class="tbinfo">🧒 אדם · בוחרים תשובה מתוך האפשרויות. בכל אפשרות מופיע החישוב.<br>'
+   +'📌 כל שאלה צריך לענות נכון <b>3 פעמים</b>. שאלה שטעית בה חוזרת אחרי 2–3 שאלות. חלק נחשב <b>הושלם רק ב־100%</b>.<br>הושלמו <b>'+dn+'</b> מתוך '+AG_PARTS.length+' חלקים.</div>'
+   +'<div class="tbparts">'+AG_PARTS.map(card).join('')+'</div>'
+   +agExplainPics()
+   +(miss.length?'<details class="tbmissbox"><summary>📕 שאלות שטעיתי בהן ('+miss.length+')</summary>'+miss.map(id=>{const q=AG_ITEMS[id];return '<div class="tbmissrow">'+agEsc(q.ask)+' '+(agMastered(id)?'<small>✅ כבר שולט</small>':agDots(agRec(id).c))+'</div>';}).join('')+'</details>':'');
+  agShow();
+  document.getElementById('agBack').onclick=agMathPage;
+  document.querySelectorAll('#agBody [data-p]').forEach(b=>b.onclick=()=>agStart(+b.dataset.p));}
+function agStart(n){agEnsure();const p=agPart(n);if(!p)return agLobby();
+  try{localStorage.setItem(KID_KEY,'adam');}catch(e){}
+  if(agPartDone(p)){p.ids.forEach(id=>{agRec(id).c=0;});delete agState().done[p.id];agPersist();}
+  const ids=shuffle(p.ids.filter(id=>!agMastered(id)));
+  AGS={p,queue:ids.map(id=>({id})),cur:null,answered:false,n:0,ok:0,bad:0,missed:{},lockUntil:0};agNext();}
+function agNext(){const S=AGS;if(!S)return;
+  if(!S.queue.length){const rem=S.p.ids.filter(id=>!agMastered(id));if(!rem.length)return agFinish();S.queue=shuffle(rem).map(id=>({id}));}
+  S.cur=S.queue.shift();const q=AG_ITEMS[S.cur.id];S.cur.q=q;S.cur.order=shuffle(q.opts.map((o,i)=>i));S.answered=false;S.n++;agDraw();}
+function agMissPanel(){const S=AGS;const ids=Object.keys(S.missed);
+  return '<aside class="tbpanel"><details '+(ids.length?'open':'')+'><summary>📕 טעיתי בחלק הזה ('+ids.length+')</summary>'
+   +(ids.length?ids.map(id=>{const q=AG_ITEMS[id];return '<div class="tbmissrow">'+agEsc(q.ask)+' '+(agMastered(id)?'<small>✅</small>':agDots(agRec(id).c))+'</div>';}).join(''):'<div class="tbnone">עוד אין טעויות 🙂</div>')+'</details></aside>';}
+function agDraw(){const S=AGS,q=S.cur.q,p=S.p;const m=agMN(p);
+  document.getElementById('agBody').innerHTML='<div class="sphead"><button class="btn ghost small" id="agQuit">→ לחלקים</button><span class="qnum">🧒 אדם · '+p.t+' · שאלה '+S.n+'</span></div>'
+   +'<div class="tbprog" id="agProg">שלטת ב־<b>'+m+'</b> מתוך <b>'+p.ids.length+'</b> שאלות '+agDots(agRec(q.id).c)+'</div>'
+   +'<div class="tbbar"><i style="width:'+Math.round(m/p.ids.length*100)+'%"></i></div>'
+   +'<div class="tblayout"><div class="tbmain">'
+   +'<div class="card tbq agq"><div class="agask">'+agEsc(q.ask)+'</div><div class="agfig" id="agFig">'+q.svg+'</div></div>'
+   +'<div class="opts agopts" id="agOpts">'+S.cur.order.map((oi,k)=>'<button class="opt agopt" data-k="'+k+'">'+agOptHtml(q.opts[oi])+'</button>').join('')+'</div>'
+   +'<div class="tbfeed" id="agFeed"></div>'
+   +'<div class="ttnav"><span></span><button class="btn green" id="agNext" style="display:none">השאלה הבאה ←</button></div>'
+   +'</div>'+agMissPanel()+'</div>';
+  agShow();S.lockUntil=Date.now()+AG_LOCK;
+  document.getElementById('agQuit').onclick=agLobby;
+  document.querySelectorAll('#agOpts .agopt').forEach(b=>b.onclick=()=>agAnswer(+b.dataset.k,b));}
+function agAnswer(k,btn){const S=AGS;if(!S||S.answered)return;if(Date.now()<S.lockUntil)return;
+  const q=S.cur.q,oi=S.cur.order[k],ok=oi===q.ok;
+  if(!ok){btn.classList.add('tbbad');document.querySelectorAll('#agOpts .agopt').forEach(b=>{if(S.cur.order[+b.dataset.k]===q.ok)b.classList.add('tbgood');});}
+  else btn.classList.add('tbgood');
+  agResult(ok,ok?null:oi);}
+function agResult(ok,chosen){const S=AGS,q=S.cur.q,id=q.id,r=agRec(id),s=agState();S.answered=true;
+  document.querySelectorAll('#agOpts .agopt').forEach(b=>b.disabled=true);
+  let html='';
+  if(ok){r.c=Math.min(AG_NEED,r.c+1);S.ok++;
+    html='<div class="tbgoodtxt">'+(r.c>=AG_NEED?'🌟 מצוין! שלטת בשאלה הזו (3/3)':'✅ נכון! ('+r.c+'/3)')+'</div>'+agExplain(q,null);
+    if(r.c<AG_NEED)agInsert({id},3+Math.floor(Math.random()*3));
+    try{sfx('good');}catch(e){}
+  }else{r.c=0;r.w=(+r.w||0)+1;S.bad++;S.missed[id]=1;s.miss[id]=(+s.miss[id]||0)+1;
+    html='<div class="tbbadtxt">❌ לא נכון. השאלה הזו תחזור בקרוב, והספירה שלה מתחילה מחדש.</div>'+agExplain(q,chosen);
+    agInsert({id},2+Math.floor(Math.random()*2));
+    try{sfx('bad');}catch(e){}}
+  if(S.p.ids.every(agMastered))s.done[S.p.id]=Date.now();
+  agPersist();
+  document.getElementById('agFeed').innerHTML='<div class="tbexpl '+(ok?'ok':'no')+'">'+html+'</div>';
+  const m=agMN(S.p);const pr=document.getElementById('agProg');if(pr)pr.innerHTML='שלטת ב־<b>'+m+'</b> מתוך <b>'+S.p.ids.length+'</b> שאלות '+agDots(r.c);
+  const lay=document.querySelector('#agBody .tblayout');if(lay){const old=lay.querySelector('.tbpanel');if(old)old.outerHTML=agMissPanel();}
+  const nx=document.getElementById('agNext');nx.style.display='';nx.disabled=true;setTimeout(()=>{nx.disabled=false;},AG_LOCK);
+  nx.onclick=()=>{if(nx.disabled)return;agNext();};
+  try{document.getElementById('agFeed').scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}
+function agInsert(item,delay){const S=AGS;S.queue=S.queue.filter(x=>x.id!==item.id);const pos=Math.min(S.queue.length,Math.max(0,delay));S.queue.splice(pos,0,item);}
+function agFinish(){const S=AGS,p=S.p;const s=agState();s.done[p.id]=Date.now();agPersist();
+  const next=AG_PARTS.find(x=>!agPartDone(x));const miss=Object.keys(S.missed);
+  document.getElementById('agBody').innerHTML='<div class="tbresult"><div class="ttgrade">🏆 100%</div><h2>'+p.t+' – הושלם!</h2>'
+   +'<div>ענית על <b>'+S.n+'</b> שאלות · טעויות: <b>'+S.bad+'</b></div>'
+   +(miss.length?'<div class="exreview"><h3 class="ph3">📕 שאלות שטעית בהן בחלק הזה</h3>'+miss.map(id=>'<div class="tbmissrow">'+agEsc(AG_ITEMS[id].ask)+'</div>').join('')+'</div>':'')
+   +'<div class="ttacts">'+(next?'<button class="btn green big" id="agNextPart">▶ '+next.t+'</button>':'<div class="summsg">🎉 סיימת את כל החלקים!</div>')+'<button class="btn" id="agToLobby">📋 לכל החלקים</button><button class="btn ghost" id="agToHome">📐 לחשבון</button></div></div>';
+  agShow();AGS=null;
+  const g=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f;};
+  g('agNextPart',()=>next&&agStart(next.n));g('agToLobby',agLobby);g('agToHome',agMathPage);}
+/* ---------- card on Adam's math page ---------- */
+(function(){try{const orig=itemsOf;itemsOf=function(k){const its=orig(k);if(k!=='math')return its;
+  let kid='adam';try{kid=kidNow();}catch(e){}if(kid==='tom')return its;
+  const dn=AG_PARTS.filter(agPartDone).length,tot=AG_Q.length,nm=AG_Q.filter(q=>agMastered(q.id)).length;
+  const card={added:AG_ADDED,type:'תרגול',newest:true,title:'📐 '+AG_TITLE,sub:'4 חלקים עם ציורים: זוויות צמודות · זוויות קודקודיות · חוצה זווית · מעורב',
+   prog:(dn===AG_PARTS.length?'🏆 ':'')+'✅ '+dn+'/'+AG_PARTS.length+' חלקים הושלמו · 🌟 '+nm+'/'+tot+' שאלות',act:['▶ לתרגול הזוויות',agLobby],
+   more:AG_PARTS.map(p=>[(agPartDone(p)?'✅ ':'')+'חלק '+p.n,()=>agStart(p.n)])};
+  const rest=its.map(it=>Object.assign({},it,{newest:false}));
+  return [card].concat(rest);};window.itemsOf=itemsOf;}catch(e){console.warn(e);}})();
+/* ---------- cloud merge: keep the copy with more progress per question ---------- */
+(function(){try{const pm=mergeSaves;mergeSaves=function(A,B){const M=pm(A,B);try{const a=(A||{}).ang45,b=(B||{}).ang45;if(a||b){const R={it:{},done:{},miss:{}};
+  [a,b].forEach(s=>{if(!s)return;Object.keys(s.it||{}).forEach(k=>{const o=s.it[k]||{};const m=R.it[k]=R.it[k]||{c:0,w:0};m.c=Math.max(+m.c||0,+o.c||0);m.w=Math.max(+m.w||0,+o.w||0);});
+   Object.keys(s.done||{}).forEach(k=>{R.done[k]=R.done[k]||s.done[k];});Object.keys(s.miss||{}).forEach(k=>{R.miss[k]=Math.max(+R.miss[k]||0,+s.miss[k]||0);});});
+  R._ts=Math.max(+((a||{})._ts)||0,+((b||{})._ts)||0);M.ang45=R;}}catch(e){}return M;};window.mergeSaves=mergeSaves;}catch(e){}})();
+/* ---------- deep links #math-angles , #math-angles-p1..p4 ---------- */
+(function(){const prevName=deepHashName,prevApply=applyDeepHash;
+  const parse=h=>{const m=String(h||'').replace(/^#/,'').split('?')[0].toLowerCase().match(/^math-?angles(?:-p([1-4]))?$/);return m?{p:m[1]?+m[1]:0}:null;};
+  const dn=function(){const x=parse(location.hash);if(x)return 'math-angles'+(x.p?'-p'+x.p:'');return prevName();};deepHashName=dn;window.deepHashName=dn;
+  const run=x=>{if(x.p)agStart(x.p);else agLobby();};
+  const ap=function(){let pending='';try{pending=localStorage.getItem('adamHash')||'';}catch(e){}
+    const x=parse(pending)||parse(location.hash);if(!x)return prevApply();
+    try{localStorage.removeItem('adamHash');localStorage.setItem('adamLoginAsked','1');localStorage.setItem(KID_KEY,'adam');}catch(e){}
+    run(x);return true;};
+  applyDeepHash=ap;window.applyDeepHash=ap;window.arApplyHash=ap;
+  window.addEventListener('hashchange',()=>{const x=parse(location.hash);if(x)run(x);});
+  try{const x=parse(location.hash);if(x)setTimeout(()=>run(x),0);}catch(e){}
+})();
+window.agLobby=agLobby;window.__app.AG={AG_Q,AG_PARTS,agState,agLobby,agStart,agExplain,get AGS(){return AGS;}};
 
 </script>
 </body>
